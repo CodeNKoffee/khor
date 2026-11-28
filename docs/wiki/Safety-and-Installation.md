@@ -2,6 +2,8 @@
 
 ## Install safely
 
+The same steps, with copy buttons, are at [khor.hatemsoliman.dev/install](https://khor.hatemsoliman.dev/install).
+
 - **Get it from the source only.** Khor ships as source code from [github.com/CodeNKoffee/khor](https://github.com/CodeNKoffee/khor), which you build yourself. There's no official prebuilt app. Never run a `Khor.app` that someone sends you.
 - **Read before you run.** `build.sh`, `hooks/install-hooks.sh` and `hooks/uninstall.sh` are short shell scripts. Skim them first.
 - **No admin rights.** Nothing asks for your password. The app installs to `~/Applications`.

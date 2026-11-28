@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Khor on your Mac · Khor</title>
+<meta name="description" content="Step-by-step, safe installation of Khor, the free Dubai live wallpaper for macOS: what it needs, what it changes, what it reads, and how to remove it.">
+<link rel="canonical" href="https://khor.hatemsoliman.dev/install">
+<meta name="theme-color" content="#252b32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./install.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./index.html">Khor <span>خور</span></a>
+  <a class="back" href="./index.html">← Back to the water</a>
+</header>
+
+<main class="doc">
+  <p class="eyebrow">Install guide</p>
+  <h1>Install Khor on your Mac</h1>
+  <p class="lede">Free, no account, about five minutes. You build Khor yourself from its public source code, so you always know what you're running.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#before">Before you start</a>
+    <a href="#steps">Install</a>
+    <a href="#hooks">Dev tools (optional)</a>
+    <a href="#privacy">What it reads</a>
+    <a href="#safety">Stay safe</a>
+    <a href="#uninstall">Uninstall</a>
+    <a href="#trust">Trust and compliance</a>
+  </nav>
+
+  <section id="before">
+    <h2>Before you start</h2>
+    <ul class="checks">
+      <li>A Mac with Apple silicon, on <b>macOS 14.4 or later</b>.</li>
+      <li>Apple's free <b>command line tools</b>. If you're not sure you have them, step 1 installs them.</li>
+      <li><b>No password or admin rights.</b> If anything asks for your password, stop: Khor never needs it.</li>
+    </ul>
+  </section>
+
+  <section id="steps">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>
+        <h3>Install Apple's command line tools</h3>
+        <p>Open <b>Terminal</b> (press <kbd>⌘</kbd> <kbd>Space</kbd> and type Terminal). Run this. If they're already installed, it says so and you can skip ahead.</p>
+        <div class="code"><pre>xcode-select --install</pre><button type="button" data-copy="xcode-select --install">Copy</button></div>
+      </li>
+      <li>
+        <h3>Download and build Khor</h3>
+        <p>This downloads the source code from GitHub, builds <code>Khor.app</code> on your Mac, copies it to your Applications folder and opens it.</p>
+        <div class="code"><pre>git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install</pre><button type="button" data-copy="git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install">Copy</button></div>
+      </li>
+      <li>
+        <h3>Say hello to the fish</h3>
+        <p>A fish icon appears in your menu bar, and Dubai appears behind your desktop icons. Move the cursor over the desktop, or click it to feed the fish.</p>
+      </li>
+      <li>
+        <h3>Allow beat sync (optional)</h3>
+        <p>macOS asks for <b>System Audio Recording</b>. That lets the fish dance to whatever your Mac plays. Khor measures loudness only, and records nothing. Change your mind any time in <b>System Settings → Privacy &amp; Security</b>, or turn off <b>Beat sync with music</b> in the menu.</p>
+      </li>
+      <li>
+        <h3>Start with your Mac (optional)</h3>
+        <p>Choose <b>Open at login</b> from the fish menu.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="hooks">
+    <h2>Connect your dev tools (optional)</h2>
+    <p>The fish can celebrate when Claude Code finishes, react to failed terminal commands, and send flamingos flying when you commit. From the <code>khor</code> folder, run:</p>
+    <div class="card"><div class="code"><pre>./hooks/install-hooks.sh</pre><button type="button" data-copy="./hooks/install-hooks.sh">Copy</button></div></div>
+    <table>
+      <thead><tr><th>It changes</th><th>How</th><th>Backup</th></tr></thead>
+      <tbody>
+        <tr><td><code>~/.khor/bin/khor-event</code></td><td>Adds a small script that sends events</td><td>Not needed (it's a new file)</td></tr>
+        <tr><td><code>~/.claude/settings.json</code></td><td>Adds two hooks, unless they're already there</td><td><code>settings.json.bak-khor</code></td></tr>
+        <tr><td><code>~/.zshrc</code></td><td>Appends a clearly marked block</td><td><code>.zshrc.bak-khor</code></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The terminal hook sends only "error" or "success", never the command you typed.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>What it reads, and what it never reads</h2>
+    <div class="two">
+      <div>
+        <h3>Reads, on your Mac only</h3>
+        <ul class="checks">
+          <li>Cursor position, so the fish can follow</li>
+          <li>Desktop clicks (window positions only), to feed the fish</li>
+          <li>The name of the app in front, for moods</li>
+          <li>Whether the microphone is in use, not what it hears</li>
+          <li>Loudness of your Mac's sound, if you allow beat sync</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Never</h3>
+        <ul class="crosses">
+          <li>Keystrokes, window contents or titles</li>
+          <li>The room through your microphone</li>
+          <li>Accounts, analytics or tracking</li>
+          <li>Anything sent over the internet</li>
+          <li>Recordings of any kind</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2>Stay safe</h2>
+    <ul class="checks">
+      <li><b>Only use the official source:</b> <code>github.com/CodeNKoffee/khor</code>. There's no official prebuilt app, so never run a <code>Khor.app</code> someone sends you.</li>
+      <li><b>Read before you run.</b> <code>build.sh</code> and the hook scripts are short and readable.</li>
+      <li><b>Never enter your password.</b> Nothing in Khor needs it.</li>
+      <li><b>Only use sound clips you have the right to use</b> and that respect others.</li>
+    </ul>
+  </section>
+
+  <section id="uninstall">
+    <h2>Uninstall</h2>
+    <p>From the <code>khor</code> folder. It asks first, removes the app, its data and Khor's hooks, and backs up every file it edits:</p>
+    <div class="card"><div class="code"><pre>./hooks/uninstall.sh</pre><button type="button" data-copy="./hooks/uninstall.sh">Copy</button></div></div>
+  </section>
+
+  <section id="trust">
+    <h2>Trust and compliance</h2>
+    <ul class="checks">
+      <li><b>Independent.</b> Khor is a community project. It isn't affiliated with or endorsed by the Government of Dubai, its tourism bodies or any government entity, and it uses none of their logos or marks.</li>
+      <li><b>Privacy by design.</b> It collects no personal data and sends nothing over the internet, in line with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021).</li>
+      <li><b>Respectful.</b> National and religious days are celebrated with care. The UAE flag colours appear only on national days, and Commemoration Day is quiet.</li>
+      <li><b>Open and checked.</b> The source is MIT-licensed. Every change runs automated checks before it can reach the main branch, and the main branch is protected.</li>
+      <li><b>Report a problem privately</b> through <a href="https://github.com/CodeNKoffee/khor/security/advisories/new">GitHub security advisories</a>.</li>
+    </ul>
+    <p class="note">This describes how the project is built. It isn't legal advice.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="./index.html">Back to the water</a> · <a href="https://github.com/CodeNKoffee/khor">Source</a> · <a href="https://github.com/CodeNKoffee/khor/wiki">Wiki</a> · <a href="https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md">Report a bug</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <b id="toast-title">Copied to clipboard</b>
+  <code id="toast-body"></code>
+</div>
+<script type="module" src="./js/install.js"></script>
+</body>
+</html>

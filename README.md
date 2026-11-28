@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -121,7 +121,7 @@ On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new s
 - **No special access:** no password, no admin rights, no network calls. At most it asks for System Audio Recording, and Open at login if you choose it.
 - **Clean removal:** `./hooks/uninstall.sh` takes everything out, including the hooks, and backs up each file it edits first.
 
-The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).
+Step by step, with copy buttons: [khor.hatemsoliman.dev/install](https://khor.hatemsoliman.dev/install). The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).
 
 ## Connect your dev tools
 
@@ -200,6 +200,7 @@ mac/Sources/             Swift menu-bar app
   SoundBoard.swift       your clips, or placeholder sounds
 web/
   index.html, site.css   landing page (scene plus the Esc info layer)
+  install.html           step-by-step install guide
   wallpaper.html         the scene the Mac app loads
   js/main.js             renderer, sky, light, moods, loop
   js/water.js            reflective sea

@@ -56,17 +56,13 @@
       <p class="eyebrow">Khor · live wallpaper for macOS</p>
       <div class="badge-wrap">
         <button class="badge" type="button" id="badge" aria-describedby="badge-tip" aria-expanded="false">
-          <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
-            <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
-            <rect x="15" y="15" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="15" y="15" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(45 24 24)"/>
-          </svg>
+          <span class="slot" aria-hidden="true"><span>Official mark</span></span>
           <span class="badge-text">Recognition<b>not yet earned</b></span>
         </button>
         <div class="badge-tip" id="badge-tip" role="tooltip">
           <strong>An empty badge, on purpose.</strong>
           <span>Khor is free, independent and open source. We hope to put it in front of the Government of Dubai and Dubai's tourism team, and to earn a place in the innovation ecosystem the UAE builds for its creators. Until then, this spot stays empty.</span>
-          <small>Khor isn't affiliated with, or endorsed by, any government entity.</small>
+          <small>Khor isn't affiliated with, or endorsed by, any government entity. This slot shows an official mark only if we're given written permission to use it.</small>
         </div>
       </div>
     </div>
@@ -86,12 +82,36 @@
     </div>
 
     <div class="cta-row">
-      <button class="cta" type="button" id="copy">Copy the build command</button>
+      <button class="cta" type="button" id="get-open" aria-haspopup="dialog" aria-controls="get">Get Khor for Mac</button>
       <button class="ghost" type="button" id="back"><kbd>Esc</kbd> back to the water</button>
     </div>
-    <p class="secret">Try these on the water: <kbd>m</kbd> music, <kbd>1</kbd> done, <kbd>4</kbd> long error, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on/off, or just click. Source on <a href="https://github.com/CodeNKoffee/khor">GitHub</a>.</p>
+    <p class="secret">Try these on the water: <kbd>m</kbd> music, <kbd>1</kbd> done, <kbd>4</kbd> long error, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on/off, or just click. <a href="./install.html">Install guide</a> · <a href="https://github.com/CodeNKoffee/khor">Source on GitHub</a>.</p>
   </div>
 </main>
+
+<div class="get" id="get" role="dialog" aria-modal="true" aria-labelledby="get-title" hidden data-no-food>
+  <div class="get-card">
+    <button class="get-close" type="button" id="get-close" aria-label="Close">×</button>
+    <p class="eyebrow">Install on your Mac</p>
+    <h2 id="get-title">Three steps, no account</h2>
+    <ol class="steps">
+      <li>Open <b>Terminal</b> (press <kbd>⌘</kbd> <kbd>Space</kbd>, type Terminal).</li>
+      <li>Paste this command and press <kbd>Return</kbd>. It downloads the source code and builds Khor on your Mac.</li>
+      <li>Look for the fish in your menu bar. Allow System Audio Recording if you want the fish to dance.</li>
+    </ol>
+    <pre class="cmd" id="cmd" tabindex="0" aria-label="Install command"></pre>
+    <p class="fine">Needs macOS 14.4 or later and Apple's free command line tools. No password, no admin rights, no network calls once installed.</p>
+    <div class="cta-row">
+      <button class="cta" type="button" id="copy">Copy command</button>
+      <a class="ghost" href="./install.html">Read the full guide</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <b id="toast-title">Copied to clipboard</b>
+  <code id="toast-body"></code>
+</div>
 
 <script type="module" src="./js/site.js"></script>
 <script type="module" src="./js/main.js"></script>

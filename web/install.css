@@ -1,0 +1,95 @@
+/* Dubai Font: the free typeface from dubaifont.com, the same family the official tourism site uses.
+   It is used when installed on the Mac (local) or when its files sit in web/fonts/ (see README). */
+@font-face { font-family: "Dubai"; font-weight: 300; font-display: swap;
+  src: local("Dubai Light"), local("Dubai-Light"), url("./fonts/Dubai-Light.woff2") format("woff2"), url("./fonts/Dubai-Light.ttf") format("truetype"); }
+@font-face { font-family: "Dubai"; font-weight: 400; font-display: swap;
+  src: local("Dubai Regular"), local("Dubai-Regular"), local("Dubai"), url("./fonts/Dubai-Regular.woff2") format("woff2"), url("./fonts/Dubai-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Dubai"; font-weight: 500; font-display: swap;
+  src: local("Dubai Medium"), local("Dubai-Medium"), url("./fonts/Dubai-Medium.woff2") format("woff2"), url("./fonts/Dubai-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Dubai"; font-weight: 700; font-display: swap;
+  src: local("Dubai Bold"), local("Dubai-Bold"), url("./fonts/Dubai-Bold.woff2") format("woff2"), url("./fonts/Dubai-Bold.ttf") format("truetype"); }
+
+/* Install guide: same palette and type as the landing page, but a normal scrolling document. */
+:root { --teal: #00a6c7; --magenta: #d4147d; --magenta-deep: #b90f6c; --charcoal: #252b32; --mist: #c9d2d8;
+  --muted: rgba(201, 210, 216, 0.88); --line: rgba(201, 210, 216, 0.2); --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #1b2026; color: #fff; font-family: "Dubai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300; line-height: 1.6; }
+a { color: var(--teal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+kbd { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); }
+code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; background: rgba(255, 255, 255, 0.07); padding: 1px 5px; border-radius: 5px; }
+
+.bar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px;
+  background: rgba(27, 32, 38, 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+.brand span { color: var(--teal); margin-left: 6px; font-weight: 500; }
+.back { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 14px; }
+.back:hover { color: #fff; }
+
+.doc { width: min(820px, 100%); margin: 0 auto; padding: 48px 24px 72px; }
+.eyebrow { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+h1 { margin: 0; font-size: clamp(36px, 6vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.lede { margin: 16px 0 0; font-size: 19px; color: var(--muted); max-width: 640px; }
+h2 { margin: 0 0 14px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { margin: 0 0 6px; font-size: 17px; font-weight: 500; }
+section { margin-top: 48px; padding-top: 8px; scroll-margin-top: 80px; }
+section p { color: var(--muted); }
+b { color: #fff; font-weight: 500; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.toc a { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.toc a:hover { color: #fff; border-color: var(--teal); }
+
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding: 18px 18px 18px 64px; border: 1px solid var(--line); border-radius: 16px; background: rgba(37, 43, 50, 0.6); }
+.steps > li + li { margin-top: 12px; }
+.steps > li::before { content: counter(step); position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(0, 166, 199, 0.15); border: 1px solid rgba(0, 166, 199, 0.5); color: var(--teal); font-weight: 700; }
+.steps p { margin: 0; }
+.card { padding: 6px 18px 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(37, 43, 50, 0.6); }
+
+.code { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
+.code pre { flex: 1; min-width: 0; margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(0, 166, 199, 0.35);
+  background: rgba(0, 166, 199, 0.07); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.code button { flex: none; width: 84px; border-radius: 10px; border: 1px solid var(--magenta); background: var(--magenta); color: #fff;
+  font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 200ms var(--ease); }
+.code button:hover { background: var(--magenta-deep); }
+
+.checks, .crosses { list-style: none; margin: 0; padding: 0; }
+.checks li, .crosses li { position: relative; padding-left: 26px; color: var(--muted); }
+.checks li + li, .crosses li + li { margin-top: 8px; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+.crosses li::before { content: "×"; position: absolute; left: 2px; color: var(--magenta); font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two > div { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(37, 43, 50, 0.6); }
+
+table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--muted); }
+th { color: #fff; font-weight: 500; }
+.note { font-size: 14px; }
+.foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+.toast { position: fixed; right: 20px; bottom: 20px; z-index: 30; max-width: min(420px, calc(100vw - 40px)); padding: 12px 16px; border-radius: 12px;
+  border: 1px solid rgba(0, 166, 199, 0.5); background: rgba(37, 43, 50, 0.97); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4); animation: toast-in 260ms var(--ease); }
+.toast[hidden] { display: none; }
+.toast b { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.toast b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+.toast code { display: block; margin-top: 6px; padding: 0; background: none; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast.error { border-color: rgba(212, 20, 125, 0.6); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 720px) {
+  .doc { padding: 32px 16px 56px; }
+  .bar { padding: 12px 16px; }
+  .two { grid-template-columns: 1fr; }
+  .steps > li { padding: 58px 14px 16px; }
+  .steps > li::before { left: 14px; top: 16px; }
+  .card { padding: 2px 14px 16px; }
+  .code { flex-direction: column; }
+  .code button { width: 100%; min-height: 44px; }
+  table { display: block; overflow-x: auto; }
+  .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { animation: none; } }
