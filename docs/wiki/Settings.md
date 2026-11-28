@@ -1,30 +1,17 @@
 # Settings
 
-Choose **Edit settings** in the menu, or edit `~/.khor/config.json`. Khor reloads when you save.
-Every key is optional.
+Everything lives in the menu-bar fish.
 
-| Key | Default | What it does |
-|---|---|---|
-| `screens` | `"main"` | `"all"` puts the wallpaper on every display |
-| `fps` | `30` | Frame rate. Low Power Mode drops it to 20 |
-| `maxPixelRatio` | `1.5` | Lower it to save battery on Retina screens |
-| `sleepAfter` | `120` | Seconds without input before the tank sleeps |
-| `volume` | `0.8` | Sound volume, 0 to 1 |
-| `errorStreakStart` | `4` | The error count where escalation starts |
-| `fountainShows` | `true` | Evening fountain shows outside the music mood |
-| `micMeansCall` | `true` | Treat any microphone use as a call |
-| `moods` | `{}` | Map app bundle IDs to moods: `default`, `coding`, `chat`, `music`, `call`, `finder` |
-| `lat`, `lon` | Dubai | Where the sun and moon are computed |
-| `timeZone` | `"Asia/Dubai"` | The clock used for holidays and shows |
-| `eventPort` | `47017` | The local hook port. Also set `KHOR_PORT` for `khor-event` |
+| Item | What it does |
+|---|---|
+| Pause scene / Resume scene | Stops rendering and the audio tap |
+| Mute sounds | Silences meme sounds (the scene still reacts) |
+| Test events | Plays done, waiting or an error, or resets the streak |
+| Long meme | How many errors in a row before the long meme (2 to 6) |
+| Preview special day | Shows any holiday, a sandstorm, or forces day or night. **Today (automatic)** goes back to normal |
+| Open at login | Starts Khor when you log in |
+| Open sounds folder | Where your clips go |
+| Reload scene | Reloads the scene on every screen |
 
-Example:
-
-```json
-{
-  "screens": "all",
-  "moods": { "com.figma.Desktop": "coding" }
-}
-```
-
-Find an app's bundle ID with `osascript -e 'id of app "Figma"'`.
+It works on every screen. Plugging a screen in or out rebuilds the windows.
+On battery it renders at 30 fps and a lower resolution. When the desktop is fully covered, it stops rendering.

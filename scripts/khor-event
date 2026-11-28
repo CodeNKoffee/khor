@@ -1,6 +1,0 @@
-#!/bin/sh
-# Sends an event to the Khor wallpaper. Silent and instant if it isn't running.
-# Usage: khor-event <name>     e.g. khor-event claude-done
-PORT="${KHOR_PORT:-47017}"
-[ -n "$1" ] || { echo "usage: khor-event <name>" >&2; exit 1; }
-curl -s -m 1 "http://127.0.0.1:${PORT}/event/$1" >/dev/null 2>&1 || true

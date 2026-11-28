@@ -1,37 +1,33 @@
 # Moods and Interactions
 
-## Your cursor
+## You and the fish
 
-| You do | The tank does |
+| You do | It does |
 |---|---|
-| Move the cursor | The camera shifts in parallax. Fish drift towards the cursor. |
-| Flick it fast | Fish, turtles and shrimp scatter. |
-| Click the bare desktop | A ripple spreads and food drops. The fish race for it and shrimp pick up what lands. |
-| Leave the Mac for 2 minutes | Lights dim, fish rest near the seabed, jellyfish glow. |
+| Move the cursor | Fish follow slowly, ripples spread on the surface, and the camera shifts with a little parallax |
+| Flick the cursor fast | Nearby fish scatter |
+| Come close to the dugong | It swims away, then drifts back to its seagrass |
+| Click the bare desktop | Food drops in. Hammour and shrimp come to eat |
+| Stay away 5 minutes | The lights dim and the fish sleep on the sand |
 
-Clicks on windows, the Dock or the menu bar are ignored.
-
-![Fish follow the cursor and scatter](https://github.com/CodeNKoffee/khor/raw/main/docs/readme/follow-scatter.gif)
+Clicks inside app windows are ignored: only clicks on the desktop feed the fish.
 
 ## App moods
 
 | App in front | Mood |
 |---|---|
-| VS Code, Xcode, Cursor, Zed, JetBrains IDEs, Terminal, iTerm, Warp, Ghostty, Sublime Text, Claude | **Coding**: calm deep blue, slow fish |
-| WhatsApp, Slack, Discord, Telegram, Messages, Teams | **Chat**: busy water, six abras, fast fish |
-| Spotify | **Music**: night falls and the Burj fountain plays to the beat |
-| Zoom, FaceTime, or any app using the microphone | **Call**: every sound stops |
-| Finder | **Finder**: the fish swim up to the glass |
-| Anything else | **Default** |
+| VS Code, Cursor, Windsurf, Xcode, Zed, JetBrains, Terminal, iTerm2, Warp, Ghostty, Claude | Calm, slower water |
+| Slack, WhatsApp, Telegram, Discord, Messages, Teams | Busy, darting fish and choppier water |
+| Finder | The fish swim up to say hi |
+| Zoom, FaceTime, or any app using the microphone | Quiet: dimmer, slower, and no meme sounds |
 
-Add your own apps in [[Settings]]. Turn off the microphone rule with `"micMeansCall": false`.
+## Music
 
-![The fountain in the music mood](https://github.com/CodeNKoffee/khor/raw/main/docs/readme/fountain.gif)
+When any audio plays for 8 seconds, from Spotify, Apple Music, or YouTube Music in a browser, the fish dance to the bass and the fountain show starts in front of the skyline.
+With Spotify or Apple Music in front, it starts sooner. On special days the Burj and Burj Al Arab light up in that day's colours.
 
-## Cameos
+## Wildlife on a schedule
 
-- A whale shark crosses every 8 to 15 minutes.
-- A falcon flies by every few minutes in daylight.
-- The flamingos take a lap every 5 to 10 minutes, more often in the chat mood.
-
-Cameos skip while you sleep or are on a call. Call them any time from **Summon**.
+- A **whale shark** crosses the deep water every few minutes.
+- A **flamingo flock** flies past now and then, and a **falcon** swoops low over the water.
+- **Turtles** come up to breathe. **Dhows** and **abras** cross the bay.

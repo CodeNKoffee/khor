@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-28
+
+A rebuild with a photographic look and a new landing page. The old 1.0 code stays in history at `v1.0.0`.
+
+### Added
+- Real-scale scene in metres with the skyline 4.5 km away, a physically based sky, twilight afterglow, moon phases from the Hijri calendar, coastal haze, bloom, lens fringing and grain.
+- Reflective sea that mirrors the scene, with clear shallows, cursor ripples, caustics and depth absorption underwater.
+- Swimming done by bending each fish's spine in the shader. Seagrass meadow for the shy dugong. Whale shark cameos, a flamingo flock and falcon swoops.
+- Landing page: the live scene with an Esc hint that fades to a one-screen info page. Uses the teal and magenta palette and Dubai Font when available.
+- `snapshot` event that saves an image of each screen, for debugging.
+- Preview any special day from the menu.
+
+### Changed
+- The hook port is now `127.0.0.1:47823`, and events are sent with `curl` (see the README). `khor-event` and the git and zsh hook installer are gone.
+- Sounds now live in `~/Library/Application Support/Khor/sounds`, and built-in Mac sounds play as placeholders.
+- Beat sync now uses a Core Audio process tap. It runs while the scene runs and stops when you pause it.
+- The Mac app builds with `./build.sh`. The demo homepage is the landing page, and the bare scene is `wallpaper.html`.
+
+### Removed
+- The iftar cannon, the mood override menu and the `~/.khor` config file.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added
@@ -21,5 +42,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/CodeNKoffee/khor/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/CodeNKoffee/khor/releases/tag/v1.0.0

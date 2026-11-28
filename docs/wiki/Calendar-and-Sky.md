@@ -1,32 +1,28 @@
 # Calendar and Sky
 
-## The sky
+## Sky
 
-The sun and moon follow the real sky over Dubai, computed on your Mac with no network.
-Sunrise faces you across the water. Sunset glows behind you.
-The moon shows its real phase.
+- The sun's position comes from Dubai's real time and location, with the camera looking south-east across the Gulf. Sunrise is ahead, and the sunset glow is behind you.
+- Twilight brings an amber-to-violet afterglow and the city lights come on window by window.
+- The moon's phase follows the Hijri (Umm al-Qura) calendar, so Ramadan starts with a thin crescent.
 
 ## Special days
 
-| When (Dubai time) | What happens |
+Dates are judged on the Dubai calendar.
+
+| Day | Effect |
 |---|---|
-| 30 November, Commemoration Day | Quiet flag lighting on the Burj. No fireworks. |
-| 1 to 3 December, UAE National Day | Burj in flag colours, flags on the dhows, fireworks 20:00 to 23:00 |
-| 31 December 23:50 to 1 January 00:20 | New Year fireworks over the Burj |
-| Ramadan | Lanterns on the boats, and the iftar cannon at sunset |
-| Eid al-Fitr (1 to 3 Shawwal), Eid al-Adha (10 to 13 Dhu al-Hijjah) | Evening fireworks |
-| Egyptian holidays | Egyptian flag lighting and pennants |
-| June to August, about one day in six | An afternoon sandstorm, 11:00 to 18:00 |
+| UAE National Day (2 and 3 December) | Fireworks and the Burj in flag colours |
+| Commemoration Day (30 November) | Flag colours on the Burj, no fireworks |
+| New Year's Eve | Fireworks from the evening of 31 December until early 1 January |
+| Ramadan | Lanterns on the dhows |
+| Eid al-Fitr, Eid al-Adha | Fireworks, lanterns and gold lights |
+| Islamic New Year, Mawlid | Gold and green lights |
+| Egypt: 7 January, 25 January, 25 April, 30 June, 23 July, 6 October | Egypt's colours on the Burj, and fireworks on 23 July and 6 October |
+| Sham El-Nessim | Spring colours |
 
-The Egyptian days are 7 January, 25 January, 25 April, 1 May, 30 June, 23 July and 6 October.
-They also include Sham el-Nessim, the Islamic New Year and the Mawlid.
+## Sandstorms
 
-Hijri dates use the Umm al-Qura calendar.
-The announced date can differ by a day after moon sighting.
+In June to August, about one hour in ten brings a dusty shamal. A long error streak also brings a short sandstorm.
 
-![UAE National Day](https://github.com/CodeNKoffee/khor/raw/main/docs/readme/national-day.gif)
-
-## Fountain shows
-
-Outside the music mood, the fountain plays for five minutes on the hour and half hour, 18:00 to 23:00.
-That timing is ours, not the official Dubai Fountain schedule. Turn it off with `"fountainShows": false`.
+Preview any of these from the menu: **Preview special day**.

@@ -1,12 +1,13 @@
 # Khor
 
-> Khor (خور, "creek") is a free, open-source live 3D wallpaper for macOS. The Dubai skyline sits above a cutaway aquarium that reacts to the user's cursor, apps, music and developer tools.
+> Khor (خور, "creek") is a free, open-source live 3D wallpaper for macOS. The Dubai skyline stands 4.5 km across clear Gulf water, and the wildlife in the shallows reacts to the user's cursor, apps, music and developer tools.
 
-- Fish follow the cursor, scatter on a fast flick, and race for food when you click the desktop.
-- App moods: calm blue for coding apps, busy water for chat apps, the Burj fountain at night synced to the beat for Spotify, silence during calls, and fish at the glass in Finder.
-- Developer hooks: Claude Code finishing or waiting, git commits, and an escalating storm after four failed shell commands in a row.
-- The real sun and moon over Dubai, plus UAE National Day, Ramadan, Eid, New Year and Egyptian holiday effects.
-- Runs locally. No account, no analytics, no network calls. Built with Swift (AppKit, WebKit) and Three.js.
+- Photographic look: a physically based sky that follows the real sun over Dubai, planar water reflections, caustics and depth absorption underwater, coastal haze, bloom and film grain.
+- Wildlife: hammour that follow the cursor and scatter on a flick, sea turtles, a shy dugong, jellyfish, shrimp, a whale shark cameo, flamingos, a falcon, dhows and abras.
+- Clicking the bare desktop drops food. Moods change with the app in front: calm for coding, busy for chat, quiet during calls, a fountain show when music plays.
+- Claude Code hooks: a victory moment when a task finishes, a nudge when it needs you, and an escalating error streak that ends in a sandstorm.
+- Real moon phases from the Hijri calendar; UAE, Islamic and Egyptian special days; summer sandstorms.
+- Runs locally. No account, no analytics, no network calls. Built with Swift (AppKit, WebKit, Core Audio) and Three.js.
 
 ## Links
 

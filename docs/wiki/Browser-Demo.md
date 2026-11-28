@@ -1,20 +1,18 @@
 # Browser Demo
 
-The scene also runs in a browser at [khor.hatemsoliman.dev](https://khor.hatemsoliman.dev).
-It has no app moods, hooks or real audio. Use the keys below to fake them.
+[khor.hatemsoliman.dev](https://khor.hatemsoliman.dev) runs the same scene in your browser.
 
-Click or tap the water to feed the fish. Press `h` to show the controls.
+- The homepage is the live scene. Press **Esc**, or the hint at the bottom, and the water fades back while the info page comes in. Esc again returns.
+- `/wallpaper.html` is the bare scene, with the test keys on screen.
 
 | Key | Does |
 |---|---|
-| `1` to `6` | Mood: default, coding, chat, music, call, finder |
-| `d` / `w` | Claude Code done / waiting |
-| `e` / `s` | Error / success |
-| `g` | Git commit |
-| `k` / `f` / `l` | Whale shark / falcon / flamingos |
-| `n` / `y` / `r` / `z` | National Day / New Year / Ramadan / sandstorm |
-| `i` | Iftar cannon |
-| `t` | Time-lapse on and off (600× speed) |
-| `p` | Sleep on and off |
+| `1` / `2` | Claude Code done / waiting |
+| `3` / `4` | Error / long error with a sandstorm |
+| `m` | Fake music (the fish dance, the fountain starts) |
+| `c`, `s` | Call mood, sleep |
+| `f`, `v`, `b` | Finder, coding, chat moods |
+| `n`, `d` | Force night, force day |
+| `t` | Cycle special days |
 
-Jump to any moment with `?time=`, for example `?time=2026-12-02T20:30:00%2B04:00`.
+Add `?time=21:00` to jump to a Dubai time, or `?theme=nye` to preview a special day.

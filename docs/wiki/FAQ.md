@@ -1,22 +1,22 @@
 # FAQ
 
-**Why does macOS say the app can't be opened?**
-It's signed on your Mac, not by Apple. Right-click the app and choose **Open** once. See [[Getting Started]].
+**The wallpaper doesn't show.**
+Make sure Khor is running (fish in the menu bar). Then choose **Reload scene**, and **Resume scene** if it's paused.
 
-**Does it drain my battery?**
-It runs at 30 fps, pauses when hidden behind full-screen apps and drops to 20 fps in Low Power Mode. Lower `fps` or `maxPixelRatio` in [[Settings]] for more savings.
+**The fish don't dance to music.**
+Allow System Audio Recording in System Settings → Privacy & Security. After a rebuild macOS may ask again, because ad-hoc builds change signature.
 
-**Why is the fountain not following my music?**
-Beat sync needs **Screen & System Audio Recording** permission and only runs in the music mood. Check **Beat sync with music** in the menu. See [[Your Data and Privacy]].
+**Clicking doesn't drop food.**
+Only clicks on the bare desktop count, not inside app windows.
 
-**Clicking the desktop doesn't feed the fish.**
-Clicks only count on the bare desktop, not on windows, icons, the Dock or the menu bar.
+**Does it slow my Mac?**
+It stops rendering when the desktop is covered or paused. On battery it drops to 30 fps and a lower resolution.
 
-**My hooks do nothing.**
-Make sure Khor is running, then try `~/.khor/bin/khor-event claude-done`. If you changed `eventPort`, set `KHOR_PORT` too. See [[Dev Hooks]].
+**Claude Code events don't arrive.**
+Run `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:47823/event/done`. It should print `204`. Hooks only load in Claude Code sessions started after you add them.
 
-**Can I see it on all my displays?**
-Yes: set `"screens": "all"` in [[Settings]]. Each display runs its own scene, so it uses more power.
+**How do I see what it looks like on my screen?**
+Run `curl -s http://127.0.0.1:47823/event/snapshot`, then open `~/Library/Application Support/Khor/snapshot-0.jpg`.
 
-**The holiday came a day early or late.**
-Islamic dates follow the Umm al-Qura calendar, and the announced date can shift after moon sighting. See [[Calendar and Sky]].
+**Will it work on macOS 26 Tahoe and later?**
+It uses long-standing public APIs: a desktop-level window, WebKit and a Core Audio process tap. It's built and tested on macOS 26.

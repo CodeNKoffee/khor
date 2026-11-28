@@ -13,51 +13,44 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-141414"></a>
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-141414"></a>
-  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-141414">
-  <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-F26A1B">
-  <img alt="Three.js r160" src="https://img.shields.io/badge/three.js-r160-6B6B6B">
+  <a href="CHANGELOG.md"><img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-252b32"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
+  <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
+  <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
+  <img alt="Three.js r158" src="https://img.shields.io/badge/three.js-r158-00a6c7">
 </p>
 
 <p align="center">
-  <img src="docs/readme/hero-feed.gif" width="640" alt="Clicking the desktop drops food and the hammour race for it">
-  <br><sub>Click your desktop. The hammour race for dinner.</sub>
+  <img src="docs/readme/scene-day.jpg" width="820" alt="Morning haze over the Dubai skyline, with hammour and a sea turtle in clear shallow water">
+  <br><sub>A hazy Dubai morning. The fish below are following the cursor.</sub>
 </p>
 
 ## The trailer
 
-Khor (خور) means creek. Dubai Creek is where the abras cross.
-Khor puts that creek behind your desktop icons: the Dubai skyline above, a cutaway aquarium below.
-It watches what you do. Coding turns the water calm and blue. Spotify brings the night and the Burj fountain dances to your music.
-Claude Code finishing a task sets off fireworks. Four failed commands in a row and a storm rolls in.
+Khor (خور) means creek. Khor puts the Gulf behind your desktop icons: clear shallow water in front, and
+the Dubai skyline standing 4.5 km away across the bay, at real scale and softened by coastal haze.
+The sky follows the real sun over Dubai. The moon's phase comes from the Hijri calendar.
+The wildlife notices you. Coding calms the water, music starts the fountain, a finished Claude Code task
+makes a hammour leap, and four errors in a row bring a sandstorm.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/follow-scatter.gif" alt="Fish follow the cursor, then scatter on a fast flick"><br><b>They follow you.</b> Flick the cursor and they scatter.</td>
-    <td width="50%"><img src="docs/readme/fountain.gif" alt="The Burj fountain at night in the music mood"><br><b>Spotify mood.</b> Night falls and the Burj pulses to your music.</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/readme/error-streak.gif" alt="An error streak darkens the sky until a success clears it"><br><b>Error streaks.</b> From the fourth error, it escalates. One green run clears it.</td>
-    <td width="50%"><img src="docs/readme/national-day.gif" alt="Fireworks over the Burj on UAE National Day"><br><b>Real calendar.</b> National Day, Ramadan, Eid, New Year and Egyptian holidays.</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/readme/scene-night.jpg" width="820" alt="Night over the Dubai skyline with the city lights mirrored in the Gulf">
+  <br><sub>The same view at night: the city mirrored in the water.</sub>
+</p>
 
 <details>
 <summary><b>Contents</b></summary>
 
 - [What it does](#what-it-does)
-- [Gallery](#gallery)
+- [How it looks real](#how-it-looks-real)
 - [How it works](#how-it-works)
 - [Your privacy](#your-privacy)
-- [How it's built](#how-its-built)
 - [Build and run](#build-and-run)
-- [Connect your dev tools](#connect-your-dev-tools)
+- [Connect Claude Code](#connect-claude-code)
+- [Your own meme sounds](#your-own-meme-sounds)
 - [Run the scene in a browser](#run-the-scene-in-a-browser)
 - [Deploy your own demo](#deploy-your-own-demo)
 - [Project structure](#project-structure)
-- [Regenerating the media](#regenerating-the-media)
-- [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [Licence and credits](#licence-and-credits)
 
@@ -67,135 +60,138 @@ Claude Code finishing a task sets off fireworks. Four failed commands in a row a
 
 | | |
 |---|---|
-| **Cursor** | Parallax camera. Fish drift after the cursor and scatter on a flick. |
-| **Clicks** | A click on the bare desktop sends out a ripple and drops food. |
-| **Sleep** | After two minutes without input, the lights dim and the fish rest. |
-| **App moods** | Coding: calm blue. Chat: busy water and extra abras. Spotify: night and the fountain. Calls or microphone: silence. Finder: fish at the glass. |
-| **Beat sync** | The fountain and the Burj lights follow your real system audio. |
-| **Dev hooks** | Claude Code done or waiting, git commits, and escalating shell error streaks. |
-| **Sea life** | Hammour, sea turtles, a dugong, jellyfish, shrimp and a rare whale shark. |
-| **Above water** | Flamingos on the sandbar, a falcon flyby, dhows and abras. |
-| **Sky** | The real sun and moon over Dubai, computed on your Mac. |
-| **Calendar** | UAE National Day, Commemoration Day, New Year, Ramadan with the iftar cannon, Eid, Egyptian holidays, summer sandstorms. |
-| **Your sounds** | Drop clips named after events into `~/.khor/sounds`. Placeholder tones play until you do. |
+| **Cursor** | Fish follow it slowly, ripples spread on the surface, and the camera shifts with a little parallax. |
+| **Flick** | A fast cursor flick scatters nearby fish. The shy dugong swims off if you come close. |
+| **Clicks** | A click on the bare desktop drops food. Hammour and shrimp come to eat. |
+| **App moods** | Coding: calm, slower water. Chat apps: busy, darting fish. Finder: the fish swim up to say hi. |
+| **Music** | After 8 seconds of audio, the fish dance to the bass and the fountain show starts. This works with any player, YouTube Music in a browser included. |
+| **Calls** | When the microphone is in use, the scene goes quiet and the meme sounds are muted. |
+| **Idle** | After 5 minutes, the lights dim and the fish sleep on the sand. |
+| **Claude Code** | Done: victory sound, a fish leaps, the falcon swoops. Waiting: the fish line up and blow bubbles. |
+| **Error streaks** | Short meme sounds that get longer. From the fourth error in a row (you can change this), a long meme and a sandstorm. |
+| **Sea life** | Hammour, sea turtles, a dugong grazing seagrass, jellyfish, shrimp and a rare whale shark. |
+| **Above water** | Flamingos on a sandbar, a flamingo flock and a falcon flying past, dhows and abras. |
+| **Special days** | UAE National Day, Commemoration Day, New Year's Eve, Ramadan, both Eids, Islamic New Year, Mawlid, Egypt's Jan 7, Jan 25, Apr 25, Jun 30, Jul 23, Oct 6 and Sham El-Nessim, plus summer sandstorms. |
 
-## Gallery
+## How it looks real
 
-<table>
-  <tr>
-    <td><img src="docs/readme/scene-day.png" alt="Morning over the Dubai skyline with the aquarium below"><br><sub>A November morning. The sun rises in the real east.</sub></td>
-    <td><img src="docs/readme/scene-national-day.png" alt="UAE National Day: the Burj in flag colours and fireworks"><br><sub>2 December, 20:45. The Burj wears the flag.</sub></td>
-  </tr>
-</table>
+- **Scale:** everything is in metres: the Burj Khalifa is 828 m tall and 4.6 km away, with haze tuned to that distance.
+- **Sky:** a physically based (Preetham) sky lit by the real sun over Dubai, plus a twilight afterglow, stars and a moon in its real phase.
+- **Water:** a planar mirror reflects the actual scene. It's clear close to you and reflective further out, with ripples where your cursor moves.
+- **Underwater:** sunlight caustics on the sand and fish, and colour absorption with depth, as in real seawater, where reds disappear first.
+- **City:** glass towers reflect the sky by day and light up window by window at dusk.
+- **Camera finish:** bloom on bright lights, filmic tone mapping, slight lens fringing at the edges, a vignette and grain.
 
 ## How it works
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.png">
-  <img alt="Inputs from your Mac go to the Khor menu-bar app, which sends messages to a desktop-level web view running the Three.js scene" src="docs/readme/how-it-works-light.png">
-</picture>
-
-A small Swift app places a borderless web view at desktop level, under your icons.
-It watches the cursor, the app in front, the microphone and, in the music mood only, system audio.
-It passes what it sees to the Three.js scene as small messages.
-Hooks reach it through `khor-event`, which calls a port open only to this Mac.
+A small Swift menu-bar app puts a borderless, click-through window at desktop level on every screen, under your icons.
+Each window hosts a WebKit view that runs the Three.js scene from a private `desk://` scheme.
+The app passes the scene small messages: cursor position, desktop clicks, the app in front, mic in use, idle time, battery, and audio loudness.
+Tools reach it through a port that only this Mac can use (`127.0.0.1:47823`).
+When the desktop is fully covered, or you pause it from the menu, rendering stops.
 
 ## Your privacy
 
 - No account, no analytics, no network calls.
-- It never reads keystrokes. It reads the cursor position, the bundle ID of the app in front, and whether the microphone is in use.
-- System audio is read only in the music mood, turned into loudness numbers and never stored.
-- Everything you add stays in `~/.khor`. Details are in the [wiki](https://github.com/CodeNKoffee/khor/wiki/Your-Data-and-Privacy).
-
-## How it's built
-
-| Part | Built with |
-|---|---|
-| 3D scene | [Three.js](https://threejs.org) r160, bundled, plain ES modules, no build step |
-| Creatures and landmarks | Low-poly shapes made in code. No downloaded models. |
-| Mac app | Swift, AppKit, WebKit, a `khor://` scheme handler |
-| Beat sync | ScreenCaptureKit audio, simple band filters, a beat detector |
-| Moods | `NSWorkspace` app changes and Core Audio microphone state |
-| Hooks | Network.framework listener on the loopback interface |
-| Sky | A solar position formula, `Intl` Umm al-Qura dates |
+- It never reads keystrokes. It reads the cursor position, the bundle ID and name of the app in front, whether the microphone is in use, and how long since your last input.
+- **System audio:** after you allow System Audio Recording, Khor measures loudness and bass about 30 times a second while it runs. Nothing is recorded or stored. Pausing the scene stops the audio tap.
+- **Desktop clicks:** to tell a desktop click from a click in an app, it checks window positions on screen. It never reads window contents or titles.
+- **Your files:** your sounds and debug snapshots stay in `~/Library/Application Support/Khor`.
 
 ## Build and run
 
-Requires macOS 14 or later and the free command line tools. No Apple Developer account is needed.
+You need Xcode or the command line tools (`xcode-select --install`) and macOS 14.4 or later. No paid Apple Developer account: the app is signed ad hoc, which is enough to run it on your own Mac.
 
-```sh
-xcode-select --install          # once
-git clone https://github.com/CodeNKoffee/khor.git && cd khor
-./scripts/build-app.sh
+```bash
+git clone https://github.com/CodeNKoffee/khor.git
+cd khor
+./build.sh install   # builds Khor.app, copies it to ~/Applications and launches it
 ```
 
-Move `build/Khor.app` to **Applications** and open it once with right-click → **Open**.
-A fish appears in the menu bar.
+Look for the fish in the menu bar. From there you can pause, mute, test events, change when the long meme plays, preview special days, and turn on Open at login.
+On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new signature every time, so it may ask again after you rebuild.
 
-This is the first release. If the build or any feature fails on your Mac, please [open a bug report](https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md) with your macOS version.
+## Connect Claude Code
 
-## Connect your dev tools
+Add these hooks to `~/.claude/settings.json` (also in [hooks/claude-code-hooks.json](hooks/claude-code-hooks.json)):
 
-```sh
-./hooks/install-hooks.sh
+```json
+{
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "curl -s -m 1 http://127.0.0.1:47823/event/done >/dev/null 2>&1 || true" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "curl -s -m 1 http://127.0.0.1:47823/event/waiting >/dev/null 2>&1 || true" }] }]
+  }
+}
 ```
 
-This adds Claude Code `Stop` and `Notification` hooks and a zsh hook that reports failed commands.
-It backs up each file first. See [Dev Hooks](https://github.com/CodeNKoffee/khor/wiki/Dev-Hooks) to undo it or add git.
+Anything can send events, and requests from web pages are refused:
+
+```bash
+curl -s http://127.0.0.1:47823/event/done
+curl -s http://127.0.0.1:47823/event/waiting
+curl -s http://127.0.0.1:47823/event/error      # adds to the error streak
+curl -s http://127.0.0.1:47823/event/reset      # clears it
+curl -s http://127.0.0.1:47823/event/snapshot   # saves snapshot-N.jpg of each screen
+```
+
+## Your own meme sounds
+
+Menu → **Open sounds folder**, then drop in clips named `done`, `waiting`, `error-1`, `error-2`, `error-3` and `error-long` (mp3, m4a, wav, aiff or caf).
+Until you do, built-in Mac sounds play as placeholders. Only use clips you have the right to use.
 
 ## Run the scene in a browser
 
-```sh
-python3 -m http.server -d web 8765
+```bash
+python3 -m http.server 8765 --directory web
 ```
 
-Open `http://localhost:8765/?debug` and press `h` for the test keys.
+- `http://127.0.0.1:8765/` is the landing page: the live scene with an **Esc** hint. Esc brings in the info page.
+- `http://127.0.0.1:8765/wallpaper.html` is the bare scene with the test keys on screen.
+
+Add `?time=21:00` (Dubai time) or `?theme=nye` to preview a moment. The keys: `1` done, `2` waiting, `3` error, `4` long error, `m` music, `c` call, `s` sleep, `f` Finder, `v` code, `b` chat, `n` night, `d` day, `t` special days.
+
+The landing page uses [Dubai Font](https://www.dubaifont.com). Install it on your Mac to see it locally. To host it, put the files in `web/fonts/` as `Dubai-Light`, `Dubai-Regular`, `Dubai-Medium` and `Dubai-Bold` (`.woff2` or `.ttf`), if the licence allows web use. Otherwise the page falls back to the system font.
 
 ## Deploy your own demo
 
-Import the repository in [Vercel](https://vercel.com/new). `vercel.json` serves the `web` folder with strict security headers.
-No environment variables are needed.
+The demo is static. On Vercel, import the repo: [vercel.json](vercel.json) serves `web/` with a strict content security policy (scripts and styles from the site only, no inline code).
+Any static host works if you serve the `web` folder.
 
 ## Project structure
 
 ```
-khor/
-├── web/                 the scene and the demo site
-│   ├── js/main.js       loop, input, moods, events, Mac bridge
-│   ├── js/world.js      sky, sea, seabed, skyline, fountain, fireworks
-│   ├── js/creatures.js  sea life, birds and boats
-│   ├── js/calendar.js   sun, moon, Hijri dates, holidays
-│   └── js/audio.js      your clips, or placeholder tones
-├── mac/                 the menu-bar app (Swift package)
-├── hooks/               Claude Code, zsh and git hook installers
-├── scripts/             build script, khor-event, media and docs checks
-└── docs/                README media and the wiki source
+build.sh                 build and install the Mac app
+mac/Info.plist
+mac/Sources/             Swift menu-bar app
+  AppDelegate.swift      windows, cursor and clicks, dev events, menu
+  WallpaperWindow.swift  desktop-level window and the desk:// scheme
+  AudioTap.swift         system-audio loudness and bass (Core Audio process tap)
+  SystemWatch.swift      app in front, mic in use, idle, battery
+  EventServer.swift      the 127.0.0.1:47823 listener
+  SoundBoard.swift       your clips, or placeholder sounds
+web/
+  index.html, site.css   landing page (scene plus the Esc info layer)
+  wallpaper.html         the scene the Mac app loads
+  js/main.js             renderer, sky, light, moods, loop
+  js/water.js            reflective sea
+  js/city.js             skyline, landmarks and boats
+  js/life.js             wildlife and swimming
+  js/fx.js               food, splashes, fireworks, fountain, sandstorms
+  js/underwater.js       caustics and depth absorption
+  js/post.js             bloom and the camera finish
+  js/calendar.js         sun, moon and special days
+  vendor/                Three.js r158 and the add-ons it needs (MIT)
+hooks/                   Claude Code hook settings
+docs/wiki/               the user guide (published to the GitHub wiki)
 ```
-
-## Regenerating the media
-
-Every image and GIF here is recorded from the real app.
-
-```sh
-cd scripts && npm install && node readme-media.mjs
-```
-
-It needs `ffmpeg` and `gifsicle`. The diagram source is `scripts/readme/how-it-works.mmd`.
-
-## Roadmap
-
-- Signed, notarised download for people who don't want to build.
-- More cities: holidays and landmarks for Cairo and Alexandria.
-- Rain on the rare rainy days.
-- Per-display scenes that share one renderer.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), add your change to [CHANGELOG.md](CHANGELOG.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Small, local and light on the machine is the rule.
 
 ## Licence and credits
 
-Code under the [MIT licence](LICENSE). Made by [Hatem Soliman](https://hatemsoliman.dev).
-
-- [Three.js](https://threejs.org), MIT, bundled in `web/js`.
-- Banner fonts: [Geist](https://vercel.com/font), [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and [Noto Sans Arabic](https://fonts.google.com/noto/specimen/Noto+Sans+Arabic), all under the SIL Open Font License, licences in `scripts/readme/fonts`.
+[MIT](LICENSE) © Hatem Soliman. Three.js and its add-ons are MIT (see `web/vendor/THREE-LICENSE`).
+The sky model is the Preetham sky from the three.js examples. The water's mirror technique is adapted from the three.js `Water` example.
+The sun position follows the SunCalc approach. Dubai Font is not included; get it from its official site.
+Khor is a personal project and is not affiliated with or endorsed by the Government of Dubai or its tourism bodies.

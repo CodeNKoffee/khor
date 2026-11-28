@@ -1,23 +1,27 @@
 # Your Data and Privacy
 
-Khor has no account, no analytics and makes no network calls.
+Khor runs entirely on your Mac. No account, no analytics, no network calls.
 
-| What | Where it lives | Leaves your Mac? |
-|---|---|---|
-| Settings | `~/.khor/config.json` | No |
-| Your sound clips | `~/.khor/sounds/` | No |
-| Menu choices (mute, beat sync) | macOS user defaults for Khor | No |
-| Hook events | Sent to `127.0.0.1:47017` only | No |
+| It reads | Why |
+|---|---|
+| Cursor position | So the fish can follow and the camera can shift |
+| Where you click, and which on-screen windows are there (positions only) | To feed the fish only on desktop clicks |
+| The name and bundle ID of the app in front | For moods |
+| Whether the microphone is in use (not what it hears) | For the quiet call mood |
+| Seconds since your last input | For sleep |
+| Whether you're on battery | To save power |
+| System audio loudness and bass, about 30 times a second | So the fish can dance. Nothing is recorded. Pausing stops it |
 
-## What it reads
+It never reads keystrokes, window contents or window titles.
 
-- **Cursor position and clicks.** It reads where the pointer is and whether a click hit the bare desktop. It never reads keystrokes.
-- **The app in front.** Only its bundle ID, to pick a mood.
-- **Whether the microphone is in use.** Not the audio itself.
-- **System audio, only in the music mood.** macOS asks for **Screen & System Audio Recording**. Khor turns sound into a few loudness numbers for the fountain and keeps nothing. Turn it off with **Beat sync with music**.
+## What it stores
 
-## Removing everything
+`~/Library/Application Support/Khor/`: your `sounds` and any `snapshot-N.jpg` you asked for. Settings such as mute and the long-meme count are in the app's preferences.
 
-1. Quit Khor and delete `Khor.app`.
-2. Delete `~/.khor`.
-3. Undo the hooks as described in [[Dev Hooks]].
+## The local port
+
+`127.0.0.1:47823` accepts only `/event/<name>` requests from your own Mac and refuses any request that comes from a web page.
+
+## The browser demo
+
+Static files with a strict content security policy. No cookies, trackers or third-party requests.

@@ -26,7 +26,7 @@ Thanks for helping. Khor is small on purpose, and we want to keep it that way.
 ## Ways to help
 
 - New creatures or landmarks (low-poly, built from primitives, no downloaded models).
-- More app bundle IDs for the moods in `mac/Sources/Khor/Monitors.swift`.
+- More app bundle IDs for the moods in `web/js/main.js` (`MOODS`).
 - Holidays for other countries in `web/js/calendar.js`.
 - Testing on different Macs and macOS versions, and reporting what breaks.
 - Better wiki pages in `docs/wiki/`.
@@ -36,26 +36,23 @@ Thanks for helping. Khor is small on purpose, and we want to keep it that way.
 1. [Fork the repo](https://github.com/CodeNKoffee/khor/fork) and clone your fork.
 2. Preview the scene in a browser:
    ```sh
-   python3 -m http.server -d web 8765
+   python3 -m http.server 8765 --directory web
    ```
-   Open `http://localhost:8765/?debug` and press `h` for the test keys.
+   Open `http://127.0.0.1:8765/wallpaper.html` for the scene with test keys, or `/` for the landing page.
 3. Build the Mac app (needs `xcode-select --install`):
    ```sh
-   ./scripts/build-app.sh
+   ./build.sh
    ```
-4. Regenerate README media if you changed how things look:
-   ```sh
-   cd scripts && npm install && node readme-media.mjs
-   ```
+4. Check how it looks on your real desktop with `curl -s http://127.0.0.1:47823/event/snapshot`. The image lands in `~/Library/Application Support/Khor/`.
 
 ## Change checklist
 
 - [ ] The browser preview loads with no console errors.
-- [ ] The Mac app builds with `./scripts/build-app.sh`.
+- [ ] The Mac app builds with `./build.sh`.
 - [ ] New effects pause when the wallpaper is hidden and respect the call mood (silent).
 - [ ] User-facing changes are described in `docs/wiki/`.
 - [ ] One line added under **Unreleased** in [CHANGELOG.md](CHANGELOG.md).
-- [ ] `node scripts/check-docs.mjs` passes.
+- [ ] Screenshots in `docs/readme/` are refreshed if how it looks changed.
 
 ## Style
 
@@ -67,5 +64,5 @@ Thanks for helping. Khor is small on purpose, and we want to keep it that way.
 ## Versions and tags
 
 - We use [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
-- Each release gets one annotated tag (`v1.0.0`), a matching section in [CHANGELOG.md](CHANGELOG.md) and a GitHub release.
+- Each release gets one annotated tag (`v2.0.0`), a matching section in [CHANGELOG.md](CHANGELOG.md) and a GitHub release.
 - Contributors only add lines under **Unreleased**. The maintainer moves them into a version when releasing.
