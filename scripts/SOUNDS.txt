@@ -1,0 +1,19 @@
+Drop your own clips here. Name each one after its event.
+Accepted formats: .mp3 .m4a .wav .aiff. Changes are picked up automatically.
+Any event without a clip plays a built-in placeholder tone.
+
+claude-done       Claude Code finished
+claude-waiting    Claude Code needs you
+error             errors 1-3 in a row
+streak-4          4th error in a row
+streak-5          5th
+streak-6          6th
+streak-7          7th and every one after
+streak-broken     first success after a streak
+git-commit        a commit was made
+food-plop         food dropped in the tank
+firework          firework pop
+iftar-cannon      Ramadan sunset cannon
+wake              tank wakes from sleep
+
+Any other name works too: "khor-event my-sound" plays my-sound.mp3.

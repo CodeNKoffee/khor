@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Open Khor
+    url: https://khor.hatemsoliman.dev
+    about: Try the app before reporting; most questions are answered by using it.
+  - name: Read the user guide
+    url: https://github.com/CodeNKoffee/khor/wiki
+    about: How-tos for every feature, step by step.
+  - name: Report a security problem privately
+    url: https://github.com/CodeNKoffee/khor/security/advisories/new
+    about: Please don't post security problems in public issues.
+  - name: Contributing guide
+    url: https://github.com/CodeNKoffee/khor/blob/main/CONTRIBUTING.md
+    about: How to set up, what we accept, and how releases work.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khor · a live Dubai aquarium wallpaper for macOS</title>
+<meta name="description" content="Khor turns your Mac desktop into a 3D Dubai creek. Fish follow your cursor, the Burj fountain dances to Spotify, and Claude Code gets fireworks.">
+<link rel="canonical" href="https://khor.hatemsoliman.dev/">
+<link rel="alternate" hreflang="en" href="https://khor.hatemsoliman.dev/">
+<link rel="alternate" hreflang="x-default" href="https://khor.hatemsoliman.dev/">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Khor">
+<meta property="og:title" content="Khor · a live Dubai aquarium wallpaper for macOS">
+<meta property="og:description" content="Your desktop becomes a Dubai creek that reacts to your work: fish, flamingos, abras, the Burj fountain and real sunsets.">
+<meta property="og:url" content="https://khor.hatemsoliman.dev/">
+<meta property="og:image" content="https://khor.hatemsoliman.dev/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Khor: the Dubai skyline above a cutaway aquarium with fish and jellyfish">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Khor · a live Dubai aquarium wallpaper for macOS">
+<meta name="twitter:description" content="Your desktop becomes a Dubai creek that reacts to your work.">
+<meta name="twitter:image" content="https://khor.hatemsoliman.dev/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Khor",
+  "alternateName": "خور",
+  "description": "A live 3D wallpaper for macOS: the Dubai skyline above a cutaway aquarium that reacts to your cursor, your apps, your music and your dev tools.",
+  "applicationCategory": "DesktopEnhancementApplication",
+  "operatingSystem": "macOS 14 or later",
+  "url": "https://khor.hatemsoliman.dev/",
+  "image": "https://khor.hatemsoliman.dev/og.png",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "3D Dubai skyline with cursor parallax",
+    "Fish that follow the cursor and scatter on a flick",
+    "Click to feed the fish",
+    "App moods for coding, chat, music, calls and Finder",
+    "Burj fountain synced to the beat of your music",
+    "Claude Code, git and shell hooks with escalating error streaks",
+    "Real sun and moon over Dubai",
+    "UAE National Day, Ramadan, Eid, New Year and Egyptian holidays"
+  ],
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/CodeNKoffee/khor",
+  "author": { "@type": "Person", "name": "Hatem Soliman", "url": "https://hatemsoliman.dev" }
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>
+  <div class="noscript">
+    <h1>Khor</h1>
+    <p>A live 3D wallpaper for macOS. The Dubai skyline sits above a cutaway aquarium. Fish follow your cursor and the Burj fountain dances to your music. Claude Code finishing a task sets off fireworks.</p>
+    <p>This demo needs JavaScript and WebGL. The source is on <a href="https://github.com/CodeNKoffee/khor">GitHub</a>.</p>
+  </div>
+</noscript>
+<div id="hud"></div>
+<div id="hint" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

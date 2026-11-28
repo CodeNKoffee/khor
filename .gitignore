@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Swift / build output
+mac/.build/
+mac/.swiftpm/
+build/
+*.app
+
+# Node (media scripts)
+node_modules/
+scripts/package-lock.json
+
+# Personal files never belong in the repo
+*-my-data.json
+config.local.json
+my-sounds/
+*.mp3
+*.m4a
+*.wav
+*.aiff
+
+# Editors
+.vscode/
+.idea/
+.vercel

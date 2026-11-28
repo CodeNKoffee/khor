@@ -1,0 +1,7 @@
+mac
+hooks
+scripts
+docs
+.github
+*.md
+!web/**

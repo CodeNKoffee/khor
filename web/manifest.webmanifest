@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Khor · Dubai aquarium wallpaper",
+  "short_name": "Khor",
+  "description": "A live Dubai creek and aquarium that reacts to your cursor, apps, music and dev tools.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "categories": ["entertainment", "developer", "personalization"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshot-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "The Dubai skyline above the aquarium on a November morning" }
+  ]
+}

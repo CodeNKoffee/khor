@@ -1,0 +1,1 @@
+[Live demo](https://khor.hatemsoliman.dev) · [Source](https://github.com/CodeNKoffee/khor) · [Report a bug](https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md) · [Changelog](https://github.com/CodeNKoffee/khor/blob/main/CHANGELOG.md) · [MIT licence](https://github.com/CodeNKoffee/khor/blob/main/LICENSE) · Made by [Hatem Soliman](https://hatemsoliman.dev)

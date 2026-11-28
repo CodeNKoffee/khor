@@ -1,0 +1,14 @@
+{
+  "name": "khor-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Tools for regenerating README media and checking links. Not part of the app.",
+  "scripts": {
+    "media": "node readme-media.mjs",
+    "check": "node check-docs.mjs"
+  },
+  "devDependencies": {
+    "mermaid": "10.9.1",
+    "playwright": "1.48.2"
+  }
+}
