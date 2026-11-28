@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-28
+
+Brings back everything from 1.0 that 2.0 left out.
+
+### Added
+- The iftar cannon: during Ramadan it fires at real sunset over Dubai, with a muzzle flash, smoke over the beach and a boom (`iftar-cannon` clip).
+- `hooks/install-hooks.sh`: installs `~/.khor/bin/khor-event`, the Claude Code hooks and the zsh error-streak hook, backs up each file, and is safe to run again.
+- zsh `success` ends an error streak, with fireworks and a falcon after a long one (`streak-broken` clip).
+- Git commits send flamingos flying through `hooks/git-post-commit` (`git-commit` clip).
+- Menu: Mood override, Feed the fish, Summon (whale shark, falcon, flamingos, fireworks), more test events and Beat sync with music.
+- Any other event name plays a matching clip from the sounds folder.
+- 1.0 event names still work (`claude-done`, `claude-waiting`, `git-commit`, `success`, `whale-shark` and others).
+- CI: on every pull request it checks the web scene (syntax, CSP safety, missing files) and builds the Mac app. Dependabot keeps the pinned actions up to date.
+
 ## [2.0.0] - 2026-11-28
 
 A rebuild with a photographic look and a new landing page. The old 1.0 code stays in history at `v1.0.0`.
@@ -24,7 +38,7 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - The Mac app builds with `./build.sh`. The demo homepage is the landing page, and the bare scene is `wallpaper.html`.
 
 ### Removed
-- The iftar cannon, the mood override menu and the `~/.khor` config file.
+- The `~/.khor/config.json` settings file (the menu covers it). The iftar cannon and mood override came back in 2.1.0.
 
 ## [1.0.0] - 2026-11-28
 
@@ -42,6 +56,7 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/CodeNKoffee/khor/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/CodeNKoffee/khor/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/CodeNKoffee/khor/releases/tag/v1.0.0

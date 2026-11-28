@@ -129,6 +129,29 @@ export class Effects {
 
   sandstorm(seconds, t) { this.sandBurstUntil = t + seconds; }
 
+  /** Ramadan's iftar cannon on the beach: a muzzle flash, then a slow cloud of smoke. */
+  iftarCannon() {
+    const x = -700, y = 8, z = -2545;
+    for (let i = 0; i < 90; i++) {
+      this.fireworks.spawn(x, y, z, (Math.random() - 0.5) * 34, 6 + Math.random() * 26, (Math.random() - 0.5) * 34,
+        0.5 + Math.random() * 0.5, 7, 3.6, 1.3);
+    }
+    if (!this.smokeMat) {
+      this.smokeMat = new THREE.SpriteMaterial({ map: dot(), color: 0xd9d6d0, transparent: true, depthWrite: false, opacity: 0 });
+      this.smoke = Array.from({ length: 7 }, () => {
+        const s = new THREE.Sprite(this.smokeMat.clone());
+        s.visible = false;
+        this.scene.add(s);
+        return { sprite: s, age: 99, vx: 0 };
+      });
+    }
+    this.smoke.forEach((p, i) => {
+      p.age = -i * 0.25;
+      p.vx = (Math.random() - 0.3) * 4;
+      p.sprite.position.set(x + (Math.random() - 0.5) * 12, y + 4, z + (Math.random() - 0.5) * 12);
+    });
+  }
+
   update(ctx) {
     const { t, dt, theme, night, audio, fountainOn } = ctx;
     this.time = t;
@@ -149,6 +172,20 @@ export class Effects {
       this.nextFirework = t + (theme.intense ? 0.25 : 0.7) + Math.random() * (theme.intense ? 0.6 : 1.6);
     }
     this.fireworks.update(dt);
+
+    if (this.smoke) {
+      for (const p of this.smoke) {
+        p.age += dt;
+        const s = p.sprite, life = 12;
+        s.visible = p.age > 0 && p.age < life;
+        if (!s.visible) continue;
+        const k = p.age / life;
+        s.scale.setScalar(40 + Math.sqrt(k) * 300);
+        s.position.y += dt * (12 - k * 6);
+        s.position.x += dt * p.vx * 4;
+        s.material.opacity = Math.min(1, p.age * 2.5) * Math.pow(1 - k, 1.5) * 0.8;
+      }
+    }
 
     // fountain show in front of the skyline, driven by the music
     this.fountainLevel += ((fountainOn ? 1 : 0) - this.fountainLevel) * Math.min(1, dt * 0.8);

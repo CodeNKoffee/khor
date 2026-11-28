@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -46,7 +46,7 @@ makes a hammour leap, and four errors in a row bring a sandstorm.
 - [How it works](#how-it-works)
 - [Your privacy](#your-privacy)
 - [Build and run](#build-and-run)
-- [Connect Claude Code](#connect-claude-code)
+- [Connect your dev tools](#connect-your-dev-tools)
 - [Your own meme sounds](#your-own-meme-sounds)
 - [Run the scene in a browser](#run-the-scene-in-a-browser)
 - [Deploy your own demo](#deploy-your-own-demo)
@@ -64,14 +64,16 @@ makes a hammour leap, and four errors in a row bring a sandstorm.
 | **Flick** | A fast cursor flick scatters nearby fish. The shy dugong swims off if you come close. |
 | **Clicks** | A click on the bare desktop drops food. Hammour and shrimp come to eat. |
 | **App moods** | Coding: calm, slower water. Chat apps: busy, darting fish. Finder: the fish swim up to say hi. |
-| **Music** | After 8 seconds of audio, the fish dance to the bass and the fountain show starts. This works with any player, YouTube Music in a browser included. |
+| **Music** | After 8 seconds of audio played on this Mac, the fish dance to the bass and the fountain show starts. This works with any player: Spotify, Apple Music, or YouTube Music in Arc, Safari or Chrome. |
 | **Calls** | When the microphone is in use, the scene goes quiet and the meme sounds are muted. |
 | **Idle** | After 5 minutes, the lights dim and the fish sleep on the sand. |
 | **Claude Code** | Done: victory sound, a fish leaps, the falcon swoops. Waiting: the fish line up and blow bubbles. |
-| **Error streaks** | Short meme sounds that get longer. From the fourth error in a row (you can change this), a long meme and a sandstorm. |
+| **Shell error streaks** | With the zsh hook, failed commands play short meme sounds that get longer. From the fourth in a row (you can change this), a long meme and a sandstorm. One successful command ends the streak, with fireworks if it was a long one. |
+| **Git commits** | With the post-commit hook, flamingos take off. |
+| **Menu-bar controls** | Mood override, feed the fish, summon the whale shark, falcon, flamingos or fireworks, test events, mute, beat sync, pause and open at login. |
 | **Sea life** | Hammour, sea turtles, a dugong grazing seagrass, jellyfish, shrimp and a rare whale shark. |
 | **Above water** | Flamingos on a sandbar, a flamingo flock and a falcon flying past, dhows and abras. |
-| **Special days** | UAE National Day, Commemoration Day, New Year's Eve, Ramadan, both Eids, Islamic New Year, Mawlid, Egypt's Jan 7, Jan 25, Apr 25, Jun 30, Jul 23, Oct 6 and Sham El-Nessim, plus summer sandstorms. |
+| **Special days** | UAE National Day, Commemoration Day, New Year's Eve, Ramadan with the iftar cannon at real sunset, both Eids, Islamic New Year, Mawlid, Egypt's Jan 7, Jan 25, Apr 25, Jun 30, Jul 23, Oct 6 and Sham El-Nessim, plus summer sandstorms. |
 
 ## How it looks real
 
@@ -95,6 +97,7 @@ When the desktop is fully covered, or you pause it from the menu, rendering stop
 - No account, no analytics, no network calls.
 - It never reads keystrokes. It reads the cursor position, the bundle ID and name of the app in front, whether the microphone is in use, and how long since your last input.
 - **System audio:** after you allow System Audio Recording, Khor measures loudness and bass about 30 times a second while it runs. Nothing is recorded or stored. Pausing the scene stops the audio tap.
+- **zsh hook:** it sends only `error` or `success`, never the command you ran.
 - **Desktop clicks:** to tell a desktop click from a click in an app, it checks window positions on screen. It never reads window contents or titles.
 - **Your files:** your sounds and debug snapshots stay in `~/Library/Application Support/Khor`.
 
@@ -111,9 +114,20 @@ cd khor
 Look for the fish in the menu bar. From there you can pause, mute, test events, change when the long meme plays, preview special days, and turn on Open at login.
 On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new signature every time, so it may ask again after you rebuild.
 
-## Connect Claude Code
+## Connect your dev tools
 
-Add these hooks to `~/.claude/settings.json` (also in [hooks/claude-code-hooks.json](hooks/claude-code-hooks.json)):
+One script sets up everything it safely can. It backs up each file before changing it and is safe to run again:
+
+```bash
+./hooks/install-hooks.sh
+```
+
+- **Installs** `~/.khor/bin/khor-event`, a tiny wrapper around `curl`.
+- **Claude Code:** adds the Stop (done) and Notification (waiting) hooks to `~/.claude/settings.json`, unless they're already there.
+- **zsh:** adds a block to `~/.zshrc` that sends `error` when a command fails and `success` when one works. Ctrl-C isn't counted.
+- **git:** prints how to copy `hooks/git-post-commit` into a repository, so flamingos take off on each commit.
+
+Prefer to do it by hand? Add these hooks to `~/.claude/settings.json` (also in [hooks/claude-code-hooks.json](hooks/claude-code-hooks.json)):
 
 ```json
 {
@@ -130,13 +144,18 @@ Anything can send events, and requests from web pages are refused:
 curl -s http://127.0.0.1:47823/event/done
 curl -s http://127.0.0.1:47823/event/waiting
 curl -s http://127.0.0.1:47823/event/error      # adds to the error streak
-curl -s http://127.0.0.1:47823/event/reset      # clears it
+curl -s http://127.0.0.1:47823/event/success    # ends a streak (fireworks if it was long)
+curl -s http://127.0.0.1:47823/event/commit     # flamingos take off
+curl -s http://127.0.0.1:47823/event/iftar      # the iftar cannon
+curl -s http://127.0.0.1:47823/event/whale-shark   # also falcon, flamingos, fireworks, feed
+curl -s http://127.0.0.1:47823/event/reset      # clears the streak
 curl -s http://127.0.0.1:47823/event/snapshot   # saves snapshot-N.jpg of each screen
 ```
 
 ## Your own meme sounds
 
-Menu → **Open sounds folder**, then drop in clips named `done`, `waiting`, `error-1`, `error-2`, `error-3` and `error-long` (mp3, m4a, wav, aiff or caf).
+Menu → **Open sounds folder**, then drop in clips named `done`, `waiting`, `error-1`, `error-2`, `error-3`, `error-long`, `streak-broken`, `git-commit` and `iftar-cannon` (mp3, m4a, wav, aiff or caf).
+Any other event name you send plays a clip with that name, so `khor-event airhorn` plays `airhorn.mp3`.
 Until you do, built-in Mac sounds play as placeholders. Only use clips you have the right to use.
 
 ## Run the scene in a browser
@@ -148,7 +167,7 @@ python3 -m http.server 8765 --directory web
 - `http://127.0.0.1:8765/` is the landing page: the live scene with an **Esc** hint. Esc brings in the info page.
 - `http://127.0.0.1:8765/wallpaper.html` is the bare scene with the test keys on screen.
 
-Add `?time=21:00` (Dubai time) or `?theme=nye` to preview a moment. The keys: `1` done, `2` waiting, `3` error, `4` long error, `m` music, `c` call, `s` sleep, `f` Finder, `v` code, `b` chat, `n` night, `d` day, `t` special days.
+Add `?time=21:00` (Dubai time) or `?theme=nye` to preview a moment. The keys: `1` done, `2` waiting, `3` error, `4` long error, `o` success, `g` commit, `i` iftar cannon, `m` music, `c` call, `s` sleep, `f` Finder, `v` code, `b` chat, `k` whale shark, `j` falcon, `y` flamingos, `w` fireworks, `n` night, `d` day, `t` special days.
 
 The landing page uses [Dubai Font](https://www.dubaifont.com). Install it on your Mac to see it locally. To host it, put the files in `web/fonts/` as `Dubai-Light`, `Dubai-Regular`, `Dubai-Medium` and `Dubai-Bold` (`.woff2` or `.ttf`), if the licence allows web use. Otherwise the page falls back to the system font.
 
@@ -181,7 +200,9 @@ web/
   js/post.js             bloom and the camera finish
   js/calendar.js         sun, moon and special days
   vendor/                Three.js r158 and the add-ons it needs (MIT)
-hooks/                   Claude Code hook settings
+hooks/                   install-hooks.sh, the git post-commit hook, Claude Code hook settings
+scripts/                 khor-event and the wiki publisher
+.github/workflows/ci.yml checks the web scene and builds the Mac app on every pull request
 docs/wiki/               the user guide (published to the GitHub wiki)
 ```
 

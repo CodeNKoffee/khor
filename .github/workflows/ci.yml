@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web scene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: JavaScript parses as ES modules
+        run: |
+          for f in web/js/*.js; do
+            cp "$f" "$RUNNER_TEMP/check.mjs"
+            node --check "$RUNNER_TEMP/check.mjs" || { echo "::error file=$f::syntax error"; exit 1; }
+          done
+
+      - name: Pages fit the demo's content security policy
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          bad = []
+          for f in glob.glob("web/*.html"):
+              s = open(f, encoding="utf-8").read()
+              for m in re.finditer(r"<script\b([^>]*)>", s):
+                  attrs = m.group(1)
+                  if "src=" not in attrs and "application/ld+json" not in attrs:
+                      bad.append(f"{f}: inline script")
+              if re.search(r"<style\b", s) or re.search(r"\sstyle=\"", s) or re.search(r"\son[a-z]+=\"", s):
+                  bad.append(f"{f}: inline style or event handler")
+              for ref in re.findall(r"(?:src|href)=\"(\./[^\"#?]+)\"", s):
+                  if not glob.glob("web/" + ref[2:]):
+                      bad.append(f"{f}: missing {ref}")
+          print("\n".join(bad) or "All pages are CSP-safe and their local files exist.")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Shell scripts parse
+        run: |
+          bash -n hooks/install-hooks.sh
+          sh -n scripts/khor-event
+          sh -n hooks/git-post-commit
+          bash -n build.sh || zsh -n build.sh
+
+  mac:
+    name: Mac app
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Khor.app
+        run: ./build.sh
+
+      - name: App bundle is complete
+        run: |
+          test -x build/Khor.app/Contents/MacOS/Khor
+          test -f build/Khor.app/Contents/Resources/web/wallpaper.html
+          plutil -lint build/Khor.app/Contents/Info.plist
+          codesign --verify --verbose build/Khor.app

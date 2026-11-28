@@ -48,7 +48,7 @@ Thanks for helping. Khor is small on purpose, and we want to keep it that way.
 ## Change checklist
 
 - [ ] The browser preview loads with no console errors.
-- [ ] The Mac app builds with `./build.sh`.
+- [ ] The Mac app builds with `./build.sh` (CI checks this too).
 - [ ] New effects pause when the wallpaper is hidden and respect the call mood (silent).
 - [ ] User-facing changes are described in `docs/wiki/`.
 - [ ] One line added under **Unreleased** in [CHANGELOG.md](CHANGELOG.md).

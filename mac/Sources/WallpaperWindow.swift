@@ -91,9 +91,16 @@ final class WallpaperWindow: NSWindow, WKNavigationDelegate, WKScriptMessageHand
         }
     }
 
-    /// Messages from the scene. Currently only debug snapshots: saved next to the sounds folder.
+    var onSound: ((String) -> Void)?
+
+    /// Messages from the scene: sound requests (only names the app allows) and debug snapshots.
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard let body = message.body as? [String: Any], body["type"] as? String == "snapshot",
+        guard let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
+        if type == "sound", let key = body["key"] as? String {
+            onSound?(key)
+            return
+        }
+        guard type == "snapshot",
               let dataURL = body["data"] as? String, let comma = dataURL.firstIndex(of: ","),
               let data = Data(base64Encoded: String(dataURL[dataURL.index(after: comma)...])) else { return }
         let index = NSScreen.screens.firstIndex(of: targetScreen) ?? 0

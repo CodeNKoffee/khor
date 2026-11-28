@@ -12,7 +12,7 @@ Khor runs entirely on your Mac. No account, no analytics, no network calls.
 | Whether you're on battery | To save power |
 | System audio loudness and bass, about 30 times a second | So the fish can dance. Nothing is recorded. Pausing stops it |
 
-It never reads keystrokes, window contents or window titles.
+It never reads keystrokes, window contents or window titles. The zsh hook sends only `error` or `success`, never the command.
 
 ## What it stores
 
