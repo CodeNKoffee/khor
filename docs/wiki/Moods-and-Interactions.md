@@ -7,7 +7,8 @@
 | Move the cursor | Fish follow slowly, ripples spread on the surface, and the camera shifts with a little parallax |
 | Flick the cursor fast | Nearby fish scatter |
 | Come close to the dugong | It swims away, then drifts back to its seagrass |
-| Click the bare desktop | Food is thrown to that spot, lands with a plop and sinks. Hammour and shrimp race to eat |
+| Press ⌃⌥F (Control-Option-F) | Food is thrown to where the cursor is, lands with a plop and sinks. The fish and shrimp race to eat |
+| Click the bare desktop | The same, if **Feed with desktop clicks** is on in the menu. It's off by default, because on recent macOS clicking the wallpaper also hides your windows |
 | Stay away 5 minutes | The lights dim and the fish sleep on the sand |
 
 Clicks inside app windows are ignored: only clicks on the desktop feed the fish.

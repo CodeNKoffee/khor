@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -20,6 +21,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         get { let v = UserDefaults.standard.integer(forKey: "longMemeAt"); return v == 0 ? 4 : v }
         set { UserDefaults.standard.set(newValue, forKey: "longMemeAt") }
     }
+    /// Clicking the desktop on recent macOS also hides your windows ("Click wallpaper to reveal desktop"),
+    /// so feeding by click is opt-in. The hotkey is the everyday way to feed.
+    private var feedOnClick: Bool {
+        get { UserDefaults.standard.bool(forKey: "feedOnClick") }
+        set { UserDefaults.standard.set(newValue, forKey: "feedOnClick") }
+    }
+    private var hotKey: EventHotKeyRef?
     private var beatSync: Bool {
         get { UserDefaults.standard.object(forKey: "beatSync") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "beatSync") }
@@ -36,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         setupMenu()
         startMouse()
         NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { [weak self] _ in self?.globalClick() }
+        registerFeedHotKey()
 
         watch.onApp = { [weak self] bundle, name in self?.broadcast("app", ["bundle": bundle, "name": name]) }
         watch.onMic = { [weak self] active in
@@ -70,8 +79,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let alert = NSAlert()
             alert.messageText = "Khor is running"
             alert.informativeText = """
-                Dubai is now behind your desktop icons. Look for the fish in the menu bar: it has everything, \
-                including Quit.
+                Dubai is now behind your desktop icons. Look for خور in the menu bar: it has everything, \
+                including Quit. Press Control-Option-F to throw food to the fish.
 
                 After you quit, open Khor again from Launchpad, Spotlight or the Applications folder.
                 """
@@ -156,14 +165,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// A click only feeds the fish when it lands on the bare desktop, not inside an app window.
+    /// With "Feed with desktop clicks" on, a click feeds the fish when it lands on the bare desktop.
     private func globalClick() {
         let p = NSEvent.mouseLocation
-        guard isDesktop(at: p) else { return }
+        guard feedOnClick, isDesktop(at: p) else { return }
+        feed(at: p)
+    }
+
+    /// Throw food towards the cursor (the scene works out where that is on the water).
+    private func feed(at p: NSPoint) {
+        sounds.play("feed", fallback: ["Pop"])
         for w in windows where w.targetScreen.frame.contains(p) {
             let f = w.targetScreen.frame
             w.send("click", ["x": (p.x - f.minX) / f.width, "y": 1 - (p.y - f.minY) / f.height])
         }
+    }
+
+    /// Control-Option-F feeds the fish wherever the cursor is, from any app. A Carbon hotkey needs no
+    /// Accessibility or Input Monitoring permission, and Khor sees no other keys.
+    private func registerFeedHotKey() {
+        var type = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        let me = Unmanaged.passUnretained(self).toOpaque()
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, data in
+            guard let data else { return noErr }
+            let app = Unmanaged<AppDelegate>.fromOpaque(data).takeUnretainedValue()
+            DispatchQueue.main.async { app.feed(at: NSEvent.mouseLocation) }
+            return noErr
+        }, 1, &type, me, nil)
+        let id = EventHotKeyID(signature: OSType(0x4B484F52), id: 1) // 'KHOR'
+        RegisterEventHotKey(UInt32(kVK_ANSI_F), UInt32(controlKey | optionKey), id, GetApplicationEventTarget(), 0, &hotKey)
     }
 
     private func isDesktop(at p: NSPoint) -> Bool {
@@ -221,6 +251,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             sounds.play("iftar-cannon", fallback: ["Submarine", "Basso"])
             broadcast("dev", ["kind": "iftar"])
         case "whale-shark", "falcon", "flamingos", "fireworks", "feed":
+            sounds.play(name, fallback: [])
             broadcast("summon", ["what": name])
         case "snapshot":
             broadcast("snapshot", [:])
@@ -237,8 +268,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: menu bar
 
     private func setupMenu() {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        if let image = NSImage(systemSymbolName: "fish", accessibilityDescription: "Khor") {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let image = NSImage(named: "MenuIcon") { // the خور wordmark, tinted by macOS for light and dark menu bars
+            image.isTemplate = true
+            image.size = NSSize(width: 23, height: 16)
+            image.accessibilityDescription = "Khor"
+            statusItem.button?.image = image
+        } else if let image = NSImage(systemSymbolName: "fish", accessibilityDescription: "Khor") {
             image.isTemplate = true
             statusItem.button?.image = image
         } else {
@@ -265,7 +301,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(submenu("Mood", moods))
 
-        menu.addItem(item("Feed the fish", #selector(feed)))
+        let feedItem = item("Feed the fish", #selector(feedFromMenu))
+        feedItem.keyEquivalent = "f"; feedItem.keyEquivalentModifierMask = [.control, .option]
+        menu.addItem(feedItem)
         let summon = NSMenu()
         for (title, ev) in [("Whale shark", "whale-shark"), ("Falcon", "falcon"), ("Flamingos", "flamingos"), ("Fireworks", "fireworks")] {
             let i = item(title, #selector(sendEvent(_:)))
@@ -319,6 +357,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let login = item("Open at login", #selector(toggleLogin))
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
+        let clickFeed = item("Feed with desktop clicks", #selector(toggleClickFeed))
+        clickFeed.state = feedOnClick ? .on : .off
+        clickFeed.toolTip = "Off by default: on recent macOS, clicking the desktop also hides your windows."
+        menu.addItem(clickFeed)
         menu.addItem(item("Open sounds folder", #selector(openSounds)))
         menu.addItem(item("Reload scene", #selector(reloadScene)))
         menu.addItem(.separator())
@@ -343,7 +385,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         moodOverride = sender.representedObject as? String
         broadcast("moodOverride", ["mood": moodOverride ?? "auto"])
     }
-    @objc private func feed() { broadcast("summon", ["what": "feed"]) }
+    @objc private func feedFromMenu() { handleEvent("feed") }
+    @objc private func toggleClickFeed() { feedOnClick.toggle() }
     @objc private func sendEvent(_ sender: NSMenuItem) {
         if let ev = sender.representedObject as? String { handleEvent(ev) }
     }

@@ -1,7 +1,7 @@
 # FAQ
 
 **The wallpaper doesn't show.**
-Make sure Khor is running (fish in the menu bar). Then choose **Reload scene**, and **Resume scene** if it's paused.
+Make sure Khor is running (خور in the menu bar). Then choose **Reload scene**, and **Resume scene** if it's paused.
 
 **Where do I play music for the fish to dance?**
 On the Mac that runs Khor: Spotify, Apple Music, or YouTube Music in any browser (Arc, Safari, Chrome). Khor listens to the Mac's own sound output.
@@ -27,7 +27,7 @@ It uses long-standing public APIs: a desktop-level window, WebKit and a Core Aud
 
 ## I quit Khor. How do I start it again?
 
-Open it like any app: **Launchpad**, **Spotlight** (⌘ Space, type "Khor") or the **Applications** folder. It has no Dock icon because it lives in the menu bar. Choose **Open at login** in the fish menu to start it with your Mac.
+Open it like any app: **Launchpad**, **Spotlight** (⌘ Space, type "Khor") or the **Applications** folder. It has no Dock icon because it lives in the menu bar. Choose **Open at login** in the Khor menu to start it with your Mac.
 
 ## Why does Khor follow my Mac's clock and not Dubai's?
 

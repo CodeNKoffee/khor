@@ -22,6 +22,97 @@ function twist(geo, turns) {
   return geo;
 }
 
+/** Burj Al Arab, 321 m: two glass wings in a V that meet at the mast, a white fabric sail across the open side,
+ *  white X-braced exoskeleton trusses along the curve, the helipad and the cantilevered sky restaurant. */
+function burjAlArab() {
+  const group = new THREE.Group();
+  const front = (t) => { // the sail's curved leading edge, base to crown: [distance from the mast, height]
+    const a = [128, 0], c = [150, 185], b = [14, 296], k = 1 - t;
+    return [k * k * a[0] + 2 * k * t * c[0] + t * t * b[0], k * k * a[1] + 2 * k * t * c[1] + t * t * b[1]];
+  };
+  const spread = (x) => 6 + x * 0.36; // half-width of the V's open side at that depth
+  const levels = 56;
+  const wingPos = [], wingUV = [], memPos = [], memUV = [], idx = [], midx = [];
+  const cols = 10;
+  for (let i = 0; i <= levels; i++) {
+    const [x, y] = front(i / levels), w = spread(x);
+    for (const side of [-1, 1]) for (let j = 0; j <= cols; j++) { // glass wing from the mast to the sail edge
+      const f = j / cols;
+      wingPos.push(x * f, y, side * w * f);
+      wingUV.push(f * 6 * (side > 0 ? 1 : -1), y / 18);
+    }
+    for (let j = 0; j <= 16; j++) { // fabric sail, bowed outward between the wing tips
+      const f = j / 16;
+      memPos.push(x + Math.sin(f * Math.PI) * (3 + w * 0.14), y, -w + 2 * w * f);
+      memUV.push(f, y / 300);
+    }
+  }
+  const row = (cols + 1) * 2;
+  for (let i = 0; i < levels; i++) for (let s = 0; s < 2; s++) for (let j = 0; j < cols; j++) {
+    const a0 = i * row + s * (cols + 1) + j, a1 = a0 + row;
+    idx.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1);
+  }
+  for (let i = 0; i < levels; i++) for (let j = 0; j < 16; j++) {
+    const a0 = i * 17 + j, a1 = a0 + 17;
+    midx.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1);
+  }
+  const mk = (pos, uv, index) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(index); g.computeVertexNormals();
+    return g;
+  };
+  const glass = facade(12, { tint: '#7d95a3', warm: 0.95, density: 0.32, cols: 14, rows: 30 });
+  const wings = new THREE.MeshStandardMaterial({ map: glass.map, emissiveMap: glass.emissive, emissive: 0xffffff, emissiveIntensity: 0,
+    roughness: 0.35, metalness: 0.35, side: THREE.DoubleSide, envMapIntensity: 0.8 });
+  const membrane = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, emissive: 0xdfe8ff, emissiveIntensity: 0, roughness: 0.6, side: THREE.DoubleSide });
+  const white = new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 0.45, metalness: 0.2 });
+  group.add(new THREE.Mesh(mk(wingPos, wingUV, idx), wings), new THREE.Mesh(mk(memPos, memUV, midx), membrane));
+
+  // exoskeleton: X-braced trusses running up the curve on both wings, just behind the sail edge
+  const strut = new THREE.CylinderGeometry(1, 1, 1, 6);
+  const members = [];
+  const edge = (t, side, inset) => { const [x, y] = front(t), w = spread(x); return new THREE.Vector3(x * (1 - inset), y, side * (w * (1 - inset) + 2.5)); };
+  for (const side of [-1, 1]) {
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n * 0.93, t1 = (i + 1) / n * 0.93;
+      const o0 = edge(t0, side, 0), o1 = edge(t1, side, 0), i0 = edge(t0, side, 0.2), i1 = edge(t1, side, 0.2);
+      members.push([o0, o1, 2.2], [i0, i1, 1.6], [o0, i1, 1.3], [i0, o1, 1.3]);
+    }
+  }
+  // the mast: the spine at the back, rising above the roof
+  members.push([new THREE.Vector3(-0.5, 0, 0), new THREE.Vector3(0.5, 321, 0), 3.4]);
+  const trusses = new THREE.InstancedMesh(strut, white, members.length);
+  const up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), m = new THREE.Matrix4(), d = new THREE.Vector3();
+  members.forEach(([a, b, r], i) => {
+    d.subVectors(b, a); const len = d.length();
+    q.setFromUnitVectors(up, d.normalize());
+    m.compose(a.clone().add(b).multiplyScalar(0.5), q, new THREE.Vector3(r, len, r));
+    trusses.setMatrixAt(i, m);
+  });
+  group.add(trusses);
+
+  // helipad on one side near the crown, and the sky restaurant cantilevered from the other
+  const [hx, hy] = front(0.72);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(12, 12, 1.6, 28), white);
+  pad.position.set(hx * 0.55, hy, -(spread(hx) * 0.55 + 16));
+  const padArm = new THREE.Mesh(new THREE.BoxGeometry(4, 2, 18), white);
+  padArm.position.set(hx * 0.55, hy - 3, -(spread(hx) * 0.55 + 6));
+  const pod = new THREE.Mesh(new THREE.CapsuleGeometry(6, 30, 6, 16), white);
+  pod.rotation.z = Math.PI / 2; pod.position.set(26, 200, spread(26) + 7);
+  group.add(pad, padArm, pod);
+
+  // island and podium
+  const island = new THREE.Mesh(new THREE.CylinderGeometry(78, 90, 4, 40), new THREE.MeshStandardMaterial({ color: 0xcfc2a2, roughness: 1 }));
+  island.position.set(60, 0.5, 0);
+  const podium = new THREE.Mesh(new THREE.CylinderGeometry(58, 62, 12, 40), white);
+  podium.position.set(60, 6, 0);
+  group.add(island, podium);
+  return { group, membrane, wings };
+}
+
 export function buildCity(scene) {
   const r = seeded(2025);
   const city = new THREE.Group();
@@ -176,23 +267,12 @@ export function buildCity(scene) {
   frame.position.set(-1500, 0, -4500); frame.rotation.y = 0.15;
   city.add(frame);
 
-  // --- Burj Al Arab: sail on its own island ---
-  const sailShape = new THREE.Shape();
-  sailShape.moveTo(0, 0); sailShape.lineTo(135, 0);
-  sailShape.quadraticCurveTo(150, 190, 12, 300); sailShape.lineTo(0, 321); sailShape.lineTo(0, 0);
-  const sailGeo = scaleUV(new THREE.ExtrudeGeometry(sailShape, { depth: 46, bevelEnabled: false, curveSegments: 24 }), 1 / 30, 1 / 160);
-  sailGeo.translate(0, 0, -23);
-  // matte fabric-and-glass facade with warm windows, so it no longer mirrors the sky as a flat slab
-  const sailFacade = facade(12, { tint: '#ece8df', warm: 0.95, density: 0.3, cols: 20, rows: 40 });
-  const sailMat = new THREE.MeshStandardMaterial({
-    map: sailFacade.map, emissive: 0xdfe8ff, emissiveIntensity: 0, // floodlit evenly at night, like the real hotel
-    roughness: 0.75, metalness: 0, envMapIntensity: 0.35,
-  });
-  const sail = new THREE.Mesh(sailGeo, sailMat);
-  sail.position.set(1100, 0, -3900); sail.rotation.y = -0.55; // in front of the skyline, in its own gap
-  const island = new THREE.Mesh(new THREE.CylinderGeometry(70, 80, 4, 32), new THREE.MeshStandardMaterial({ color: 0xcfc2a2, roughness: 1 }));
-  island.position.set(1100, 0.5, -3900);
-  city.add(sail, island);
+  // --- Burj Al Arab, on its own island ---
+  const baa = burjAlArab();
+  const sailMat = baa.membrane;
+  glowMaterials.push(baa.wings);
+  baa.group.position.set(1100, 0, -3900); baa.group.rotation.y = -0.55; // in front of the skyline, in its own gap
+  city.add(baa.group);
 
   // --- promenade lights along the beach (they reflect in the sea at night) ---
   const lightCount = 600;

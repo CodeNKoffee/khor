@@ -19,6 +19,8 @@ my-sounds/
 *.m4a
 *.wav
 *.aiff
+# ...except Khor's own synthesised set (scripts/make-sounds.py)
+!web/sounds/*.wav
 
 # Editors
 .vscode/

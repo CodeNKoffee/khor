@@ -13,10 +13,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 swiftc -O -swift-version 5 -target arm64-apple-macos14.4 \
   mac/Sources/*.swift -o "$APP/Contents/MacOS/Khor" \
   -framework AppKit -framework WebKit -framework CoreAudio -framework AudioToolbox \
-  -framework Network -framework IOKit -framework ServiceManagement
+  -framework Network -framework IOKit -framework ServiceManagement -framework Carbon
 
 cp mac/Info.plist "$APP/Contents/Info.plist"
-cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp mac/AppIcon.icns mac/MenuIcon.png mac/MenuIcon@2x.png "$APP/Contents/Resources/"
 cp -R web "$APP/Contents/Resources/web"
 codesign --force --sign - "$APP"
 echo "Built $APP"

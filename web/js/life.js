@@ -3,6 +3,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { underwater } from './underwater.js';
 import { fishSkin, turtleShell, seeded } from './textures.js';
+import { buildFish, SPECIES, swimMaterial, finGeometry } from './fish.js';
 
 const V3 = THREE.Vector3;
 const _a = new V3(), _b = new V3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
@@ -58,35 +59,6 @@ function bodyGeometry({ height, width, a = 0.8, b = 0.6, headWide = 0, rings = 2
   return g;
 }
 
-/** Fin from [z, y] points (vertical fin) or [z, x] points when horizontal. */
-function finGeometry(points, horizontal = false) {
-  const shape = new THREE.Shape(points.map(([z, v]) => new THREE.Vector2(z, v)));
-  const g = new THREE.ShapeGeometry(shape, 8);
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const z = p.getX(i), v = p.getY(i);
-    if (horizontal) p.setXYZ(i, v, 0, z); else p.setXYZ(i, 0, v, z);
-  }
-  g.computeVertexNormals();
-  return g;
-}
-
-function swimMaterial(params, swim) {
-  const m = underwater(new THREE.MeshStandardMaterial(params));
-  m.userData.patchKey = 'swim';
-  m.userData.patchVertex = (vs, shader) => {
-    shader.uniforms.uSwim = swim.phase;
-    shader.uniforms.uAmp = swim.amp;
-    shader.uniforms.uK = swim.k;
-    return 'uniform float uSwim; uniform float uAmp; uniform float uK;\n' + vs.replace('#include <begin_vertex>', `
-      #include <begin_vertex>
-      float fu = clamp(position.z + 0.5, 0.0, 1.0);
-      transformed.x += sin(position.z * uK - uSwim) * uAmp * pow(1.0 - fu, 1.7);
-    `);
-  };
-  return m;
-}
-
 // ---------- base swimmer ----------
 class Swimmer {
   constructor(group, { speed = 1.2, turn = 2.5, length = 1, wag = 7 } = {}) {
@@ -124,23 +96,16 @@ class Swimmer {
 }
 
 // ---------- species ----------
-function makeHammour(r, i) {
+/** One fish of a real Gulf species, at a natural size for its kind. */
+function makeFish(kind, r, i) {
   const g = new THREE.Group();
-  const swimmer = new Swimmer(g, { speed: 1.3, length: 1, wag: 6 });
-  const skin = fishSkin('hammour', 10 + i);
-  const body = swimMaterial({ map: skin, roughness: 0.55, metalness: 0.05 }, swimmer.swim);
-  const fin = swimMaterial({ color: 0x5a4330, roughness: 0.8, side: THREE.DoubleSide }, swimmer.swim);
-  g.add(new THREE.Mesh(bodyGeometry({ height: 0.33, width: 0.2, a: 0.78, b: 0.55 }), body));
-  g.add(new THREE.Mesh(finGeometry([[-0.46, 0.02], [-0.6, 0.15], [-0.67, 0.08], [-0.68, -0.06], [-0.6, -0.14], [-0.46, -0.02]]), fin));
-  g.add(new THREE.Mesh(finGeometry([[0.18, 0.12], [0.06, 0.24], [-0.18, 0.23], [-0.36, 0.12], [-0.36, 0.09], [0.18, 0.1]]), fin));
-  g.add(new THREE.Mesh(finGeometry([[-0.1, -0.1], [-0.3, -0.19], [-0.36, -0.08]]), fin));
-  const pect = finGeometry([[0.14, 0], [0.04, 0.12], [-0.02, 0.1], [0.06, 0]], true);
-  [-1, 1].forEach((s) => { const p = new THREE.Mesh(pect, fin); p.position.set(s * 0.09, -0.04, 0); p.scale.x = s; g.add(p); });
-  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.1, metalness: 0.3 });
-  [-1, 1].forEach((s) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), eyeMat); e.position.set(s * 0.07, 0.05, 0.36); g.add(e); });
-  const scale = 1.0 + r() * 0.55;
-  g.scale.setScalar(scale);
-  swimmer.length = scale;
+  const sp = SPECIES[kind];
+  const swimmer = new Swimmer(g, { speed: sp.speed, length: 1, wag: sp.wag, turn: sp.turn ?? 2.5 });
+  buildFish(kind, g, swimmer.swim, i);
+  const size = sp.size[0] + r() * (sp.size[1] - sp.size[0]);
+  g.scale.setScalar(size);
+  swimmer.length = size;
+  swimmer.kind = kind;
   return swimmer;
 }
 
@@ -322,18 +287,34 @@ export class Life {
     this.fx = fx;
     const r = this.r = seeded(99);
 
-    this.fish = Array.from({ length: 11 }, (_, i) => {
-      const f = makeHammour(r, i);
+    const kinds = ['hammour', 'sheri', 'safi', 'angelfish', 'kingfish'].flatMap((k) => Array(SPECIES[k].count).fill(k));
+    this.fish = kinds.map((kind, i) => {
+      const f = makeFish(kind, r, i);
       f.pos.copy(randomSpot(r));
       f.target.copy(randomSpot(r));
       f.nextWander = 0;
       f.orbit = r() * Math.PI * 2;
-      f.orbitR = 1.6 + r() * 2.2;
+      f.orbitR = (1.6 + r() * 2.2) * (kind === 'kingfish' ? 1.8 : 1);
       f.scaredUntil = -1;
       f.flee = new V3();
       f.idx = i;
       scene.add(f.obj);
       return f;
+    });
+
+    // a school of ooma (sardines): many small silver fish that move as one and scatter from the cursor
+    this.school = { center: new V3(-6, -1.4, -20), goal: new V3(-6, -1.4, -20), nextGoal: 0, scaredUntil: -1, from: new V3() };
+    const groups = [0, 1, 2].map(() => ({ phase: { value: 0 }, amp: { value: 0.09 }, k: { value: 9 } }));
+    this.schoolGroups = groups;
+    this.sardines = Array.from({ length: 36 }, (_, i) => {
+      const g = new THREE.Group();
+      buildFish('sardine', g, groups[i % 3], 50);
+      const s = 0.14 + r() * 0.04;
+      g.scale.setScalar(s);
+      const off = new V3(r() - 0.5, (r() - 0.5) * 0.5, r() - 0.5).normalize().multiplyScalar(0.5 + r() * 1.1);
+      g.position.copy(this.school.center).add(off);
+      scene.add(g);
+      return { obj: g, pos: g.position, vel: new V3(), off, quat: g.quaternion };
     });
 
     this.shark = makeWhaleShark();
@@ -518,6 +499,31 @@ export class Life {
       f.swim.phase.value += dt * 18;
       if (!L.splashed && y > 0) { L.splashed = true; this.fx.splash(f.pos.x, f.pos.z, 1); }
       if (L.splashed && y < -0.3) { this.fx.splash(f.pos.x, f.pos.z, 1.3); this.leaper = null; f.vel.set(0, -1, -1); }
+    }
+
+    // ----- sardine school -----
+    const sc = this.school;
+    if (t > sc.nextGoal) { sc.goal.copy(randomSpot(r, -2.4, -0.8)); sc.nextGoal = t + 10 + r() * 12; }
+    let threat = null;
+    if (cursor.deep && cursor.recent && cursor.deep.distanceTo(sc.center) < 5) threat = cursor.deep;
+    if (this.shark.active && this.shark.pos.distanceTo(sc.center) < 9) threat = this.shark.pos;
+    if (threat) { sc.from.copy(threat); sc.scaredUntil = t + 1.5; }
+    const fleeing = t < sc.scaredUntil;
+    if (fleeing) { _a.subVectors(sc.center, sc.from).setY(0).normalize(); sc.goal.copy(sc.center).addScaledVector(_a, 6); clampToSea(sc.goal); }
+    sc.center.lerp(sc.goal, 1 - Math.exp(-(fleeing ? 1.4 : 0.18) * dt));
+    clampToSea(sc.center);
+    const spread = fleeing ? 1.9 : 1;
+    for (const g of this.schoolGroups) g.phase.value += dt * (fleeing ? 26 : 13);
+    for (const f of this.sardines) {
+      const a = t * 0.6;
+      _b.set(f.off.x * Math.cos(a) - f.off.z * Math.sin(a), f.off.y, f.off.x * Math.sin(a) + f.off.z * Math.cos(a)).multiplyScalar(spread).add(sc.center);
+      _a.subVectors(_b, f.pos).multiplyScalar(fleeing ? 4 : 1.6);
+      f.vel.lerp(_a, 1 - Math.exp(-3 * dt));
+      f.pos.addScaledVector(f.vel, dt);
+      if (f.vel.lengthSq() > 0.0004) {
+        _b.copy(f.pos).add(f.vel); _m.lookAt(_b, f.pos, UP); _q.setFromRotationMatrix(_m);
+        f.quat.slerp(_q, 1 - Math.exp(-6 * dt));
+      }
     }
 
     // ----- whale shark cameo -----
