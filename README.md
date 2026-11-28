@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -46,6 +46,7 @@ makes a hammour leap, and four errors in a row bring a sandstorm.
 - [How it works](#how-it-works)
 - [Your privacy](#your-privacy)
 - [Build and run](#build-and-run)
+- [Install safely and uninstall](#install-safely-and-uninstall)
 - [Connect your dev tools](#connect-your-dev-tools)
 - [Your own meme sounds](#your-own-meme-sounds)
 - [Run the scene in a browser](#run-the-scene-in-a-browser)
@@ -114,6 +115,14 @@ cd khor
 Look for the fish in the menu bar. From there you can pause, mute, test events, change when the long meme plays, preview special days, and turn on Open at login.
 On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new signature every time, so it may ask again after you rebuild.
 
+## Install safely and uninstall
+
+- **Source only:** build Khor yourself from this repository. There's no official prebuilt app, so never run a `Khor.app` someone sends you.
+- **No special access:** no password, no admin rights, no network calls. At most it asks for System Audio Recording, and Open at login if you choose it.
+- **Clean removal:** `./hooks/uninstall.sh` takes everything out, including the hooks, and backs up each file it edits first.
+
+The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).
+
 ## Connect your dev tools
 
 One script sets up everything it safely can. It backs up each file before changing it and is safe to run again:
@@ -156,6 +165,7 @@ curl -s http://127.0.0.1:47823/event/snapshot   # saves snapshot-N.jpg of each s
 
 Menu → **Open sounds folder**, then drop in clips named `done`, `waiting`, `error-1`, `error-2`, `error-3`, `error-long`, `streak-broken`, `git-commit` and `iftar-cannon` (mp3, m4a, wav, aiff or caf).
 Any other event name you send plays a clip with that name, so `khor-event airhorn` plays `airhorn.mp3`.
+The browser demo has its own synthesised sounds: they start after your first click or key press, and `x` turns them on or off.
 Until you do, built-in Mac sounds play as placeholders. Only use clips you have the right to use.
 
 ## Run the scene in a browser
@@ -200,7 +210,7 @@ web/
   js/post.js             bloom and the camera finish
   js/calendar.js         sun, moon and special days
   vendor/                Three.js r158 and the add-ons it needs (MIT)
-hooks/                   install-hooks.sh, the git post-commit hook, Claude Code hook settings
+hooks/                   install-hooks.sh, uninstall.sh, the git post-commit hook, Claude Code hook settings
 scripts/                 khor-event and the wiki publisher
 .github/workflows/ci.yml checks the web scene and builds the Mac app on every pull request
 docs/wiki/               the user guide (published to the GitHub wiki)
@@ -215,4 +225,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Small, local and light on the machine i
 [MIT](LICENSE) © Hatem Soliman. Three.js and its add-ons are MIT (see `web/vendor/THREE-LICENSE`).
 The sky model is the Preetham sky from the three.js examples. The water's mirror technique is adapted from the three.js `Water` example.
 The sun position follows the SunCalc approach. Dubai Font is not included; get it from its official site.
-Khor is a personal project and is not affiliated with or endorsed by the Government of Dubai or its tourism bodies.
+Khor is an independent project. It isn't affiliated with or endorsed by the Government of Dubai or its tourism bodies, and it uses none of their logos or marks.

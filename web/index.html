@@ -52,7 +52,24 @@
 
 <main id="info" class="info" aria-hidden="true" data-no-food>
   <div class="info-inner">
-    <p class="eyebrow">Khor · live wallpaper for macOS</p>
+    <div class="top-row">
+      <p class="eyebrow">Khor · live wallpaper for macOS</p>
+      <div class="badge-wrap">
+        <button class="badge" type="button" id="badge" aria-describedby="badge-tip" aria-expanded="false">
+          <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+            <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <rect x="15" y="15" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="15" y="15" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(45 24 24)"/>
+          </svg>
+          <span class="badge-text">Recognition<b>not yet earned</b></span>
+        </button>
+        <div class="badge-tip" id="badge-tip" role="tooltip">
+          <strong>An empty badge, on purpose.</strong>
+          <span>Khor is free, independent and open source. We hope to put it in front of the Government of Dubai and Dubai's tourism team, and to earn a place in the innovation ecosystem the UAE builds for its creators. Until then, this spot stays empty.</span>
+          <small>Khor isn't affiliated with, or endorsed by, any government entity.</small>
+        </div>
+      </div>
+    </div>
     <h1>Your desktop,<br><em>but it's Dubai.</em></h1>
     <p class="lede">The Gulf right under your icons, the skyline 4.5 km across the water, and fish that follow your cursor. It runs on your own Mac with no developer account and costs nothing.</p>
 
@@ -72,7 +89,7 @@
       <button class="cta" type="button" id="copy">Copy the build command</button>
       <button class="ghost" type="button" id="back"><kbd>Esc</kbd> back to the water</button>
     </div>
-    <p class="secret">Try these on the water: <kbd>m</kbd> music, <kbd>1</kbd> done, <kbd>4</kbd> long error, <kbd>n</kbd> night, <kbd>t</kbd> special days, or just click. Source on <a href="https://github.com/CodeNKoffee/khor">GitHub</a>.</p>
+    <p class="secret">Try these on the water: <kbd>m</kbd> music, <kbd>1</kbd> done, <kbd>4</kbd> long error, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on/off, or just click. Source on <a href="https://github.com/CodeNKoffee/khor">GitHub</a>.</p>
   </div>
 </main>
 

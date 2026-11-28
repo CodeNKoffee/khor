@@ -52,6 +52,7 @@ jobs:
       - name: Shell scripts parse
         run: |
           bash -n hooks/install-hooks.sh
+          bash -n hooks/uninstall.sh
           sh -n scripts/khor-event
           sh -n hooks/git-post-commit
           bash -n build.sh || zsh -n build.sh

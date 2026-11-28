@@ -15,6 +15,7 @@ Your Mac desktop becomes the Gulf: clear water under your icons, and the Dubai s
 | Understand the sun, moon, holidays and sandstorms | [[Calendar and Sky]] |
 | Use the menu-bar options | [[Settings]] |
 | Know what it touches on your Mac | [[Your Data and Privacy]] |
+| Install safely, uninstall, UAE law notes | [[Safety and Installation]] |
 | Play with it in a browser | [[Browser Demo]] |
 | Build it yourself or host the demo | [[Self Hosting]] |
 | Something isn't working | [[FAQ]] |

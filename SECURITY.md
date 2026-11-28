@@ -9,7 +9,7 @@ Don't open a public issue. We aim to reply within a week.
 
 - The local event listener (`127.0.0.1:47823`) and how it parses requests.
 - The `desk://` scheme handler that serves files to the web view.
-- The hook installer (`hooks/install-hooks.sh`), `khor-event`, and the files they edit.
+- The hook installer and uninstaller (`hooks/install-hooks.sh`, `hooks/uninstall.sh`), `khor-event`, and the files they edit.
 - The browser demo's headers and content security policy.
 
 Out of scope: problems that need someone who already controls your Mac account.
@@ -18,6 +18,7 @@ Out of scope: problems that need someone who already controls your Mac account.
 
 | Version | Supported |
 |---|---|
-| 2.1.x | Yes |
+| 2.2.x | Yes |
+| 2.1.x | No |
 | 2.0.x | No |
 | 1.0.x | No |
