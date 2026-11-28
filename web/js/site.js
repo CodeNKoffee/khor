@@ -8,13 +8,26 @@ const COMMAND = 'git clone https://github.com/CodeNKoffee/khor.git && cd khor &&
 
 function setOpen(open) {
   body.classList.toggle('info-open', open);
+  if (!open && typeof setBadge === 'function') setBadge(false);
   info.setAttribute('aria-hidden', String(!open));
   if (open) copy.focus({ preventScroll: true });
   else hint.blur();
 }
 
+const badgeWrap = document.querySelector('.badge-wrap');
+const badge = document.getElementById('badge');
+function setBadge(open) {
+  badgeWrap.classList.toggle('open', open);
+  badge.setAttribute('aria-expanded', String(open));
+}
+badge.addEventListener('click', (e) => { e.stopPropagation(); setBadge(!badgeWrap.classList.contains('open')); });
+document.addEventListener('click', (e) => { if (!badgeWrap.contains(e.target)) setBadge(false); });
+
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { e.preventDefault(); setOpen(!body.classList.contains('info-open')); }
+  if (e.key !== 'Escape') return;
+  e.preventDefault();
+  if (badgeWrap.classList.contains('open')) { setBadge(false); return; }
+  setOpen(!body.classList.contains('info-open'));
 });
 hint.addEventListener('click', () => setOpen(true));
 document.getElementById('back').addEventListener('click', () => setOpen(false));

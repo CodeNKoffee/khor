@@ -9,8 +9,9 @@
 - [[Settings]]
 - [[Browser Demo]]
 
-**Your data**
+**Your data and safety**
 - [[Your Data and Privacy]]
+- [[Safety and Installation]]
 
 **Building**
 - [[Self Hosting]]

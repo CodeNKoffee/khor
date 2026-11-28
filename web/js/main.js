@@ -8,6 +8,7 @@ import { createPost } from './post.js';
 import { UW, underwater } from './underwater.js';
 import { waterNormals, sand, moonTexture, drawMoon } from './textures.js';
 import { sunPosition, moonPosition, themeFor, THEMES, sandstormAmount } from './calendar.js';
+import { sfx } from './sound.js';
 
 // ---------- renderer ----------
 const canvas = document.createElement('canvas');
@@ -465,28 +466,38 @@ setTimeout(() => {
   if (state.native) return;
   const hud = document.getElementById('hud') || document.createElement('div');
   if (!window.DD_SITE) hud.style.display = 'block';
-  hud.innerHTML = 'Preview &middot; click = food &middot; 1 done &middot; 2 waiting &middot; 3 error &middot; 4 long error &middot; o success &middot; g commit &middot; i iftar cannon &middot; m music &middot; c call &middot; s sleep &middot; f Finder &middot; v code &middot; b chat &middot; k whale shark &middot; j falcon &middot; y flamingos &middot; w fireworks &middot; n night &middot; d day &middot; t special days';
+  hud.innerHTML = 'Preview &middot; click = food &middot; 1 done &middot; 2 waiting &middot; 3 error &middot; 4 long error &middot; o success &middot; g commit &middot; i iftar cannon &middot; m music &middot; c call &middot; s sleep &middot; f Finder &middot; v code &middot; b chat &middot; k whale shark &middot; j falcon &middot; y flamingos &middot; w fireworks &middot; n night &middot; d day &middot; t special days &middot; x sound on/off';
   addEventListener('mousemove', (e) => handlers.mouse({ x: e.clientX / innerWidth, y: e.clientY / innerHeight, inside: true }));
+  // Sounds in the browser demo (the Mac app plays its own). Silent in the call mood, like the app.
+  const play = (name, ...args) => { if (!state.call) sfx[name](...args); };
   addEventListener('click', (e) => {
+    sfx.unlock();
     if (e.target.closest && e.target.closest('[data-no-food]')) return;
     handlers.click({ x: e.clientX / innerWidth, y: e.clientY / innerHeight });
+    play('feed');
   });
   const ids = ['auto', 'uae-national', 'nye', 'ramadan', 'eid-fitr', 'egypt-oct6', 'sham-elnessim', 'sandstorm'];
   let ti = 0, streak = 0;
   addEventListener('keydown', (e) => {
-    if (document.body.classList.contains('info-open')) return;
+    if (document.body.classList.contains('info-open') || e.metaKey || e.ctrlKey || e.altKey) return;
+    sfx.unlock();
     const k = e.key.toLowerCase();
-    if (k === '1') { streak = 0; handlers.dev({ kind: 'done' }); }
-    if (k === '2') handlers.dev({ kind: 'waiting' });
-    if (k === '3') { streak++; handlers.dev({ kind: 'error', streak, long: streak >= 4 }); if (streak >= 4) fx.sandstorm(12, t); }
-    if (k === '4') { streak = Math.max(streak, 4); handlers.dev({ kind: 'error', streak, long: true }); }
-    if (k === 'o') { if (streak >= 4) handlers.dev({ kind: 'streakBroken' }); streak = 0; }
-    if (k === 'g') handlers.dev({ kind: 'commit' });
-    if (k === 'i') handlers.dev({ kind: 'iftar' });
-    if (k === 'k') summon('whale-shark');
-    if (k === 'j') summon('falcon');
-    if (k === 'y') summon('flamingos');
-    if (k === 'w') summon('fireworks');
+    if (k === '1') { streak = 0; handlers.dev({ kind: 'done' }); play('done'); }
+    if (k === '2') { handlers.dev({ kind: 'waiting' }); play('waiting'); }
+    if (k === '3') {
+      streak++;
+      handlers.dev({ kind: 'error', streak, long: streak >= 4 });
+      if (streak >= 4) { fx.sandstorm(12, t); play('long'); } else play('error', streak);
+    }
+    if (k === '4') { streak = Math.max(streak, 4); handlers.dev({ kind: 'error', streak, long: true }); fx.sandstorm(12, t); play('long'); }
+    if (k === 'o') { if (streak >= 4) { handlers.dev({ kind: 'streakBroken' }); play('streakBroken'); } streak = 0; }
+    if (k === 'g') { handlers.dev({ kind: 'commit' }); play('commit'); }
+    if (k === 'i') { handlers.dev({ kind: 'iftar' }); play('iftar'); }
+    if (k === 'k') { summon('whale-shark'); play('summon'); }
+    if (k === 'j') { summon('falcon'); play('summon'); }
+    if (k === 'y') { summon('flamingos'); play('summon'); }
+    if (k === 'w') { summon('fireworks'); play('summon'); }
+    if (k === 'x') sfx.toggleMute();
     if (k === 'm') state.audio.fake = !state.audio.fake;
     if (k === 'c') state.call = !state.call;
     if (k === 's') state.idle = state.idle > 300 ? 0 : 400;

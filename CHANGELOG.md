@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-11-28
+
+### Added
+- Sounds on the website: synthesised in the browser, unlocked by your first click or key, with `x` to mute. Silent in the call mood.
+- A "Recognition: not yet earned" badge on the landing page, an original mark with a tooltip about bringing Khor to the Government of Dubai's attention. No official logos are used.
+- `hooks/uninstall.sh`: removes the app, its data, `khor-event`, the zsh block and Khor's Claude Code hooks, with backups.
+- Wiki: Safety and Installation, with what each script changes, how to uninstall, and notes on UAE law.
+
 ## [2.1.0] - 2026-11-28
 
 Brings back everything from 1.0 that 2.0 left out.
@@ -56,7 +64,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/CodeNKoffee/khor/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/CodeNKoffee/khor/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/CodeNKoffee/khor/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/CodeNKoffee/khor/releases/tag/v1.0.0
