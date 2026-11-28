@@ -137,3 +137,24 @@ th { color: #fff; font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { animation: none; } }
 .legal ul.checks { padding-left: 0; }
+
+/* language switcher (js/i18n.js) and Arabic */
+.lang-switch { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(10, 22, 32, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); direction: ltr; }
+.lang-switch button { min-width: 46px; padding: 6px 12px; border: 0; border-radius: 999px; cursor: pointer; background: transparent;
+  color: rgba(255, 255, 255, 0.72); font: 600 13px/1 -apple-system, "SF Arabic", "Geeza Pro", "Segoe UI", system-ui, sans-serif; transition: background 0.2s, color 0.2s; }
+.lang-switch button[lang="ar"] { font-size: 14px; }
+.lang-switch button:hover { color: #fff; }
+.lang-switch button[aria-pressed="true"] { background: #fff; color: #0b1a26; }
+.lang-switch button:focus-visible { outline: 2px solid #00a6c7; outline-offset: 2px; }
+[dir="rtl"] body { font-family: "Dubai", -apple-system, "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+[dir="rtl"] kbd, [dir="rtl"] code, [dir="rtl"] pre { direction: ltr; unicode-bidi: isolate; }
+.lang-slot { margin-left: 14px; display: inline-flex; }
+[dir="rtl"] .lang-slot { margin-left: 0; margin-right: 14px; }
+.ar-notice { margin: 0 0 24px; padding: 14px 16px; border-radius: 12px; line-height: 1.8; background: rgba(0, 166, 199, 0.1);
+  border: 1px solid rgba(0, 166, 199, 0.35); color: rgba(255, 255, 255, 0.92); }
+.ar-notice span { display: block; margin-top: 6px; color: rgba(255, 255, 255, 0.65); font-size: 0.92em; }
+/* on the legal pages the binding text stays English, so it keeps reading left to right under the Arabic notice */
+[dir="rtl"] body[data-legal] .doc > :not(.ar-notice):not(.eyebrow),
+[dir="rtl"] body[data-legal] .toc { direction: ltr; text-align: left; }
+.brand { white-space: nowrap; }

@@ -135,7 +135,12 @@ const state = {
   themeId: 'none', override: null, envOverride: null,
   moodOverride: null, iftarDoneFor: '', previewStreak: 0,
   dim: 1,
+  clock: null,   // the intro drives the time of day: minutes after midnight
+  cam: null,     // the intro drives the camera: (camera, dt) => void
+  manual: false, // the trailer recorder steps frames itself
+  onStep: null,  // the intro's timeline, run every frame
 };
+const introMode = document.body.dataset.intro || '';
 let t = 0;
 
 const MOODS = [
@@ -233,8 +238,8 @@ function now() {
   const d = new Date();
   const local = d.getTime() - d.getTimezoneOffset() * 60000; // this Mac's wall-clock time, as if it were UTC
   const tp = params.get('time'); // preview: ?time=21:30
-  if (tp) {
-    const [h, m] = tp.split(':').map(Number);
+  if (tp || state.clock !== null) {
+    const [h, m] = tp ? tp.split(':').map(Number) : [0, state.clock];
     const day = Math.floor(local / 86400000) * 86400000;
     return new Date(day + (h * 60 + (m || 0)) * 60000 - 4 * 3600000);
   }
@@ -407,7 +412,7 @@ let last = performance.now();
 let waitingBubbles = 0;
 function frame(ms) {
   requestAnimationFrame(frame);
-  if (state.paused || !state.visible) { last = ms; return; }
+  if (state.paused || !state.visible || state.manual) { last = ms; return; }
   const minDt = 1000 / (state.battery ? 30 : 60);
   if (ms - last < minDt - 2) return;
   const dt = Math.min((ms - last) / 1000, 0.1);
@@ -422,8 +427,12 @@ function step(dt) {
   const m = state.mouse;
   m.sx += (m.x - m.sx) * Math.min(1, dt * 1.5);
   m.sy += (m.y - m.sy) * Math.min(1, dt * 1.5);
-  camera.position.set(CAM.x + (m.sx - 0.5) * 1.6, CAM.y - (m.sy - 0.5) * 0.5, CAM.z);
-  camera.lookAt(LOOK);
+  if (state.cam) state.cam(camera, dt);
+  else {
+    camera.position.set(CAM.x + (m.sx - 0.5) * 1.6, CAM.y - (m.sy - 0.5) * 0.5, CAM.z);
+    camera.lookAt(LOOK);
+  }
+  state.onStep?.(dt);
 
   updateSky();
   updateCursor();
@@ -451,9 +460,10 @@ function step(dt) {
 }
 
 // ---------- sizing ----------
+const fixedSize = (params.get('size') || '').match(/^(\d+)x(\d+)$/); // the trailer renders at an exact size
 function resize() {
-  const w = innerWidth, h = innerHeight;
-  const pr = Math.min(devicePixelRatio, state.battery ? 1 : 1.5);
+  const w = fixedSize ? +fixedSize[1] : innerWidth, h = fixedSize ? +fixedSize[2] : innerHeight;
+  const pr = fixedSize ? 1 : Math.min(devicePixelRatio, state.battery ? 1 : 1.5);
   renderer.setPixelRatio(pr);
   renderer.setSize(w, h, false);
   post.setSize(w, h, pr);
@@ -468,7 +478,7 @@ requestAnimationFrame(frame);
 
 // ---------- browser preview (no native app) ----------
 setTimeout(() => {
-  if (state.native) return;
+  if (state.native || introMode) return;
   const hud = document.getElementById('hud') || document.createElement('div');
   if (!window.DD_SITE) hud.style.display = 'block';
   hud.innerHTML = 'Preview &middot; click = food &middot; 1 done &middot; 2 waiting &middot; 3 error &middot; 4 long error &middot; o success &middot; g commit &middot; i iftar cannon &middot; m music &middot; c call &middot; s sleep &middot; f Finder &middot; v code &middot; b chat &middot; k whale shark &middot; j falcon &middot; y flamingos &middot; w fireworks &middot; n night &middot; d day &middot; t special days &middot; x sound on/off';
@@ -484,7 +494,10 @@ setTimeout(() => {
   const ids = ['auto', 'uae-national', 'nye', 'ramadan', 'eid-fitr', 'eid-adha', 'flag-day', 'sandstorm'];
   let ti = 0, streak = 0;
   addEventListener('keydown', (e) => {
-    if (document.body.classList.contains('info-open') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.body.classList.contains('info-open')) return;
+    // feeding is a key combination, the same as the Mac app's, so it never collides with typing
+    if (e.ctrlKey && e.altKey && !e.metaKey && e.code === 'KeyF') { e.preventDefault(); sfx.unlock(); handlers.click({ x: state.mouse.x, y: state.mouse.y }); play('feed'); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     sfx.unlock();
     const k = e.key.toLowerCase();
     if (k === '1') { streak = 0; handlers.dev({ kind: 'done' }); play('done'); }
@@ -516,4 +529,5 @@ setTimeout(() => {
 }, 1200);
 
 // test hooks
-window.__dd = { state, life, fx, env, camera, scene, handlers };
+window.__dd = { state, life, fx, env, camera, scene, handlers, canvas, step, refreshTheme, CAM, LOOK, get t() { return t; } };
+if (introMode) import('./intro.js').then((m) => m.startIntro(window.__dd, introMode === 'trailer' || params.has('trailer'), params.has('record')));

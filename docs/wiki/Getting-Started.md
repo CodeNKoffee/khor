@@ -9,7 +9,7 @@ A Mac with Apple silicon on macOS 14.4 or later.
 1. [Download Khor.zip](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip) and open it.
 2. Drag **Khor** into **Applications** and open it.
 3. First time only: **System Settings → Privacy & Security → Open Anyway**. macOS shows this for free apps outside Apple's paid program.
-4. Look for خور (the Khor icon) in the menu bar. A short welcome shows where everything is, and offers to start Khor with your Mac.
+4. A 45-second intro plays: a tour of the scene from dawn to night that ends on where everything is, with a choice to start Khor with your Mac. **Skip intro** (or Esc) jumps to the end. Then look for خور (the Khor icon) in the menu bar. **Play intro** in that menu shows it again.
 
 ## Start it again after quitting
 

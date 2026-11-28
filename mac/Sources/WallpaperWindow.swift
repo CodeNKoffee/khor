@@ -8,7 +8,7 @@ final class SchemeHandler: NSObject, WKURLSchemeHandler {
 
     private static let mime: [String: String] = [
         "html": "text/html", "js": "text/javascript", "mjs": "text/javascript", "css": "text/css",
-        "json": "application/json", "png": "image/png", "jpg": "image/jpeg", "svg": "image/svg+xml",
+        "json": "application/json", "png": "image/png", "jpg": "image/jpeg", "svg": "image/svg+xml", "wav": "audio/wav", "mp4": "video/mp4",
     ]
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {

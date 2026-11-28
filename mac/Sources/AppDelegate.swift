@@ -71,33 +71,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return false
     }
 
-    /// The first launch explains where Khor lives, since it has no Dock icon or window.
+    /// The first launch plays the intro: a short tour of the scene that ends on where Khor lives
+    /// (it has no Dock icon or window) and an "Open at login" choice.
     private func welcomeOnce() {
         guard !UserDefaults.standard.bool(forKey: "welcomed") else { return }
         UserDefaults.standard.set(true, forKey: "welcomed")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
-            let alert = NSAlert()
-            alert.messageText = "Khor is running"
-            alert.informativeText = """
-                Dubai is now behind your desktop icons. Look for خور in the menu bar: it has everything, \
-                including Quit. Press Control-Option-F to throw food to the fish.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in self?.playIntro(firstRun: true) }
+    }
 
-                After you quit, open Khor again from Launchpad, Spotlight or the Applications folder.
-                """
-            if let icon = NSImage(named: "AppIcon") { alert.icon = icon }
-            alert.addButton(withTitle: "Start with my Mac")
-            alert.addButton(withTitle: "Not now")
-            NSApp.activate(ignoringOtherApps: true)
-            if alert.runModal() == .alertFirstButtonReturn, SMAppService.mainApp.status != .enabled {
+    private var intro: IntroWindow?
+
+    @objc private func playIntro() { playIntro(firstRun: false) }
+
+    private func playIntro(firstRun: Bool) {
+        if let open = intro { open.show(); return }
+        let w = IntroWindow(handler: handler)
+        w.onSound = { [weak self] key in
+            guard ["done", "feed", "flamingos", "falcon", "whale-shark", "fireworks"].contains(key) else { return }
+            self?.sounds.play(key, fallback: [])
+        }
+        w.onDone = { [weak self] login in
+            guard let self else { return }
+            self.intro = nil
+            if login, SMAppService.mainApp.status != .enabled {
                 do { try SMAppService.mainApp.register() } catch {
                     let failed = NSAlert()
                     failed.messageText = "Couldn't turn on Open at login"
-                    failed.informativeText = "\(error.localizedDescription)\n\nChoose Open at login from the fish menu to try again, or add Khor in System Settings → General → Login Items."
+                    failed.informativeText = "\(error.localizedDescription)\n\nChoose Open at login from the خور menu to try again, or add Khor in System Settings → General → Login Items."
                     failed.runModal()
                 }
             }
-            self?.statusItem.button?.performClick(nil)
+            // point at the menu once, so the first run ends where everything lives
+            if firstRun { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { self.statusItem.button?.performClick(nil) } }
         }
+        intro = w
+        w.show()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -361,6 +369,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clickFeed.state = feedOnClick ? .on : .off
         clickFeed.toolTip = "Off by default: on recent macOS, clicking the desktop also hides your windows."
         menu.addItem(clickFeed)
+        menu.addItem(item("Play intro", #selector(playIntro as () -> Void)))
         menu.addItem(item("Open sounds folder", #selector(openSounds)))
         menu.addItem(item("Reload scene", #selector(reloadScene)))
         menu.addItem(.separator())

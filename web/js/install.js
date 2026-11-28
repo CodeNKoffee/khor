@@ -1,4 +1,5 @@
 // Install guide: copy buttons with a toast that shows exactly what was copied.
+import { t } from './i18n.js';
 const toast = document.getElementById('toast');
 let timer = 0;
 function show(title, text, isError = false) {
@@ -14,15 +15,15 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     const text = button.dataset.copy;
     try {
       await navigator.clipboard.writeText(text);
-      show('Copied to clipboard. Paste it into Terminal', text);
-      button.textContent = 'Copied';
-      setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+      show(t('Copied to clipboard. Paste it into Terminal'), text);
+      button.textContent = t('Copied');
+      setTimeout(() => { button.textContent = t('Copy'); }, 1800);
     } catch {
       const pre = button.previousElementSibling;
       const range = document.createRange();
       range.selectNodeContents(pre);
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      show("Couldn't copy automatically", 'The command is selected: press ⌘C to copy it.', true);
+      show(t("Couldn't copy automatically"), t('The command is selected: press ⌘C to copy it.'), true);
     }
   });
 }
