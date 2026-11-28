@@ -4,6 +4,8 @@
 
 - The homepage is the live scene. Press **Esc**, or the hint at the bottom, and the water fades back while the info page comes in. Esc again returns.
 - `/wallpaper.html` is the bare scene, with the test keys on screen.
+- `/install` is the step-by-step install guide.
+- **Get Khor for Mac** previews the command before you copy it, and a toast confirms what you copied.
 
 | Key | Does |
 |---|---|

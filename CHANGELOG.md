@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-28
+
+### Added
+- Install guide at `/install`: requirements, five steps, what the hook installer changes, what Khor reads and never reads, safety, uninstall, and trust and compliance notes. Every command has a copy button.
+- "Get Khor for Mac" now shows the steps and the exact command before anything is copied. A toast confirms what was copied, and if copying fails it selects the command for you.
+
+### Changed
+- The recognition badge is now an empty, hatched "official mark" slot. It shows an official mark only if we're given written permission.
+
 ## [2.2.0] - 2026-11-28
 
 ### Added
@@ -64,7 +73,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/CodeNKoffee/khor/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/CodeNKoffee/khor/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/CodeNKoffee/khor/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/CodeNKoffee/khor/compare/v1.0.0...v2.0.0

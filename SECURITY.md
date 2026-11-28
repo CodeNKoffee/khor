@@ -18,7 +18,8 @@ Out of scope: problems that need someone who already controls your Mac account.
 
 | Version | Supported |
 |---|---|
-| 2.2.x | Yes |
+| 2.3.x | Yes |
+| 2.2.x | No |
 | 2.1.x | No |
 | 2.0.x | No |
 | 1.0.x | No |
