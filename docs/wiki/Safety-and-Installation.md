@@ -4,9 +4,10 @@
 
 The same steps, with copy buttons, are at [khor.hatemsoliman.dev/install](https://khor.hatemsoliman.dev/install).
 
-- **Get it from the source only.** Khor ships as source code from [github.com/CodeNKoffee/khor](https://github.com/CodeNKoffee/khor), which you build yourself. There's no official prebuilt app. Never run a `Khor.app` that someone sends you.
+- **Official downloads only:** the site, or the Releases page of [github.com/CodeNKoffee/khor](https://github.com/CodeNKoffee/khor). Each `Khor.zip` is built by GitHub from the public source code, and has a checksum and a build attestation (`gh attestation verify Khor.zip --repo CodeNKoffee/khor`). Never run a `Khor.app` that someone sends you.
+- **Why "Open Anyway":** Khor is free and isn't notarised through Apple's paid developer program, so macOS asks you to approve it once in System Settings → Privacy & Security. It may ask for your Mac password or Touch ID: that's macOS confirming your choice.
 - **Read before you run.** `build.sh`, `hooks/install-hooks.sh` and `hooks/uninstall.sh` are short shell scripts. Skim them first.
-- **No admin rights.** Nothing asks for your password. The app installs to `~/Applications`.
+- **No admin rights for Khor itself.** Khor never asks for your password. Built from source, it installs to `~/Applications`.
 - **Signed on your Mac.** The build is signed ad hoc on your Mac. Because you built it yourself, macOS doesn't quarantine it.
 - **Two permission prompts at most:**
   - **System Audio Recording**, for beat sync. Turn it off with **Beat sync with music** in the menu.

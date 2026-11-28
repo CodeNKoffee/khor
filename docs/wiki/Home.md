@@ -1,5 +1,7 @@
 # Khor · خور
 
+**Khor – Dubai Creek Live Wallpaper.** [Download for Mac](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip)
+
 Your Mac desktop becomes the Gulf: clear water under your icons, and the Dubai skyline across the bay.
 
 [Open the browser demo](https://khor.hatemsoliman.dev) · [Source code](https://github.com/CodeNKoffee/khor) · [Report a bug](https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md)

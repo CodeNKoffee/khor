@@ -11,6 +11,7 @@ Don't open a public issue. We aim to reply within a week.
 - The `desk://` scheme handler that serves files to the web view.
 - The hook installer and uninstaller (`hooks/install-hooks.sh`, `hooks/uninstall.sh`), `khor-event`, and the files they edit.
 - The browser demo's headers and content security policy.
+- The release workflow (`.github/workflows/release.yml`) and the `Khor.zip` it publishes.
 
 Out of scope: problems that need someone who already controls your Mac account.
 
@@ -18,7 +19,8 @@ Out of scope: problems that need someone who already controls your Mac account.
 
 | Version | Supported |
 |---|---|
-| 2.3.x | Yes |
+| 2.4.x | Yes |
+| 2.3.x | No |
 | 2.2.x | No |
 | 2.1.x | No |
 | 2.0.x | No |

@@ -1,19 +1,22 @@
 <a href="https://khor.hatemsoliman.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.png">
-    <img alt="khor, خور: your desktop becomes a Dubai creek that reacts to your work" src="docs/readme/banner-light.png">
+    <img alt="Khor (خور), Dubai Creek Live Wallpaper: the Dubai skyline across the Gulf on your Mac desktop" src="docs/readme/banner-light.png">
   </picture>
 </a>
 
+<h3 align="center">Khor – Dubai Creek Live Wallpaper</h3>
+
 <p align="center">
+  <a href="https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip"><b>Download for Mac</b></a> ·
   <a href="https://khor.hatemsoliman.dev"><b>Open the demo</b></a> ·
-  <a href="#build-and-run">Build for your Mac</a> ·
+  <a href="https://khor.hatemsoliman.dev/install">Install guide</a> ·
   <a href="#deploy-your-own-demo">Deploy</a> ·
   <a href="https://github.com/CodeNKoffee/khor/wiki">Wiki</a>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.4.0" src="https://img.shields.io/badge/version-2.4.0-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -34,8 +37,8 @@ The wildlife notices you. Coding calms the water, music starts the fountain, a f
 makes a hammour leap, and four errors in a row bring a sandstorm.
 
 <p align="center">
-  <img src="docs/readme/scene-night.jpg" width="820" alt="Night over the Dubai skyline with the city lights mirrored in the Gulf">
-  <br><sub>The same view at night: the city mirrored in the water.</sub>
+  <img src="docs/readme/scene-night.jpg" width="820" alt="UAE National Day night: the Burj lit up, fireworks and the city mirrored in the Gulf">
+  <br><sub>UAE National Day night: the Burj lights up and fireworks reflect in the Gulf.</sub>
 </p>
 
 <details>
@@ -45,7 +48,8 @@ makes a hammour leap, and four errors in a row bring a sandstorm.
 - [How it looks real](#how-it-looks-real)
 - [How it works](#how-it-works)
 - [Your privacy](#your-privacy)
-- [Build and run](#build-and-run)
+- [Download and install](#download-and-install)
+- [Build from source](#build-from-source)
 - [Install safely and uninstall](#install-safely-and-uninstall)
 - [Connect your dev tools](#connect-your-dev-tools)
 - [Your own meme sounds](#your-own-meme-sounds)
@@ -102,9 +106,26 @@ When the desktop is fully covered, or you pause it from the menu, rendering stop
 - **Desktop clicks:** to tell a desktop click from a click in an app, it checks window positions on screen. It never reads window contents or titles.
 - **Your files:** your sounds and debug snapshots stay in `~/Library/Application Support/Khor`.
 
-## Build and run
+## Download and install
 
-You need Xcode or the command line tools (`xcode-select --install`) and macOS 14.4 or later. No paid Apple Developer account: the app is signed ad hoc, which is enough to run it on your own Mac.
+You need a Mac with Apple silicon on macOS 14.4 or later. No Terminal, no git, no account.
+
+1. **[Download Khor.zip](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip)** and open it from your Downloads.
+2. Drag **Khor** into **Applications**, then open it.
+3. **First time only:** macOS says it can't verify the developer, because Khor is free and isn't distributed through Apple's paid program. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. macOS may ask for your password or Touch ID to confirm.
+4. Look for the **fish in your menu bar**.
+
+Each release is built on GitHub's own Mac runners from this repository's source code, by [`release.yml`](.github/workflows/release.yml). It comes with a SHA-256 checksum and a [build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations). To check a download:
+
+```bash
+gh attestation verify Khor.zip --repo CodeNKoffee/khor
+```
+
+Step by step, with copy buttons: [khor.hatemsoliman.dev/install](https://khor.hatemsoliman.dev/install).
+
+## Build from source
+
+You need Apple's command line tools (`xcode-select --install`, which includes git) and macOS 14.4 or later. No paid Apple Developer account: the app is signed ad hoc, which is enough to run it on your own Mac.
 
 ```bash
 git clone https://github.com/CodeNKoffee/khor.git
@@ -117,11 +138,11 @@ On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new s
 
 ## Install safely and uninstall
 
-- **Source only:** build Khor yourself from this repository. There's no official prebuilt app, so never run a `Khor.app` someone sends you.
-- **No special access:** no password, no admin rights, no network calls. At most it asks for System Audio Recording, and Open at login if you choose it.
+- **Official downloads only:** get Khor from the site or this repository's Releases, and verify it with the attestation if you like. Never run a `Khor.app` someone sends you by message or email.
+- **No special access:** Khor never asks for your password and makes no network calls. macOS may ask for your password once, when you click Open Anyway. After that, Khor asks at most for System Audio Recording, and for Open at login if you choose it.
 - **Clean removal:** `./hooks/uninstall.sh` takes everything out, including the hooks, and backs up each file it edits first.
 
-Step by step, with copy buttons: [khor.hatemsoliman.dev/install](https://khor.hatemsoliman.dev/install). The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).
+The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).
 
 ## Connect your dev tools
 
@@ -213,7 +234,7 @@ web/
   vendor/                Three.js r158 and the add-ons it needs (MIT)
 hooks/                   install-hooks.sh, uninstall.sh, the git post-commit hook, Claude Code hook settings
 scripts/                 khor-event and the wiki publisher
-.github/workflows/ci.yml checks the web scene and builds the Mac app on every pull request
+.github/workflows/       ci.yml checks every pull request; release.yml builds the downloadable Khor.zip
 docs/wiki/               the user guide (published to the GitHub wiki)
 ```
 

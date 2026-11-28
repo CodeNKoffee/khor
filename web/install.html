@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Khor on your Mac · Khor</title>
-<meta name="description" content="Step-by-step, safe installation of Khor, the free Dubai live wallpaper for macOS: what it needs, what it changes, what it reads, and how to remove it.">
+<title>Install Khor – Dubai Creek Live Wallpaper</title>
+<meta name="description" content="Download and install Khor – Dubai Creek Live Wallpaper for Mac, step by step: what it needs, what it changes, what it reads, and how to remove it.">
 <link rel="canonical" href="https://khor.hatemsoliman.dev/install">
 <meta name="theme-color" content="#252b32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -12,18 +12,19 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="./index.html">Khor <span>خور</span></a>
+  <a class="brand" href="./index.html">Khor <span lang="ar">خور</span></a>
   <a class="back" href="./index.html">← Back to the water</a>
 </header>
 
 <main class="doc">
   <p class="eyebrow">Install guide</p>
   <h1>Install Khor on your Mac</h1>
-  <p class="lede">Free, no account, about five minutes. You build Khor yourself from its public source code, so you always know what you're running.</p>
+  <p class="lede">Khor – Dubai Creek Live Wallpaper. Free, no account, about a minute. Download it, drag it into Applications, and approve it once.</p>
 
   <nav class="toc" aria-label="On this page">
     <a href="#before">Before you start</a>
-    <a href="#steps">Install</a>
+    <a href="#steps">Download and install</a>
+    <a href="#source">Build from source</a>
     <a href="#hooks">Dev tools (optional)</a>
     <a href="#privacy">What it reads</a>
     <a href="#safety">Stay safe</a>
@@ -34,43 +35,51 @@
   <section id="before">
     <h2>Before you start</h2>
     <ul class="checks">
-      <li>A Mac with Apple silicon, on <b>macOS 14.4 or later</b>.</li>
-      <li>Apple's free <b>command line tools</b>. If you're not sure you have them, step 1 installs them.</li>
-      <li><b>No password or admin rights.</b> If anything asks for your password, stop: Khor never needs it.</li>
+      <li>A Mac with Apple silicon (M1 or later), on <b>macOS 14.4 or later</b>.</li>
+      <li>That's it. You don't need Terminal, git or a developer account.</li>
     </ul>
   </section>
 
   <section id="steps">
-    <h2>Install</h2>
+    <h2>Download and install</h2>
     <ol class="steps">
       <li>
-        <h3>Install Apple's command line tools</h3>
-        <p>Open <b>Terminal</b> (press <kbd>⌘</kbd> <kbd>Space</kbd> and type Terminal). Run this. If they're already installed, it says so and you can skip ahead.</p>
-        <div class="code"><pre>xcode-select --install</pre><button type="button" data-copy="xcode-select --install">Copy</button></div>
+        <h3>Download Khor</h3>
+        <p>The official download comes from Khor's GitHub releases, built by GitHub from the public source code.</p>
+        <div class="dl"><a class="dl-button" href="https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip" rel="noopener">Download Khor.zip</a></div>
       </li>
       <li>
-        <h3>Download and build Khor</h3>
-        <p>This downloads the source code from GitHub, builds <code>Khor.app</code> on your Mac, copies it to your Applications folder and opens it.</p>
-        <div class="code"><pre>git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install</pre><button type="button" data-copy="git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install">Copy</button></div>
+        <h3>Move it to Applications</h3>
+        <p>Open <b>Khor.zip</b> from your Downloads. Drag <b>Khor</b> into your <b>Applications</b> folder, then double-click it.</p>
+      </li>
+      <li>
+        <h3>Approve it once</h3>
+        <p>macOS shows "Khor Not Opened" because it can't verify the developer. Khor is free and isn't distributed through Apple's paid program. Click <b>Done</b>, then open <b>System Settings → Privacy &amp; Security</b>, scroll down to "Khor was blocked", and click <b>Open Anyway</b>. macOS may ask for your Mac password or Touch ID. That's macOS confirming your choice: Khor itself never asks for it.</p>
       </li>
       <li>
         <h3>Say hello to the fish</h3>
         <p>A fish icon appears in your menu bar, and Dubai appears behind your desktop icons. Move the cursor over the desktop, or click it to feed the fish.</p>
       </li>
       <li>
-        <h3>Allow beat sync (optional)</h3>
-        <p>macOS asks for <b>System Audio Recording</b>. That lets the fish dance to whatever your Mac plays. Khor measures loudness only, and records nothing. Change your mind any time in <b>System Settings → Privacy &amp; Security</b>, or turn off <b>Beat sync with music</b> in the menu.</p>
-      </li>
-      <li>
-        <h3>Start with your Mac (optional)</h3>
-        <p>Choose <b>Open at login</b> from the fish menu.</p>
+        <h3>Optional: music and login</h3>
+        <p>Allow <b>System Audio Recording</b> when asked, so the fish dance to whatever your Mac plays. Khor measures loudness only, and records nothing. To start Khor with your Mac, choose <b>Open at login</b> from the fish menu.</p>
       </li>
     </ol>
   </section>
 
+  <section id="source">
+    <h2>Build from source (for developers)</h2>
+    <p>Prefer to build it yourself? Apple's free command line tools include git and everything else you need. Run these in Terminal:</p>
+    <div class="card">
+      <div class="code"><pre>xcode-select --install</pre><button type="button" data-copy="xcode-select --install">Copy</button></div>
+      <div class="code"><pre>git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install</pre><button type="button" data-copy="git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install">Copy</button></div>
+    </div>
+    <p class="note">An app you build yourself isn't quarantined, so there's no "Open Anyway" step.</p>
+  </section>
+
   <section id="hooks">
     <h2>Connect your dev tools (optional)</h2>
-    <p>The fish can celebrate when Claude Code finishes, react to failed terminal commands, and send flamingos flying when you commit. From the <code>khor</code> folder, run:</p>
+    <p>The fish can celebrate when Claude Code finishes, react to failed terminal commands, and send flamingos flying when you commit. This uses the source folder (see <a href="#source">Build from source</a>). From the <code>khor</code> folder, run:</p>
     <div class="card"><div class="code"><pre>./hooks/install-hooks.sh</pre><button type="button" data-copy="./hooks/install-hooks.sh">Copy</button></div></div>
     <table>
       <thead><tr><th>It changes</th><th>How</th><th>Backup</th></tr></thead>
@@ -112,16 +121,21 @@
   <section id="safety">
     <h2>Stay safe</h2>
     <ul class="checks">
-      <li><b>Only use the official source:</b> <code>github.com/CodeNKoffee/khor</code>. There's no official prebuilt app, so never run a <code>Khor.app</code> someone sends you.</li>
-      <li><b>Read before you run.</b> <code>build.sh</code> and the hook scripts are short and readable.</li>
-      <li><b>Never enter your password.</b> Nothing in Khor needs it.</li>
+      <li><b>Download only from the official places:</b> this site, or the Releases page of <code>github.com/CodeNKoffee/khor</code>. Never run a <code>Khor.app</code> someone sends you by message or email.</li>
+      <li><b>Verify it, if you like.</b> Each release lists a SHA-256 checksum, and GitHub records an attestation that it was built from this repository. In Terminal: <code>gh attestation verify Khor.zip --repo CodeNKoffee/khor</code>.</li>
+      <li><b>Your password is only for macOS.</b> macOS may ask for it once, when you click Open Anyway. Khor itself never asks.</li>
       <li><b>Only use sound clips you have the right to use</b> and that respect others.</li>
     </ul>
   </section>
 
   <section id="uninstall">
     <h2>Uninstall</h2>
-    <p>From the <code>khor</code> folder. It asks first, removes the app, its data and Khor's hooks, and backs up every file it edits:</p>
+    <ol class="plain">
+      <li>Choose <b>Quit Khor</b> from the fish menu.</li>
+      <li>Drag <b>Khor</b> from Applications to the Bin.</li>
+      <li>Optional: delete <code>~/Library/Application Support/Khor</code> (your sounds and snapshots).</li>
+    </ol>
+    <p>If you built from source or connected dev tools, this removes everything, hooks included, and backs up each file it edits. Run it from the <code>khor</code> folder:</p>
     <div class="card"><div class="code"><pre>./hooks/uninstall.sh</pre><button type="button" data-copy="./hooks/uninstall.sh">Copy</button></div></div>
   </section>
 
@@ -131,7 +145,7 @@
       <li><b>Independent.</b> Khor is a community project. It isn't affiliated with or endorsed by the Government of Dubai, its tourism bodies or any government entity, and it uses none of their logos or marks.</li>
       <li><b>Privacy by design.</b> It collects no personal data and sends nothing over the internet, in line with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021).</li>
       <li><b>Respectful.</b> National and religious days are celebrated with care. The UAE flag colours appear only on national days, and Commemoration Day is quiet.</li>
-      <li><b>Open and checked.</b> The source is MIT-licensed. Every change runs automated checks before it can reach the main branch, and the main branch is protected.</li>
+      <li><b>Open and checked.</b> The source is MIT-licensed. Every change runs automated checks before it can reach the protected main branch. Downloads are built by GitHub from that source, with a public build attestation.</li>
       <li><b>Report a problem privately</b> through <a href="https://github.com/CodeNKoffee/khor/security/advisories/new">GitHub security advisories</a>.</li>
     </ul>
     <p class="note">This describes how the project is built. It isn't legal advice.</p>

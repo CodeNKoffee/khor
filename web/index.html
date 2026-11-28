@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khor · a live Dubai wallpaper for macOS</title>
-<meta name="description" content="Khor turns your Mac desktop into the Dubai skyline across the Gulf. Fish follow your cursor, the fountain dances to your music, and the sky follows Dubai's real sun.">
+<title>Khor – Dubai Creek Live Wallpaper for Mac</title>
+<meta name="description" content="Khor – Dubai Creek Live Wallpaper: a free download that turns your Mac desktop into the Dubai skyline across the Gulf. Fish follow your cursor, the fountain dances to your music, and the sky follows Dubai's real sun.">
 <link rel="canonical" href="https://khor.hatemsoliman.dev/">
 <link rel="alternate" hreflang="en" href="https://khor.hatemsoliman.dev/">
 <link rel="alternate" hreflang="x-default" href="https://khor.hatemsoliman.dev/">
@@ -15,7 +15,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khor">
-<meta property="og:title" content="Khor · a live Dubai wallpaper for macOS">
+<meta property="og:title" content="Khor – Dubai Creek Live Wallpaper for Mac">
 <meta property="og:description" content="Your desktop, but it's Dubai: clear Gulf water under your icons, the skyline across the bay, and fish that notice you.">
 <meta property="og:url" content="https://khor.hatemsoliman.dev/">
 <meta property="og:image" content="https://khor.hatemsoliman.dev/og.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Khor: the Dubai skyline across the water">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Khor · a live Dubai wallpaper for macOS">
+<meta name="twitter:title" content="Khor – Dubai Creek Live Wallpaper for Mac">
 <meta name="twitter:description" content="Your desktop, but it's Dubai.">
 <meta name="twitter:image" content="https://khor.hatemsoliman.dev/og.png">
 
@@ -31,7 +31,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Khor",
+  "name": "Khor – Dubai Creek Live Wallpaper",
   "alternateName": "خور",
   "description": "A live 3D wallpaper for macOS: the Dubai skyline across clear Gulf water, with wildlife that reacts to your cursor, apps, music and dev tools.",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -39,6 +39,7 @@
   "url": "https://khor.hatemsoliman.dev/",
   "image": "https://khor.hatemsoliman.dev/og.png",
   "isAccessibleForFree": true,
+  "downloadUrl": "https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Hatem Soliman", "url": "https://hatemsoliman.dev" }
 }
@@ -53,7 +54,7 @@
 <main id="info" class="info" aria-hidden="true" data-no-food>
   <div class="info-inner">
     <div class="top-row">
-      <p class="eyebrow">Khor · live wallpaper for macOS</p>
+      <p class="eyebrow">Khor <span class="ar" lang="ar">خور</span> · Dubai Creek Live Wallpaper</p>
       <div class="badge-wrap">
         <button class="badge" type="button" id="badge" aria-describedby="badge-tip" aria-expanded="false">
           <span class="slot" aria-hidden="true"><span>Official mark</span></span>
@@ -82,7 +83,7 @@
     </div>
 
     <div class="cta-row">
-      <button class="cta" type="button" id="get-open" aria-haspopup="dialog" aria-controls="get">Get Khor for Mac</button>
+      <button class="cta" type="button" id="get-open" aria-haspopup="dialog" aria-controls="get">Download for Mac</button>
       <button class="ghost" type="button" id="back"><kbd>Esc</kbd> back to the water</button>
     </div>
     <p class="secret">Try these on the water: <kbd>m</kbd> music, <kbd>1</kbd> done, <kbd>4</kbd> long error, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on/off, or just click. <a href="./install.html">Install guide</a> · <a href="https://github.com/CodeNKoffee/khor">Source on GitHub</a>.</p>
@@ -92,18 +93,18 @@
 <div class="get" id="get" role="dialog" aria-modal="true" aria-labelledby="get-title" hidden data-no-food>
   <div class="get-card">
     <button class="get-close" type="button" id="get-close" aria-label="Close">×</button>
-    <p class="eyebrow">Install on your Mac</p>
-    <h2 id="get-title">Three steps, no account</h2>
+    <p class="eyebrow">Khor – Dubai Creek Live Wallpaper</p>
+    <h2 id="get-title">Ready in a minute</h2>
     <ol class="steps">
-      <li>Open <b>Terminal</b> (press <kbd>⌘</kbd> <kbd>Space</kbd>, type Terminal).</li>
-      <li>Paste this command and press <kbd>Return</kbd>. It downloads the source code and builds Khor on your Mac.</li>
-      <li>Look for the fish in your menu bar. Allow System Audio Recording if you want the fish to dance.</li>
+      <li><b>Download</b> Khor.zip and open it from your Downloads.</li>
+      <li><b>Drag Khor</b> into your Applications folder, then open it.</li>
+      <li><b>First time only:</b> macOS says it can't verify the developer, because Khor is free and isn't sold through Apple. Go to <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</li>
+      <li>Look for the <b>fish in your menu bar</b>. Dubai is now behind your icons.</li>
     </ol>
-    <pre class="cmd" id="cmd" tabindex="0" aria-label="Install command"></pre>
-    <p class="fine">Needs macOS 14.4 or later and Apple's free command line tools. No password, no admin rights, no network calls once installed.</p>
+    <p class="fine">Free. Needs a Mac with Apple silicon on macOS 14.4 or later. Each release is built by GitHub from the public source code, with a checksum and a build attestation you can verify.</p>
     <div class="cta-row">
-      <button class="cta" type="button" id="copy">Copy command</button>
-      <a class="ghost" href="./install.html">Read the full guide</a>
+      <a class="cta" id="download" href="https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip" rel="noopener">Download Khor.zip</a>
+      <a class="ghost" href="./install.html">Step-by-step guide</a>
     </div>
   </div>
 </div>

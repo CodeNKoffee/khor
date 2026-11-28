@@ -212,6 +212,8 @@ export function buildCity(scene) {
   city.add(new THREE.Points(lightGeo, lightMat));
 
   const showColor = new THREE.Color();
+  const burjWindows = burjMat.emissiveMap;
+  let ledFacade = false;
   return {
     burj,
     /** night: 0 day .. 1 night. show: optional colours for a Burj light show. */
@@ -220,11 +222,17 @@ export function buildCity(scene) {
       for (const m of glowMaterials) m.emissiveIntensity = glow * 1.15;
       lightMat.opacity = glow;
       beacon.visible = night > 0.2 && (t % 1.6) < 0.25;
-      if (show && show.length && night > 0.3) {
+      const showing = !!(show && show.length && night > 0.3);
+      if (showing !== ledFacade) { // the whole facade lights up for a show, like the real Burj's LEDs
+        ledFacade = showing;
+        burjMat.emissiveMap = showing ? null : burjWindows;
+        burjMat.needsUpdate = true;
+      }
+      if (showing) {
         const idx = Math.floor(t * 0.5) % show.length;
         showColor.set(show[idx]).lerp(new THREE.Color(show[(idx + 1) % show.length]), (t * 0.5) % 1);
         burjMat.emissive.copy(showColor);
-        burjMat.emissiveIntensity = glow * (2.5 + beat * 3);
+        burjMat.emissiveIntensity = glow * (0.55 + beat * 0.8);
         sailMat.emissive.copy(showColor);
         sailMat.emissiveIntensity = glow * 1.6;
       } else {

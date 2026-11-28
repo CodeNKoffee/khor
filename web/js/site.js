@@ -1,14 +1,12 @@
 // Site layer: the live scene is the hero. Esc (or the hint) fades the water back and brings up the info page.
 window.DD_SITE = true; // tells the scene to hide its preview help (set here: the CSP forbids inline scripts)
 
-const COMMAND = 'git clone https://github.com/CodeNKoffee/khor.git && cd khor && ./build.sh install';
 const $ = (id) => document.getElementById(id);
 const body = document.body;
 const info = $('info'), hint = document.querySelector('.hint');
 const badgeWrap = document.querySelector('.badge-wrap'), badge = $('badge');
-const get = $('get'), getOpen = $('get-open'), copy = $('copy'), cmd = $('cmd');
+const get = $('get'), getOpen = $('get-open'), download = $('download');
 const toast = $('toast');
-cmd.textContent = COMMAND;
 
 function setOpen(open) {
   body.classList.toggle('info-open', open);
@@ -26,7 +24,7 @@ function setBadge(open) {
 function setGet(open) {
   if (open === !get.hidden) return;
   get.hidden = !open;
-  if (open) copy.focus({ preventScroll: true });
+  if (open) download.focus({ preventScroll: true });
   else if (body.classList.contains('info-open')) getOpen.focus({ preventScroll: true });
 }
 
@@ -40,22 +38,6 @@ function showToast(title, text, isError = false) {
   toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
 }
 
-async function copyCommand() {
-  try {
-    await navigator.clipboard.writeText(COMMAND);
-    showToast('Copied to clipboard. Paste it into Terminal', COMMAND);
-  } catch {
-    if (get.hidden) { // the dialog closed before the copy failed: there's no visible command to select
-      showToast("Couldn't copy automatically", 'Open "Get Khor for Mac" again to copy the command by hand.', true);
-      return;
-    }
-    const range = document.createRange();
-    range.selectNodeContents(cmd);
-    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    showToast("Couldn't copy automatically", 'The command is selected: press ⌘C to copy it.', true);
-  }
-}
-
 hint.addEventListener('click', () => setOpen(true));
 $('back').addEventListener('click', () => setOpen(false));
 info.addEventListener('click', (e) => { if (e.target === info) setOpen(false); });
@@ -64,7 +46,7 @@ document.addEventListener('click', (e) => { if (!badgeWrap.contains(e.target)) s
 getOpen.addEventListener('click', () => setGet(true));
 $('get-close').addEventListener('click', () => setGet(false));
 get.addEventListener('click', (e) => { if (e.target === get) setGet(false); });
-copy.addEventListener('click', copyCommand);
+download.addEventListener('click', () => showToast('Downloading Khor.zip', 'When it finishes, open it from Downloads and drag Khor into Applications.'));
 
 addEventListener('keydown', (e) => {
   if (e.key === 'Tab' && !get.hidden) { // keep focus inside the dialog

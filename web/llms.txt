@@ -1,4 +1,4 @@
-# Khor
+# Khor – Dubai Creek Live Wallpaper
 
 > Khor (خور, "creek") is a free, open-source live 3D wallpaper for macOS. The Dubai skyline stands 4.5 km across clear Gulf water, and the wildlife in the shallows reacts to the user's cursor, apps, music and developer tools.
 
@@ -11,6 +11,8 @@
 
 ## Links
 
+- Download for Mac: https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip
+- Install guide: https://khor.hatemsoliman.dev/install
 - Live browser demo: https://khor.hatemsoliman.dev/
 - Source code: https://github.com/CodeNKoffee/khor
 - User guide: https://github.com/CodeNKoffee/khor/wiki

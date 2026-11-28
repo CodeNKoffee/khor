@@ -2,11 +2,18 @@
 
 ## What you need
 
-- A Mac on macOS 14.4 or later (Apple silicon).
-- Xcode, or just the command line tools: `xcode-select --install`.
-- No paid Apple Developer account. The app is signed ad hoc, which is enough for your own Mac.
+A Mac with Apple silicon on macOS 14.4 or later.
 
-## Install
+## Download (recommended)
+
+1. [Download Khor.zip](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip) and open it.
+2. Drag **Khor** into **Applications** and open it.
+3. First time only: **System Settings → Privacy & Security → Open Anyway**. macOS shows this for free apps outside Apple's paid program.
+4. Look for the fish in the menu bar.
+
+## Build from source (developers)
+
+You need Apple's command line tools (`xcode-select --install`, which includes git).
 
 ```bash
 git clone https://github.com/CodeNKoffee/khor.git

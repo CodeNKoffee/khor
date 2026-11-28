@@ -188,6 +188,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             broadcast("summon", ["what": name])
         case "snapshot":
             broadcast("snapshot", [:])
+        case "snapshot-long":
+            broadcast("snapshot", ["frames": 90])
         case "night", "day", "auto", "sandstorm", "nye", "uae-national", "ramadan", "eid-fitr":
             broadcast("previewTheme", ["id": name])
         default:
