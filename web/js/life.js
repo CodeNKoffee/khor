@@ -414,7 +414,7 @@ export class Life {
   }
 
   /** Flamingos take off (git commits, or the Summon menu). */
-  flamingoFlight(t) { if (this.flockStart < 0) { this.flockAt = t; this.flockFrom = -190; } }
+  flamingoFlight(t) { if (this.flockStart < 0) { this.flockAt = t; this.flockFrom = -140; } } // the view's left edge at that distance is about x = -150
 
   /** Bring the whale shark in now, unless it is already crossing. */
   summonShark(t) { if (!this.shark.active) { this.shark.nextAt = t; this.shark.summoned = true; } }
@@ -525,8 +525,8 @@ export class Life {
     if (!sh.active && t > sh.nextAt) {
       sh.active = true; sh.obj.visible = true;
       sh.dir = Math.random() < 0.5 ? 1 : -1;
-      // a summoned shark starts right at the edge of the view, so it shows up at once
-      sh.pos.set((sh.summoned ? -22 : -40) * sh.dir, sh.summoned ? -3 : -4.2, sh.summoned ? -24 : -34);
+      // a summoned shark starts just inside the edge of the view (half-width about 14 m there), so it shows up at once
+      sh.pos.set((sh.summoned ? -14 : -40) * sh.dir, sh.summoned ? -3 : -4.2, sh.summoned ? -24 : -34);
       sh.lane = sh.pos.z; sh.depth = sh.pos.y; sh.summoned = false;
       sh.vel.set(sh.dir, 0, 0);
     }

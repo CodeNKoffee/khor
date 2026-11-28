@@ -80,7 +80,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alert.addButton(withTitle: "Not now")
             NSApp.activate(ignoringOtherApps: true)
             if alert.runModal() == .alertFirstButtonReturn, SMAppService.mainApp.status != .enabled {
-                try? SMAppService.mainApp.register()
+                do { try SMAppService.mainApp.register() } catch {
+                    let failed = NSAlert()
+                    failed.messageText = "Couldn't turn on Open at login"
+                    failed.informativeText = "\(error.localizedDescription)\n\nChoose Open at login from the fish menu to try again, or add Khor in System Settings → General → Login Items."
+                    failed.runModal()
+                }
             }
             self?.statusItem.button?.performClick(nil)
         }
