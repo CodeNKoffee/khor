@@ -498,10 +498,10 @@ setTimeout(() => {
     if (k === 'o') { if (streak >= 4) { handlers.dev({ kind: 'streakBroken' }); play('streakBroken'); } streak = 0; }
     if (k === 'g') { handlers.dev({ kind: 'commit' }); play('commit'); }
     if (k === 'i') { handlers.dev({ kind: 'iftar' }); play('iftar'); }
-    if (k === 'k') { summon('whale-shark'); play('summon'); }
-    if (k === 'j') { summon('falcon'); play('summon'); }
-    if (k === 'y') { summon('flamingos'); play('summon'); }
-    if (k === 'w') { summon('fireworks'); play('summon'); }
+    if (k === 'k') { summon('whale-shark'); play('play', 'whale-shark'); }
+    if (k === 'j') { summon('falcon'); play('play', 'falcon'); }
+    if (k === 'y') { summon('flamingos'); play('play', 'flamingos'); }
+    if (k === 'w') { summon('fireworks'); play('play', 'fireworks'); }
     if (k === 'x') sfx.toggleMute();
     if (k === 'm') state.audio.fake = !state.audio.fake;
     if (k === 'c') state.call = !state.call;

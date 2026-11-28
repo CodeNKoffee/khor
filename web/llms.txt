@@ -3,7 +3,7 @@
 > Khor (خور, "creek") is a free, open-source live 3D wallpaper for macOS. The Dubai skyline stands 4.5 km across clear Gulf water, and the wildlife in the shallows reacts to the user's cursor, apps, music and developer tools.
 
 - Photographic look: a physically based sky that follows the real sun over Dubai, planar water reflections, caustics and depth absorption underwater, coastal haze, bloom and film grain.
-- Wildlife: hammour that follow the cursor and scatter on a flick, sea turtles, a shy dugong, jellyfish, shrimp, a whale shark cameo, flamingos, a falcon, dhows and abras.
+- Wildlife: real Gulf fish (hammour, sheri, safi, Arabian angelfish, kanaad and a school of ooma) that follow the cursor and scatter on a flick, sea turtles, a shy dugong, jellyfish, shrimp, a whale shark cameo, flamingos, a falcon, dhows and abras.
 - Clicking the bare desktop drops food. Moods change with the app in front: calm for coding, busy for chat, quiet during calls, a fountain show when music plays.
 - Claude Code hooks: a victory moment when a task finishes, a nudge when it needs you, and an escalating error streak that ends in a sandstorm.
 - Real moon phases from the Hijri calendar; the UAE's national and Islamic special days; summer sandstorms.

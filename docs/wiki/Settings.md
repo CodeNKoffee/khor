@@ -1,11 +1,11 @@
 # Settings
 
-Everything lives in the menu-bar fish.
+Everything lives in the Khor menu: **خور** in the menu bar.
 
 | Item | What it does |
 |---|---|
 | Mood | Automatic, or force Default, Coding, Chat, Music, Call or Finder |
-| Feed the fish | Drops food in front of you |
+| Feed the fish (⌃⌥F) | Throws food to where the cursor is. The shortcut works from any app |
 | Summon | Whale shark, falcon, flamingos or fireworks, right now |
 | Test events | Claude Code finished or waiting, error, success, git commit, iftar cannon |
 | Pause scene / Resume scene | Stops rendering and the audio tap |
@@ -13,6 +13,7 @@ Everything lives in the menu-bar fish.
 | Beat sync with music | Turns the system-audio tap on or off |
 | Long meme | How many errors in a row before the long meme (2 to 6) |
 | Preview special day | Shows any holiday, a sandstorm, or forces day or night. **Today (automatic)** goes back to normal |
+| Feed with desktop clicks | Off by default. When on, clicking the bare desktop feeds the fish. On recent macOS a desktop click also hides your windows, unless you set **Click wallpaper to reveal desktop** to **Only in Stage Manager** in System Settings → Desktop & Dock |
 | Open at login | Starts Khor when you log in |
 | Open sounds folder | Where your clips go |
 | Reload scene | Reloads the scene on every screen |

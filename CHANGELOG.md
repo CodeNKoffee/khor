@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-11-29
+
+### Added
+- Real Gulf fish at natural sizes, each with its own body outline, rayed fins grown from the body, painted markings, scales and eyes: hammour (orange-spotted grouper), sheri (spangled emperor), safi (rabbitfish), the Arabian angelfish, kanaad (kingfish) and a school of ooma (sardines) that moves as one and scatters from the cursor and the whale shark.
+- An original sound set, synthesised from scratch with a Gulf palette (oud and qanun in maqam Hijaz, darbuka, daf, ney, a dhow horn, a finjan clink, a falcon's cry, the iftar cannon). Every situation sounds different, including summons and feeding. The website and the app use the same clips; your own clips still take priority. `scripts/make-sounds.py` makes them.
+- Feed the fish from anywhere with Control-Option-F, at the cursor. It needs no extra permission and Khor sees no other keys.
+
+### Changed
+- Burj Al Arab is modelled properly: two glass wings in a V meeting at the mast, the white fabric sail, X-braced exoskeleton trusses, the helipad, the sky restaurant and its island.
+- New app icon: Khor's own night skyline under a white خور wordmark, hand-built from geometric strokes. The menu-bar icon is the same wordmark.
+- Feeding by desktop click is now opt-in (**Feed with desktop clicks**), because on recent macOS a desktop click also hides your windows.
+
 ## [2.5.0] - 2026-11-29
 
 ### Added
@@ -103,7 +115,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/CodeNKoffee/khor/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/CodeNKoffee/khor/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/CodeNKoffee/khor/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/CodeNKoffee/khor/compare/v2.2.0...v2.3.0

@@ -25,7 +25,7 @@ The same steps, with copy buttons, are at [khor.hatemsoliman.dev/install](https:
 ## Uninstall
 
 **If you downloaded Khor.zip:**
-1. Choose **Quit Khor** from the fish menu.
+1. Choose **Quit Khor** from the Khor menu (خور in the menu bar).
 2. Drag **Khor** from Applications to the Bin.
 3. Optional: delete `~/Library/Application Support/Khor` (your sounds and snapshots).
 4. If Khor is still under System Settings → General → Login Items, remove it there.
