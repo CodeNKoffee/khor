@@ -175,8 +175,8 @@ a.ghost { text-decoration: none; }
 .toast[hidden] { display: none; }
 .toast b { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 14px; }
 .toast b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
-.toast code { display: block; margin-top: 6px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast code { display: block; margin-top: 6px; font: 13px/1.5 inherit; font-family: inherit; color: var(--muted);
+  white-space: normal; }
 .toast.error { border-color: rgba(212, 20, 125, 0.6); }
 .toast.error b::before { background: var(--magenta); }
 .toast.error code { white-space: normal; overflow: visible; text-overflow: clip; }
@@ -187,3 +187,8 @@ a.ghost { text-decoration: none; }
   .get .cta-row { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .get-card, .toast { animation: none; } }
+
+.eyebrow .ar { font-family: "Dubai", "SF Arabic", "Geeza Pro", sans-serif; letter-spacing: 0; text-transform: none; font-size: 1.15em; margin: 0 2px; }
+.steps b { color: #fff; font-weight: 500; }
+
+a.cta { text-decoration: none; }

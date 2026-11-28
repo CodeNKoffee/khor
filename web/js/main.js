@@ -194,9 +194,10 @@ const handlers = {
   },
 };
 // WebKit stops animation frames while the desktop is covered, so a snapshot renders a frame itself.
-handlers.snapshot = () => {
+handlers.snapshot = (d) => {
   snapshotPending = false;
-  step(1 / 60);
+  const frames = Math.max(1, Math.min(240, (d && d.frames) || 1)); // snapshot-long lets effects develop first
+  for (let i = 0; i < frames; i++) step(frames > 1 ? 1 / 30 : 1 / 60);
   window.webkit?.messageHandlers?.desk?.postMessage({ type: 'snapshot', data: canvas.toDataURL('image/jpeg', 0.85) });
 };
 let pendingClick = false, snapshotPending = false;

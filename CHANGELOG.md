@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-28
+
+### Added
+- One-click download: each GitHub release now includes `Khor.zip`, built on GitHub's Mac runners from the source, with a SHA-256 checksum and a build provenance attestation. No Terminal or git needed.
+- The site's **Download for Mac** dialog and the install guide walk through download, Applications, the one-time Open Anyway step and the menu-bar fish. Building from source moves to its own developer section.
+
+### Changed
+- New name: **Khor – Dubai Creek Live Wallpaper**, across the site, the README and search metadata. The Arabic name خور is set in Dubai's typeface when installed.
+- A fresh README banner and screenshots from the 2.x scene.
+
 ## [2.3.0] - 2026-11-28
 
 ### Added
@@ -73,7 +83,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/CodeNKoffee/khor/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/CodeNKoffee/khor/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/CodeNKoffee/khor/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/CodeNKoffee/khor/compare/v2.0.0...v2.1.0

@@ -48,6 +48,13 @@ b { color: #fff; font-weight: 500; }
 .steps > li::before { content: counter(step); position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center; background: rgba(0, 166, 199, 0.15); border: 1px solid rgba(0, 166, 199, 0.5); color: var(--teal); font-weight: 700; }
 .steps p { margin: 0; }
+.dl { margin-top: 12px; }
+.dl-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px;
+  background: var(--magenta); color: #fff; text-decoration: none; font-weight: 700; transition: background 200ms var(--ease); }
+.dl-button:hover { background: var(--magenta-deep); }
+.plain { margin: 0 0 12px; padding-left: 20px; color: var(--muted); }
+.plain li + li { margin-top: 4px; }
+.card .code + .code { margin-top: 10px; }
 .card { padding: 6px 18px 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(37, 43, 50, 0.6); }
 
 .code { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
@@ -88,6 +95,7 @@ th { color: #fff; font-weight: 500; }
   .steps > li { padding: 58px 14px 16px; }
   .steps > li::before { left: 14px; top: 16px; }
   .card { padding: 2px 14px 16px; }
+  .dl-button { width: 100%; }
   .code { flex-direction: column; }
   .code button { width: 100%; min-height: 44px; }
   table { display: block; overflow-x: auto; }
