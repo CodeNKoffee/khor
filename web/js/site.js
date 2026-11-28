@@ -45,6 +45,10 @@ async function copyCommand() {
     await navigator.clipboard.writeText(COMMAND);
     showToast('Copied to clipboard. Paste it into Terminal', COMMAND);
   } catch {
+    if (get.hidden) { // the dialog closed before the copy failed: there's no visible command to select
+      showToast("Couldn't copy automatically", 'Open "Get Khor for Mac" again to copy the command by hand.', true);
+      return;
+    }
     const range = document.createRange();
     range.selectNodeContents(cmd);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);

@@ -179,6 +179,7 @@ a.ghost { text-decoration: none; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toast.error { border-color: rgba(212, 20, 125, 0.6); }
 .toast.error b::before { background: var(--magenta); }
+.toast.error code { white-space: normal; overflow: visible; text-overflow: clip; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
 @media (max-width: 720px) {
   .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
