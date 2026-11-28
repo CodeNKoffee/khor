@@ -8,7 +8,7 @@ The same steps, with copy buttons, are at [khor.hatemsoliman.dev/install](https:
 - **Why "Open Anyway":** Khor is free and isn't notarised through Apple's paid developer program, so macOS asks you to approve it once in System Settings → Privacy & Security. It may ask for your Mac password or Touch ID: that's macOS confirming your choice.
 - **Read before you run.** `build.sh`, `hooks/install-hooks.sh` and `hooks/uninstall.sh` are short shell scripts. Skim them first.
 - **No admin rights for Khor itself.** Khor never asks for your password. Built from source, it installs to `~/Applications`.
-- **Signed on your Mac.** The build is signed ad hoc on your Mac. Because you built it yourself, macOS doesn't quarantine it.
+- **How it's signed:** the download is built and signed ad hoc on GitHub's Mac runner, which is why macOS asks you to approve it once. If you build from source, it's signed on your own Mac and isn't quarantined, so there's no approval step.
 - **Two permission prompts at most:**
   - **System Audio Recording**, for beat sync. Turn it off with **Beat sync with music** in the menu.
   - **Open at login**, only if you ask for it.
@@ -23,6 +23,14 @@ The same steps, with copy buttons, are at [khor.hatemsoliman.dev/install](https:
 | `~/.zshrc` | Appends a block marked `# >>> khor >>>` | `.zshrc.bak-khor` |
 
 ## Uninstall
+
+**If you downloaded Khor.zip:**
+1. Choose **Quit Khor** from the fish menu.
+2. Drag **Khor** from Applications to the Bin.
+3. Optional: delete `~/Library/Application Support/Khor` (your sounds and snapshots).
+4. If Khor is still under System Settings → General → Login Items, remove it there.
+
+**If you built from source or connected dev tools,** run this from the `khor` folder:
 
 ```bash
 ./hooks/uninstall.sh
