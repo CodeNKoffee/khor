@@ -23,4 +23,4 @@
 
 Sounds are synthesised in the browser and start after your first click or key press, because browsers block sound until you interact. The "Recognition: not yet earned" badge on the info page explains our hope to put Khor in front of Dubai's government.
 
-Add `?time=21:00` to jump to a Dubai time, or `?theme=nye` to preview a special day.
+Add `?time=21:00` to jump to a time of day, or `?theme=nye` to preview a special day.

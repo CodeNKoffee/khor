@@ -53,6 +53,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         server.onEvent = { [weak self] name in self?.handleEvent(name) }
         server.start()
+        welcomeOnce()
+    }
+
+    /// Opening Khor again while it runs (from Launchpad, Spotlight or Finder) shows its menu, so it never seems to do nothing.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        statusItem.button?.performClick(nil)
+        return false
+    }
+
+    /// The first launch explains where Khor lives, since it has no Dock icon or window.
+    private func welcomeOnce() {
+        guard !UserDefaults.standard.bool(forKey: "welcomed") else { return }
+        UserDefaults.standard.set(true, forKey: "welcomed")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+            let alert = NSAlert()
+            alert.messageText = "Khor is running"
+            alert.informativeText = """
+                Dubai is now behind your desktop icons. Look for the fish in the menu bar: it has everything, \
+                including Quit.
+
+                After you quit, open Khor again from Launchpad, Spotlight or the Applications folder.
+                """
+            if let icon = NSImage(named: "AppIcon") { alert.icon = icon }
+            alert.addButton(withTitle: "Start with my Mac")
+            alert.addButton(withTitle: "Not now")
+            NSApp.activate(ignoringOtherApps: true)
+            if alert.runModal() == .alertFirstButtonReturn, SMAppService.mainApp.status != .enabled {
+                do { try SMAppService.mainApp.register() } catch {
+                    let failed = NSAlert()
+                    failed.messageText = "Couldn't turn on Open at login"
+                    failed.informativeText = "\(error.localizedDescription)\n\nChoose Open at login from the fish menu to try again, or add Khor in System Settings → General → Login Items."
+                    failed.runModal()
+                }
+            }
+            self?.statusItem.button?.performClick(nil)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -190,7 +226,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             broadcast("snapshot", [:])
         case "snapshot-long":
             broadcast("snapshot", ["frames": 90])
-        case "night", "day", "auto", "sandstorm", "nye", "uae-national", "ramadan", "eid-fitr":
+        case "night", "day", "auto", "sandstorm", "nye", "uae-national", "ramadan", "eid-fitr", "eid-adha", "flag-day":
             broadcast("previewTheme", ["id": name])
         default:
             // Any other name plays a matching clip from the sounds folder, if there is one.
@@ -269,7 +305,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let names: [(String, String)] = [
             ("auto", "Today (automatic)"), ("uae-national", "UAE National Day"), ("commemoration", "Commemoration Day"),
             ("nye", "New Year's Eve"), ("ramadan", "Ramadan"), ("eid-fitr", "Eid al-Fitr"), ("eid-adha", "Eid al-Adha"),
-            ("egypt-oct6", "Egypt: October 6"), ("egypt-jul23", "Egypt: July 23"), ("sham-elnessim", "Sham El-Nessim"),
+            ("flag-day", "UAE Flag Day"), ("arafat", "Arafat Day"), ("hijri-new-year", "Islamic New Year"), ("mawlid", "Mawlid"),
             ("sandstorm", "Summer sandstorm"), ("night", "Force night"), ("day", "Force day"),
         ]
         for (id, title) in names {

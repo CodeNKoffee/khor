@@ -67,8 +67,9 @@ export class Effects {
     this.octx = overlay.getContext('2d');
     this.r = seeded(31);
     this.food = [];
-    this.pelletGeo = new THREE.SphereGeometry(0.05, 8, 6);
-    this.pelletMat = underwater(new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.6 }));
+    this.flying = []; // food in the air, before it lands
+    this.pelletGeo = new THREE.SphereGeometry(0.04, 8, 6);
+    this.pelletMat = underwater(new THREE.MeshStandardMaterial({ color: 0xc8874a, emissive: 0x2a1a0c, roughness: 0.6 }));
 
     this.bubbles = new Particles(scene, 400, { size: 0.09, gravity: -0.6, drag: 0.8, order: 3 });
     this.spray = new Particles(scene, 500, { size: 0.12, gravity: 9.8, drag: 0.4, order: 12 });
@@ -83,14 +84,17 @@ export class Effects {
     this.overlayClear = true;
   }
 
+  /** Throw a handful of food from the shore (just below the screen) so it arcs out and lands at x, z. */
   dropFood(x, z, t) {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 10; i++) {
       const m = new THREE.Mesh(this.pelletGeo, this.pelletMat);
-      m.position.set(x + (Math.random() - 0.5) * 0.7, -0.05, z + (Math.random() - 0.5) * 0.7);
+      const tx = x + (Math.random() - 0.5) * 1.4, tz = z + (Math.random() - 0.5) * 1.4;
+      m.position.set((Math.random() - 0.5) * 0.6, 1.2, -3.5); // just below the bottom of the view
+      const T = 0.85 + Math.random() * 0.25 + Math.min(1.2, Math.abs(z) / 60);
+      const vel = new THREE.Vector3((tx - m.position.x) / T, (0 - m.position.y + 0.5 * 9.8 * T * T) / T, (tz - m.position.z) / T);
       this.scene.add(m);
-      this.food.push({ mesh: m, pos: m.position, born: t, drift: Math.random() * 6 });
+      this.flying.push({ mesh: m, pos: m.position, vel, born: t, drift: Math.random() * 6 });
     }
-    this.sea.addRipple(x, z, 1.2, t);
   }
 
   eat(p) {
@@ -156,7 +160,20 @@ export class Effects {
     const { t, dt, theme, night, audio, fountainOn } = ctx;
     this.time = t;
 
-    // food sinks slowly, then rests on the sand
+    // thrown food flies, lands with a plop, then sinks slowly and rests on the sand
+    for (let i = this.flying.length - 1; i >= 0; i--) {
+      const p = this.flying[i];
+      p.vel.y -= 9.8 * dt;
+      p.pos.addScaledVector(p.vel, dt);
+      if (p.pos.y <= 0) {
+        p.pos.y = -0.05;
+        this.flying.splice(i, 1);
+        this.food.push(p);
+        p.born = t;
+        this.sea.addRipple(p.pos.x, p.pos.z, 0.5, t);
+        for (let k = 0; k < 5; k++) this.spray.spawn(p.pos.x, 0.03, p.pos.z, (Math.random() - 0.5) * 0.8, 0.8 + Math.random() * 1.2, (Math.random() - 0.5) * 0.8, 0.6, 0.9, 0.95, 1.0);
+      }
+    }
     for (let i = this.food.length - 1; i >= 0; i--) {
       const p = this.food[i];
       if (p.pos.y > -3.4) { p.pos.y -= dt * 0.45; p.pos.x += Math.sin(t * 1.3 + p.drift) * dt * 0.08; }

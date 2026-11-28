@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.4.0" src="https://img.shields.io/badge/version-2.4.0-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -67,7 +67,7 @@ makes a hammour leap, and four errors in a row bring a sandstorm.
 |---|---|
 | **Cursor** | Fish follow it slowly, ripples spread on the surface, and the camera shifts with a little parallax. |
 | **Flick** | A fast cursor flick scatters nearby fish. The shy dugong swims off if you come close. |
-| **Clicks** | A click on the bare desktop drops food. Hammour and shrimp come to eat. |
+| **Clicks** | A click on the bare desktop throws food to that spot. It lands with a plop and the hammour and shrimp race to it. |
 | **App moods** | Coding: calm, slower water. Chat apps: busy, darting fish. Finder: the fish swim up to say hi. |
 | **Music** | After 8 seconds of audio played on this Mac, the fish dance to the bass and the fountain show starts. This works with any player: Spotify, Apple Music, or YouTube Music in Arc, Safari or Chrome. |
 | **Calls** | When the microphone is in use, the scene goes quiet and the meme sounds are muted. |
@@ -78,7 +78,7 @@ makes a hammour leap, and four errors in a row bring a sandstorm.
 | **Menu-bar controls** | Mood override, feed the fish, summon the whale shark, falcon, flamingos or fireworks, test events, mute, beat sync, pause and open at login. |
 | **Sea life** | Hammour, sea turtles, a dugong grazing seagrass, jellyfish, shrimp and a rare whale shark. |
 | **Above water** | Flamingos on a sandbar, a flamingo flock and a falcon flying past, dhows and abras. |
-| **Special days** | UAE National Day, Commemoration Day, New Year's Eve, Ramadan with the iftar cannon at real sunset, both Eids, Islamic New Year, Mawlid, Egypt's Jan 7, Jan 25, Apr 25, Jun 30, Jul 23, Oct 6 and Sham El-Nessim, plus summer sandstorms. |
+| **Special days** | UAE National Day, Commemoration Day, Flag Day, New Year's Eve, Ramadan with the iftar cannon at sunset, Arafat Day, both Eids, Islamic New Year and Mawlid, plus summer sandstorms. |
 
 ## How it looks real
 
@@ -106,6 +106,8 @@ When the desktop is fully covered, or you pause it from the menu, rendering stop
 - **Desktop clicks:** to tell a desktop click from a click in an app, it checks window positions on screen. It never reads window contents or titles.
 - **Your files:** your sounds and debug snapshots stay in `~/Library/Application Support/Khor`.
 
+The full [Privacy Policy](https://khor.hatemsoliman.dev/privacy) and [Terms of Use](https://khor.hatemsoliman.dev/terms) are on the site, in plain language.
+
 ## Download and install
 
 You need a Mac with Apple silicon on macOS 14.4 or later. No Terminal, no git, no account.
@@ -113,7 +115,9 @@ You need a Mac with Apple silicon on macOS 14.4 or later. No Terminal, no git, n
 1. **[Download Khor.zip](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip)** and open it from your Downloads.
 2. Drag **Khor** into **Applications**, then open it.
 3. **First time only:** macOS says it can't verify the developer, because Khor is free and isn't distributed through Apple's paid program. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. macOS may ask for your password or Touch ID to confirm.
-4. Look for the **fish in your menu bar**.
+4. Look for the **fish in your menu bar**. A short welcome shows where everything is.
+
+**Quit it and want it back?** Khor has no Dock icon: open it from **Launchpad**, **Spotlight** (<kbd>⌘</kbd> <kbd>Space</kbd>, "Khor") or **Applications**, like any app. Choose **Open at login** in the fish menu to start it with your Mac.
 
 Each release is built on GitHub's own Mac runners from this repository's source code, by [`release.yml`](.github/workflows/release.yml). It comes with a SHA-256 checksum and a [build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations). To check a download:
 
@@ -130,7 +134,7 @@ You need Apple's command line tools (`xcode-select --install`, which includes gi
 ```bash
 git clone https://github.com/CodeNKoffee/khor.git
 cd khor
-./build.sh install   # builds Khor.app, copies it to ~/Applications and launches it
+./build.sh install   # builds Khor.app, copies it to Applications and launches it
 ```
 
 Look for the fish in the menu bar. From there you can pause, mute, test events, change when the long meme plays, preview special days, and turn on Open at login.
@@ -198,7 +202,7 @@ python3 -m http.server 8765 --directory web
 - `http://127.0.0.1:8765/` is the landing page: the live scene with an **Esc** hint. Esc brings in the info page.
 - `http://127.0.0.1:8765/wallpaper.html` is the bare scene with the test keys on screen.
 
-Add `?time=21:00` (Dubai time) or `?theme=nye` to preview a moment. The keys: `1` done, `2` waiting, `3` error, `4` long error, `o` success, `g` commit, `i` iftar cannon, `m` music, `c` call, `s` sleep, `f` Finder, `v` code, `b` chat, `k` whale shark, `j` falcon, `y` flamingos, `w` fireworks, `n` night, `d` day, `t` special days.
+Add `?time=21:00` or `?theme=nye` to preview a moment. The keys: `1` done, `2` waiting, `3` error, `4` long error, `o` success, `g` commit, `i` iftar cannon, `m` music, `c` call, `s` sleep, `f` Finder, `v` code, `b` chat, `k` whale shark, `j` falcon, `y` flamingos, `w` fireworks, `n` night, `d` day, `t` special days.
 
 The landing page uses [Dubai Font](https://www.dubaifont.com). Install it on your Mac to see it locally. To host it, put the files in `web/fonts/` as `Dubai-Light`, `Dubai-Regular`, `Dubai-Medium` and `Dubai-Bold` (`.woff2` or `.ttf`), if the licence allows web use. Otherwise the page falls back to the system font.
 

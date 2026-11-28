@@ -12,6 +12,8 @@
 **Your data and safety**
 - [[Your Data and Privacy]]
 - [[Safety and Installation]]
+- [Privacy Policy](https://khor.hatemsoliman.dev/privacy)
+- [Terms of Use](https://khor.hatemsoliman.dev/terms)
 
 **Building**
 - [[Self Hosting]]

@@ -2,7 +2,7 @@
 # Builds Khor.app locally. No paid Apple Developer account needed: the app is signed ad hoc,
 # which is enough to run on your own Mac.
 #   ./build.sh           build into build/Khor.app
-#   ./build.sh install   also copy to ~/Applications and launch it
+#   ./build.sh install   also copy to Applications and launch it
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -16,15 +16,18 @@ swiftc -O -swift-version 5 -target arm64-apple-macos14.4 \
   -framework Network -framework IOKit -framework ServiceManagement
 
 cp mac/Info.plist "$APP/Contents/Info.plist"
+cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp -R web "$APP/Contents/Resources/web"
 codesign --force --sign - "$APP"
 echo "Built $APP"
 
 if [[ "${1:-}" == "install" ]]; then
   pkill -x Khor 2>/dev/null || true
-  mkdir -p ~/Applications
-  rm -rf ~/Applications/Khor.app
-  cp -R "$APP" ~/Applications/
-  open ~/Applications/Khor.app
-  echo "Installed to ~/Applications and launched"
+  # /Applications, so Khor shows up in Launchpad and Spotlight like any app; your own folder if that isn't writable
+  DEST=/Applications
+  [[ -w "$DEST" ]] || { DEST=~/Applications; mkdir -p "$DEST"; }
+  rm -rf "$DEST/Khor.app"
+  cp -R "$APP" "$DEST/"
+  open "$DEST/Khor.app"
+  echo "Installed to $DEST and launched. After quitting, open Khor from Launchpad or Spotlight to start it again."
 fi

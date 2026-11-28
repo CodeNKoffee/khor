@@ -4,7 +4,7 @@
 
 ```bash
 ./build.sh           # build/Khor.app
-./build.sh install   # also copy to ~/Applications and launch
+./build.sh install   # also copy to Applications and launch
 ```
 
 The build compiles `mac/Sources/*.swift` with `swiftc`, copies `web/` into the app and signs it ad hoc.

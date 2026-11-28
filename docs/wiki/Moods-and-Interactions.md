@@ -7,7 +7,7 @@
 | Move the cursor | Fish follow slowly, ripples spread on the surface, and the camera shifts with a little parallax |
 | Flick the cursor fast | Nearby fish scatter |
 | Come close to the dugong | It swims away, then drifts back to its seagrass |
-| Click the bare desktop | Food drops in. Hammour and shrimp come to eat |
+| Click the bare desktop | Food is thrown to that spot, lands with a plop and sinks. Hammour and shrimp race to eat |
 | Stay away 5 minutes | The lights dim and the fish sleep on the sand |
 
 Clicks inside app windows are ignored: only clicks on the desktop feed the fish.
@@ -27,7 +27,7 @@ Menu → **Mood** forces Default, Coding, Chat, Music, Call or Finder until you 
 
 ## Summons
 
-Menu → **Summon** brings the whale shark, the falcon, the flamingo flock or fireworks right away. **Feed the fish** drops food without a click.
+Menu → **Summon** brings the whale shark, the falcon, the flamingo flock or fireworks right away. **Feed the fish** throws a handful of food from the shore: watch it land, then the fish race to it.
 
 ## Music
 
