@@ -9,6 +9,9 @@
 |---|---|
 | `1` / `2` | Claude Code done / waiting |
 | `3` / `4` | Error / long error with a sandstorm |
+| `o` | Success (ends a streak) |
+| `g`, `i` | Git commit, iftar cannon |
+| `k`, `j`, `y`, `w` | Whale shark, falcon, flamingos, fireworks |
 | `m` | Fake music (the fish dance, the fountain starts) |
 | `c`, `s` | Call mood, sleep |
 | `f`, `v`, `b` | Finder, coding, chat moods |

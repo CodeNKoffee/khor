@@ -3,8 +3,12 @@
 **The wallpaper doesn't show.**
 Make sure Khor is running (fish in the menu bar). Then choose **Reload scene**, and **Resume scene** if it's paused.
 
+**Where do I play music for the fish to dance?**
+On the Mac that runs Khor: Spotify, Apple Music, or YouTube Music in any browser (Arc, Safari, Chrome). Khor listens to the Mac's own sound output.
+Music playing on your phone won't reach it, unless you AirPlay from the phone to the Mac so the Mac plays it.
+
 **The fish don't dance to music.**
-Allow System Audio Recording in System Settings → Privacy & Security. After a rebuild macOS may ask again, because ad-hoc builds change signature.
+Check **Beat sync with music** is on in the menu, and allow System Audio Recording in System Settings → Privacy & Security. After a rebuild macOS may ask again, because ad-hoc builds change signature.
 
 **Clicking doesn't drop food.**
 Only clicks on the bare desktop count, not inside app windows.

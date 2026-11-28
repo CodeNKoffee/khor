@@ -413,6 +413,12 @@ export class Life {
     this.danceCenter = new V3(0, -1.4, -20);
   }
 
+  /** Flamingos take off (git commits, or the Summon menu). */
+  flamingoFlight(t) { if (this.flockStart < 0) this.flockAt = t; }
+
+  /** Bring the whale shark in now, unless it is already crossing. */
+  summonShark(t) { if (!this.shark.active) this.shark.nextAt = t; }
+
   /** Big Claude-Code "done" moment: a fish leaps and the falcon swoops. */
   celebrate(t) {
     const f = this.fish[(Math.random() * this.fish.length) | 0];

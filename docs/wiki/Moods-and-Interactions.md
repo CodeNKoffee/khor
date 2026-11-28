@@ -21,9 +21,17 @@ Clicks inside app windows are ignored: only clicks on the desktop feed the fish.
 | Finder | The fish swim up to say hi |
 | Zoom, FaceTime, or any app using the microphone | Quiet: dimmer, slower, and no meme sounds |
 
+## Choosing a mood yourself
+
+Menu → **Mood** forces Default, Coding, Chat, Music, Call or Finder until you pick **Automatic**. Forcing Music starts the fountain even when nothing is playing.
+
+## Summons
+
+Menu → **Summon** brings the whale shark, the falcon, the flamingo flock or fireworks right away. **Feed the fish** drops food without a click.
+
 ## Music
 
-When any audio plays for 8 seconds, from Spotify, Apple Music, or YouTube Music in a browser, the fish dance to the bass and the fountain show starts in front of the skyline.
+When any audio plays on this Mac for 8 seconds (Spotify, Apple Music, or YouTube Music in Arc, Safari or Chrome), the fish dance to the bass and the fountain show starts in front of the skyline.
 With Spotify or Apple Music in front, it starts sooner. On special days the Burj and Burj Al Arab light up in that day's colours.
 
 ## Wildlife on a schedule

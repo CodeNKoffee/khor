@@ -21,4 +21,4 @@ Your Mac desktop becomes the Gulf: clear water under your icons, and the Dubai s
 
 ## What's new
 
-**2.0.0** is a rebuild: a photographic look at real scale, a reflective sea, and a new landing page. See the [changelog](https://github.com/CodeNKoffee/khor/blob/main/CHANGELOG.md).
+**2.1.0** brings back everything from 1.0: the iftar cannon, the zsh and git hooks, mood override and summons. **2.0.0** was the rebuild with the photographic look and the new landing page. See the [changelog](https://github.com/CodeNKoffee/khor/blob/main/CHANGELOG.md).

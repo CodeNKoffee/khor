@@ -1,0 +1,4 @@
+#!/bin/sh
+# Khor: flamingos take off when you commit. Copy to <repo>/.git/hooks/post-commit and make it executable.
+"$HOME/.khor/bin/khor-event" commit >/dev/null 2>&1 &
+exit 0

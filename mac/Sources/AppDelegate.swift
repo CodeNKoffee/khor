@@ -13,10 +13,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastMouse = NSPoint(x: -1, y: -1)
     private var paused = false
     private var errorStreak = 0
+    private var moodOverride: String?
+    private var lastSceneSound: [String: Date] = [:]
 
     private var longMemeAt: Int {
         get { let v = UserDefaults.standard.integer(forKey: "longMemeAt"); return v == 0 ? 4 : v }
         set { UserDefaults.standard.set(newValue, forKey: "longMemeAt") }
+    }
+    private var beatSync: Bool {
+        get { UserDefaults.standard.object(forKey: "beatSync") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "beatSync") }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -43,7 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tap.onLevels = { [weak self] bass, level in
             self?.broadcast("audio", ["bass": bass, "level": level], queue: false)
         }
-        tap.start()
+        updateTap()
 
         server.onEvent = { [weak self] name in self?.handleEvent(name) }
         server.start()
@@ -57,9 +63,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func buildWindows() {
         windows.forEach { $0.orderOut(nil) }
-        windows = NSScreen.screens.map { WallpaperWindow(screen: $0, handler: handler) }
+        windows = NSScreen.screens.map { screen in
+            let w = WallpaperWindow(screen: screen, handler: handler)
+            w.onSound = { [weak self] key in self?.sceneSound(key) }
+            return w
+        }
         windows.forEach { $0.orderFront(nil) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.watch.resendAll() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            self?.watch.resendAll()
+            if let mood = self?.moodOverride { self?.broadcast("moodOverride", ["mood": mood]) }
+        }
     }
 
     @objc private func screensChanged() {
@@ -68,6 +81,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func broadcast(_ type: String, _ payload: [String: Any], queue: Bool = true) {
         windows.forEach { $0.send(type, payload, queueIfLoading: queue) }
+    }
+
+    /// The scene asks for a sound (for example the iftar cannon at sunset). Every screen asks, so play it once.
+    private func sceneSound(_ key: String) {
+        let allowed: [String: [String]] = ["iftar-cannon": ["Submarine", "Basso"]]
+        guard let fallback = allowed[key] else { return }
+        if let last = lastSceneSound[key], Date().timeIntervalSince(last) < 5 { return }
+        lastSceneSound[key] = Date()
+        sounds.play(key, fallback: fallback)
+    }
+
+    private func updateTap() {
+        if beatSync && !paused { tap.start() } else { tap.stop() }
     }
 
     // MARK: cursor
@@ -121,15 +147,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return true
     }
 
-    // MARK: dev events (Claude Code hooks, scripts)
+    // MARK: events (Claude Code, zsh, git, scripts). 1.0 names still work.
 
     private func handleEvent(_ name: String) {
         switch name {
-        case "done", "success":
+        case "done", "claude-done":
             errorStreak = 0
             sounds.play("done", fallback: ["Glass", "Hero"])
             broadcast("dev", ["kind": "done"])
-        case "waiting":
+        case "waiting", "claude-waiting":
             sounds.play("waiting", fallback: ["Ping", "Ping"])
             broadcast("dev", ["kind": "waiting"])
         case "error":
@@ -143,14 +169,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 sounds.play("error-\(step)", fallback: fallback)
             }
             broadcast("dev", ["kind": "error", "streak": errorStreak, "long": long])
+        case "success":
+            // Sent by the zsh hook after every successful command. Only a broken long streak is celebrated.
+            if errorStreak >= longMemeAt {
+                sounds.play("streak-broken", fallback: ["Hero"])
+                broadcast("dev", ["kind": "streakBroken"])
+            }
+            errorStreak = 0
         case "reset":
             errorStreak = 0
+        case "commit", "git-commit":
+            sounds.play("git-commit", fallback: ["Pop"])
+            broadcast("dev", ["kind": "commit"])
+        case "iftar", "iftar-cannon":
+            sounds.play("iftar-cannon", fallback: ["Submarine", "Basso"])
+            broadcast("dev", ["kind": "iftar"])
+        case "whale-shark", "falcon", "flamingos", "fireworks", "feed":
+            broadcast("summon", ["what": name])
         case "snapshot":
             broadcast("snapshot", [:])
         case "night", "day", "auto", "sandstorm", "nye", "uae-national", "ramadan", "eid-fitr":
             broadcast("previewTheme", ["id": name])
         default:
-            NSLog("Khor: unknown event \(name)")
+            // Any other name plays a matching clip from the sounds folder, if there is one.
+            sounds.play(name, fallback: [])
         }
     }
 
@@ -162,7 +204,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             image.isTemplate = true
             statusItem.button?.image = image
         } else {
-            statusItem.button?.title = "DD"
+            statusItem.button?.title = "Khor"
         }
         let menu = NSMenu()
         menu.delegate = self
@@ -171,20 +213,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
+
+        let moods = NSMenu()
+        let auto = item("Automatic", #selector(setMood(_:)))
+        auto.state = moodOverride == nil ? .on : .off
+        moods.addItem(auto)
+        moods.addItem(.separator())
+        for (id, title) in [("default", "Default"), ("coding", "Coding"), ("chat", "Chat"), ("music", "Music"), ("call", "Call"), ("finder", "Finder")] {
+            let i = item(title, #selector(setMood(_:)))
+            i.representedObject = id
+            i.state = moodOverride == id ? .on : .off
+            moods.addItem(i)
+        }
+        menu.addItem(submenu("Mood", moods))
+
+        menu.addItem(item("Feed the fish", #selector(feed)))
+        let summon = NSMenu()
+        for (title, ev) in [("Whale shark", "whale-shark"), ("Falcon", "falcon"), ("Flamingos", "flamingos"), ("Fireworks", "fireworks")] {
+            let i = item(title, #selector(sendEvent(_:)))
+            i.representedObject = ev
+            summon.addItem(i)
+        }
+        menu.addItem(submenu("Summon", summon))
+
+        let test = NSMenu()
+        for (title, ev) in [("Claude Code finished", "done"), ("Claude Code waiting", "waiting"), ("Error (adds to streak)", "error"),
+                            ("Success (ends a streak)", "success"), ("Git commit", "commit"), ("Iftar cannon", "iftar")] {
+            let i = item(title, #selector(sendEvent(_:)))
+            i.representedObject = ev
+            test.addItem(i)
+        }
+        menu.addItem(submenu("Test events", test))
+        menu.addItem(.separator())
+
         menu.addItem(item(paused ? "Resume scene" : "Pause scene", #selector(togglePause)))
         let mute = item("Mute sounds", #selector(toggleMute))
         mute.state = sounds.muted ? .on : .off
         menu.addItem(mute)
-        menu.addItem(.separator())
-
-        let test = NSMenu()
-        test.addItem(item("Claude Code finished", #selector(testDone)))
-        test.addItem(item("Claude Code waiting", #selector(testWaiting)))
-        test.addItem(item("Error (adds to streak)", #selector(testError)))
-        test.addItem(item("Reset error streak", #selector(resetStreak)))
-        let testItem = NSMenuItem(title: "Test events", action: nil, keyEquivalent: "")
-        testItem.submenu = test
-        menu.addItem(testItem)
+        let beat = item("Beat sync with music", #selector(toggleBeat))
+        beat.state = beatSync ? .on : .off
+        menu.addItem(beat)
 
         let longMenu = NSMenu()
         for n in 2...6 {
@@ -193,9 +261,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             i.state = n == longMemeAt ? .on : .off
             longMenu.addItem(i)
         }
-        let longItem = NSMenuItem(title: "Long meme", action: nil, keyEquivalent: "")
-        longItem.submenu = longMenu
-        menu.addItem(longItem)
+        menu.addItem(submenu("Long meme", longMenu))
 
         let themes = NSMenu()
         let names: [(String, String)] = [
@@ -209,9 +275,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             i.representedObject = id
             themes.addItem(i)
         }
-        let themeItem = NSMenuItem(title: "Preview special day", action: nil, keyEquivalent: "")
-        themeItem.submenu = themes
-        menu.addItem(themeItem)
+        menu.addItem(submenu("Preview special day", themes))
         menu.addItem(.separator())
 
         let login = item("Open at login", #selector(toggleLogin))
@@ -220,7 +284,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item("Open sounds folder", #selector(openSounds)))
         menu.addItem(item("Reload scene", #selector(reloadScene)))
         menu.addItem(.separator())
-        menu.addItem(item("Quit Khor", #selector(quit)))
+        let quit = item("Quit Khor", #selector(quit))
+        quit.keyEquivalent = "q"
+        menu.addItem(quit)
     }
 
     private func item(_ title: String, _ action: Selector) -> NSMenuItem {
@@ -229,16 +295,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return i
     }
 
+    private func submenu(_ title: String, _ menu: NSMenu) -> NSMenuItem {
+        let i = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        i.submenu = menu
+        return i
+    }
+
+    @objc private func setMood(_ sender: NSMenuItem) {
+        moodOverride = sender.representedObject as? String
+        broadcast("moodOverride", ["mood": moodOverride ?? "auto"])
+    }
+    @objc private func feed() { broadcast("summon", ["what": "feed"]) }
+    @objc private func sendEvent(_ sender: NSMenuItem) {
+        if let ev = sender.representedObject as? String { handleEvent(ev) }
+    }
     @objc private func togglePause() {
         paused.toggle()
         broadcast("pause", ["paused": paused])
-        if paused { tap.stop() } else { tap.start() }
+        updateTap()
     }
     @objc private func toggleMute() { sounds.muted.toggle() }
-    @objc private func testDone() { handleEvent("done") }
-    @objc private func testWaiting() { handleEvent("waiting") }
-    @objc private func testError() { handleEvent("error") }
-    @objc private func resetStreak() { errorStreak = 0 }
+    @objc private func toggleBeat() {
+        beatSync.toggle()
+        updateTap()
+    }
     @objc private func setLongMeme(_ sender: NSMenuItem) { longMemeAt = sender.tag }
     @objc private func previewTheme(_ sender: NSMenuItem) {
         broadcast("previewTheme", ["id": sender.representedObject as? String ?? "auto"])
@@ -248,7 +328,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() }
             else { try SMAppService.mainApp.register() }
         } catch {
-            NSLog("Khor: login item change failed: \(error)")
+            let alert = NSAlert()
+            alert.messageText = "Couldn't change Open at login"
+            alert.informativeText = "\(error.localizedDescription)\n\nYou can add Khor in System Settings → General → Login Items instead."
+            alert.runModal()
         }
     }
     @objc private func openSounds() { NSWorkspace.shared.open(SoundBoard.folder) }

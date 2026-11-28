@@ -132,6 +132,7 @@ const state = {
   audio: { bass: 0, level: 0, at: -99, peak: 0.01, norm: 0, prev: 0, beat: false, lastBeat: -9, since: -1, lastLoud: -99, fake: false },
   dev: null, devUntil: 0,
   themeId: 'none', override: null, envOverride: null,
+  moodOverride: null, iftarDoneFor: '', previewStreak: 0,
   dim: 1,
 };
 let t = 0;
@@ -168,10 +169,15 @@ const handlers = {
   power(d) { state.battery = !!d.battery; resize(); },
   visible(d) { state.visible = d.visible; },
   pause(d) { state.paused = d.paused; },
-  audio(d) { const a = state.audio; a.bass = d.bass; a.level = d.level; a.at = t; },
+  audio(d) { const a = state.audio; a.bass = d.bass; a.level = d.level; a.at = t; if (d.level > 0.002) a.realAt = t; },
+  moodOverride(d) { state.moodOverride = d.mood && d.mood !== 'auto' ? d.mood : null; },
+  summon(d) { summon(d.what); },
   dev(d) {
     if (d.kind === 'done') { setDev('done', 7); life.celebrate(t); }
     else if (d.kind === 'waiting') setDev('waiting', 9);
+    else if (d.kind === 'commit') { life.flamingoFlight(t); life.fish.slice(0, 4).forEach((f) => fx.bubbleFrom(f.pos, 3)); }
+    else if (d.kind === 'streakBroken') { life.falconAt = t; fx.burst(['#F5C542', '#FFFFFF', '#00A6C7'], true); }
+    else if (d.kind === 'iftar') fireIftar(false);
     else if (d.kind === 'error') {
       if (d.long) { setDev('errorLong', 12); fx.sandstorm(12, t); }
       else { setDev('error', 2.5); life.scatter(t, new THREE.Vector3(0, -1.5, -20), d.streak || 1); }
@@ -194,6 +200,24 @@ handlers.snapshot = () => {
 };
 let pendingClick = false, snapshotPending = false;
 function setDev(kind, seconds) { state.dev = kind; state.devUntil = t + seconds; }
+
+function summon(what) {
+  if (what === 'whale-shark') life.summonShark(t);
+  else if (what === 'falcon') life.falconAt = t;
+  else if (what === 'flamingos') life.flamingoFlight(t);
+  else if (what === 'feed') fx.dropFood((Math.random() - 0.5) * 6, -16 - Math.random() * 6, t);
+  else if (what === 'fireworks') {
+    const own = THEMES[state.themeId]?.colors;
+    const colors = own && own.length ? own : THEMES.nye.colors;
+    for (let i = 0; i < 5; i++) setTimeout(() => fx.burst(colors, true), i * 350);
+  }
+}
+
+/** The iftar cannon. When the scene fires it by itself at sunset, it asks the app for the boom. */
+function fireIftar(askForSound) {
+  fx.iftarCannon();
+  if (askForSound) window.webkit?.messageHandlers?.desk?.postMessage({ type: 'sound', key: 'iftar-cannon' });
+}
 
 window.desk = {
   receive(type, data) { state.native = true; handlers[type]?.(data || {}); },
@@ -230,6 +254,7 @@ const toDir = (alt, az, out) => {
 const hazeDay = new THREE.Color(0xc3ccce), hazeGold = new THREE.Color(0xdcae86), hazeNight = new THREE.Color(0x1d2330), hazeSand = new THREE.Color(0xb98d5c);
 const tmpC = new THREE.Color();
 
+let prevSunDeg = null;
 function updateSky() {
   const date = now();
   let { altitude, azimuth } = sunPosition(date);
@@ -238,6 +263,14 @@ function updateSky() {
   const fountainNight = fx.fountainLevel * 0.5; // the fountain show leans towards dusk, like the real one
   toDir(altitude, azimuth, sunDir);
   const deg = THREE.MathUtils.radToDeg(altitude);
+
+  // Iftar cannon: during Ramadan, once, as the sun sets over Dubai (centre of the disc at -0.833°).
+  const dayKey = date.toISOString().slice(0, 10);
+  if (state.themeId === 'ramadan' && prevSunDeg !== null && prevSunDeg > -0.833 && deg <= -0.833 && state.iftarDoneFor !== dayKey) {
+    state.iftarDoneFor = dayKey;
+    fireIftar(true);
+  }
+  prevSunDeg = deg;
   env.alt = altitude;
   env.day = THREE.MathUtils.smoothstep(deg, -6, 10) * (1 - fountainNight);
   env.golden = Math.exp(-Math.pow((deg - 3) / 6, 2));
@@ -332,7 +365,8 @@ function updateCursor() {
 // ---------- audio ----------
 function updateAudio(dt) {
   const a = state.audio;
-  if (a.fake) { a.bass = 0.05 * Math.pow(0.5 + 0.5 * Math.sin(t * Math.PI * 4), 6) + 0.01; a.level = 0.05; a.at = t; }
+  const forcedMusic = state.moodOverride === 'music' && !(t - (a.realAt ?? -99) < 1.5);
+  if (a.fake || forcedMusic) { a.bass = 0.05 * Math.pow(0.5 + 0.5 * Math.sin(t * Math.PI * 4), 6) + 0.01; a.level = 0.05; a.at = t; }
   const fresh = t - a.at < 0.4;
   const bass = fresh ? a.bass : 0, level = fresh ? a.level : 0;
   a.peak = Math.max(a.peak * Math.exp(-dt * 0.25), bass, 0.004);
@@ -348,12 +382,14 @@ function updateAudio(dt) {
     active: playing > 1.2,
     bass: playing > 1.2 ? a.norm : 0,
     beat: a.beat,
-    fountainOn: playing > 8 || (state.appMood === 'music' && playing > 1.2),
+    fountainOn: playing > 8 || ((state.appMood === 'music' || state.moodOverride === 'music') && playing > 1.2),
   };
 }
 
 // ---------- mood ----------
+const OVERRIDE_MOODS = { default: 'default', coding: 'calm', chat: 'busy', music: 'default', call: 'quiet', finder: 'hi' };
 function currentMood() {
+  if (state.moodOverride) return OVERRIDE_MOODS[state.moodOverride] || 'default';
   if (state.call || state.appMood === 'call') return 'quiet';
   if (state.idle > 300) return 'sleep';
   if (state.appMood === 'music') return 'default';
@@ -429,7 +465,7 @@ setTimeout(() => {
   if (state.native) return;
   const hud = document.getElementById('hud') || document.createElement('div');
   if (!window.DD_SITE) hud.style.display = 'block';
-  hud.innerHTML = 'Preview &middot; click = food &middot; 1 done &middot; 2 waiting &middot; 3 error &middot; 4 long error &middot; m music &middot; c call &middot; s sleep &middot; f Finder &middot; v code &middot; b chat &middot; n night &middot; d day &middot; t special days';
+  hud.innerHTML = 'Preview &middot; click = food &middot; 1 done &middot; 2 waiting &middot; 3 error &middot; 4 long error &middot; o success &middot; g commit &middot; i iftar cannon &middot; m music &middot; c call &middot; s sleep &middot; f Finder &middot; v code &middot; b chat &middot; k whale shark &middot; j falcon &middot; y flamingos &middot; w fireworks &middot; n night &middot; d day &middot; t special days';
   addEventListener('mousemove', (e) => handlers.mouse({ x: e.clientX / innerWidth, y: e.clientY / innerHeight, inside: true }));
   addEventListener('click', (e) => {
     if (e.target.closest && e.target.closest('[data-no-food]')) return;
@@ -442,8 +478,15 @@ setTimeout(() => {
     const k = e.key.toLowerCase();
     if (k === '1') { streak = 0; handlers.dev({ kind: 'done' }); }
     if (k === '2') handlers.dev({ kind: 'waiting' });
-    if (k === '3') { streak++; handlers.dev({ kind: 'error', streak, long: false }); }
-    if (k === '4') handlers.dev({ kind: 'error', streak: 4, long: true });
+    if (k === '3') { streak++; handlers.dev({ kind: 'error', streak, long: streak >= 4 }); if (streak >= 4) fx.sandstorm(12, t); }
+    if (k === '4') { streak = Math.max(streak, 4); handlers.dev({ kind: 'error', streak, long: true }); }
+    if (k === 'o') { if (streak >= 4) handlers.dev({ kind: 'streakBroken' }); streak = 0; }
+    if (k === 'g') handlers.dev({ kind: 'commit' });
+    if (k === 'i') handlers.dev({ kind: 'iftar' });
+    if (k === 'k') summon('whale-shark');
+    if (k === 'j') summon('falcon');
+    if (k === 'y') summon('flamingos');
+    if (k === 'w') summon('fireworks');
     if (k === 'm') state.audio.fake = !state.audio.fake;
     if (k === 'c') state.call = !state.call;
     if (k === 's') state.idle = state.idle > 300 ? 0 : 400;

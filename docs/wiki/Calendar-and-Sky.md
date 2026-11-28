@@ -15,7 +15,7 @@ Dates are judged on the Dubai calendar.
 | UAE National Day (2 and 3 December) | Fireworks and the Burj in flag colours |
 | Commemoration Day (30 November) | Flag colours on the Burj, no fireworks |
 | New Year's Eve | Fireworks from the evening of 31 December until early 1 January |
-| Ramadan | Lanterns on the dhows |
+| Ramadan | Lanterns on the dhows, and the iftar cannon fires from the beach at real sunset |
 | Eid al-Fitr, Eid al-Adha | Fireworks, lanterns and gold lights |
 | Islamic New Year, Mawlid | Gold and green lights |
 | Egypt: 7 January, 25 January, 25 April, 30 June, 23 July, 6 October | Egypt's colours on the Burj, and fireworks on 23 July and 6 October |

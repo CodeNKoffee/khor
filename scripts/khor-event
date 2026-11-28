@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sends an event to the Khor wallpaper. Silent and instant if it isn't running.
+# Usage: khor-event <name>    e.g. khor-event done | waiting | error | success | commit | iftar | whale-shark
+PORT="${KHOR_PORT:-47823}"
+NAME="$1"
+[ -n "$NAME" ] || { echo "usage: khor-event <name>" >&2; exit 1; }
+case "$NAME" in
+  *[!a-z-]*) echo "khor-event: names use lowercase letters and dashes only" >&2; exit 1 ;;
+esac
+curl -s -m 1 "http://127.0.0.1:${PORT}/event/${NAME}" >/dev/null 2>&1 || true
