@@ -9,7 +9,11 @@ A Mac with Apple silicon on macOS 14.4 or later.
 1. [Download Khor.zip](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip) and open it.
 2. Drag **Khor** into **Applications** and open it.
 3. First time only: **System Settings → Privacy & Security → Open Anyway**. macOS shows this for free apps outside Apple's paid program.
-4. Look for the fish in the menu bar.
+4. Look for the fish in the menu bar. A short welcome shows where everything is, and offers to start Khor with your Mac.
+
+## Start it again after quitting
+
+Khor lives in the menu bar and has no Dock icon. After **Quit Khor**, open it again from **Launchpad**, **Spotlight** (⌘ Space, type "Khor") or the **Applications** folder. Opening it while it's running shows its menu.
 
 ## Build from source (developers)
 
@@ -21,7 +25,7 @@ cd khor
 ./build.sh install
 ```
 
-This builds `Khor.app`, copies it to `~/Applications` and opens it. Look for the fish icon in the menu bar.
+This builds `Khor.app`, copies it to Applications and opens it. Look for the fish icon in the menu bar.
 
 ## First launch
 
@@ -31,5 +35,5 @@ This builds `Khor.app`, copies it to `~/Applications` and opens it. Look for the
 
 ## Check it's working
 
-Move the cursor over the bare desktop: ripples spread and the fish follow. Click the desktop to drop food.
+Move the cursor over the bare desktop: ripples spread and the fish follow. Click the desktop to throw food: it arcs out, lands with a plop, and the fish race to it.
 Menu → **Test events** → **Claude Code finished** should make a fish leap.

@@ -24,3 +24,12 @@ Run `curl -s http://127.0.0.1:47823/event/snapshot`, then open `~/Library/Applic
 
 **Will it work on macOS 26 Tahoe and later?**
 It uses long-standing public APIs: a desktop-level window, WebKit and a Core Audio process tap. It's built and tested on macOS 26.
+
+## I quit Khor. How do I start it again?
+
+Open it like any app: **Launchpad**, **Spotlight** (⌘ Space, type "Khor") or the **Applications** folder. It has no Dock icon because it lives in the menu bar. Choose **Open at login** in the fish menu to start it with your Mac.
+
+## Why does Khor follow my Mac's clock and not Dubai's?
+
+So the scene matches your day: evening on your Mac is evening over the creek. The sun and moon are placed as they would be over Dubai at that time.
+

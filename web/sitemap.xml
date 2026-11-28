@@ -2,12 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://khor.hatemsoliman.dev/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://khor.hatemsoliman.dev/install</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://khor.hatemsoliman.dev/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://khor.hatemsoliman.dev/terms</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
   </url>
 </urlset>

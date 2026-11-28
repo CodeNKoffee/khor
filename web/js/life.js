@@ -406,7 +406,7 @@ export class Life {
     });
 
     this.flock = Array.from({ length: 7 }, () => { const f = makeFlamingo(r, true); f.visible = false; f.scale.setScalar(1.3); scene.add(f); return f; });
-    this.flockAt = 80; this.flockStart = -1;
+    this.flockAt = 80; this.flockStart = -1; this.flockFrom = -420;
     this.falcon = makeFalcon(); this.falcon.visible = false; scene.add(this.falcon);
     this.falconAt = 35; this.falconStart = -1;
     this.leaper = null;
@@ -414,10 +414,10 @@ export class Life {
   }
 
   /** Flamingos take off (git commits, or the Summon menu). */
-  flamingoFlight(t) { if (this.flockStart < 0) this.flockAt = t; }
+  flamingoFlight(t) { if (this.flockStart < 0) { this.flockAt = t; this.flockFrom = -190; } }
 
   /** Bring the whale shark in now, unless it is already crossing. */
-  summonShark(t) { if (!this.shark.active) this.shark.nextAt = t; }
+  summonShark(t) { if (!this.shark.active) { this.shark.nextAt = t; this.shark.summoned = true; } }
 
   /** Big Claude-Code "done" moment: a fish leaps and the falcon swoops. */
   celebrate(t) {
@@ -525,11 +525,13 @@ export class Life {
     if (!sh.active && t > sh.nextAt) {
       sh.active = true; sh.obj.visible = true;
       sh.dir = Math.random() < 0.5 ? 1 : -1;
-      sh.pos.set(-40 * sh.dir, -4.2, -34);
+      // a summoned shark starts right at the edge of the view, so it shows up at once
+      sh.pos.set((sh.summoned ? -22 : -40) * sh.dir, sh.summoned ? -3 : -4.2, sh.summoned ? -24 : -34);
+      sh.lane = sh.pos.z; sh.depth = sh.pos.y; sh.summoned = false;
       sh.vel.set(sh.dir, 0, 0);
     }
     if (sh.active) {
-      _b.set(sh.pos.x + sh.dir * 10, -4.2 + Math.sin(t * 0.2) * 0.4, -34 + Math.sin(t * 0.07) * 4);
+      _b.set(sh.pos.x + sh.dir * 10, sh.depth + Math.sin(t * 0.2) * 0.4, sh.lane + Math.sin(t * 0.07) * 4);
       sh.steer(_b, sh.speed, dt, 0.5);
       sh.face(dt);
       if (Math.abs(sh.pos.x) > 46) { sh.active = false; sh.obj.visible = false; sh.nextAt = t + 240 + Math.random() * 300; }
@@ -620,15 +622,15 @@ export class Life {
     // ----- flamingo flock flyby -----
     if (this.flockStart < 0 && t > this.flockAt) this.flockStart = t;
     if (this.flockStart >= 0) {
-      const k = (t - this.flockStart) / 40;
+      const span = 420 - this.flockFrom, k = (t - this.flockStart) / (span / 21); // about 21 m/s
       this.flock.forEach((f, i) => {
         f.visible = k < 1;
         const row = Math.floor((i + 1) / 2), side = i % 2 ? 1 : -1;
-        f.position.set(-420 + k * 840 - row * 7, 46 + row * 1.5 + Math.sin(t + i) * 0.4, -260 - side * row * 6);
+        f.position.set(this.flockFrom + k * span - row * 7, 46 + row * 1.5 + Math.sin(t + i) * 0.4, -260 - side * row * 6);
         f.rotation.y = Math.PI / 2;
         f.userData.wings.forEach((w, s) => { w.rotation.z = (s ? -1 : 1) * Math.sin(t * 6 + i * 0.5) * 0.55; });
       });
-      if (k >= 1) { this.flockStart = -1; this.flockAt = t + 200 + Math.random() * 220; }
+      if (k >= 1) { this.flockStart = -1; this.flockFrom = -420; this.flockAt = t + 200 + Math.random() * 220; }
     }
 
     // ----- falcon swoop -----

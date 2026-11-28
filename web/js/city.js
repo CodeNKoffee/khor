@@ -183,16 +183,15 @@ export function buildCity(scene) {
   const sailGeo = scaleUV(new THREE.ExtrudeGeometry(sailShape, { depth: 46, bevelEnabled: false, curveSegments: 24 }), 1 / 30, 1 / 160);
   sailGeo.translate(0, 0, -23);
   // matte fabric-and-glass facade with warm windows, so it no longer mirrors the sky as a flat slab
-  const sailFacade = facade(12, { tint: '#bfb8ab', warm: 0.95, density: 0.3, cols: 20, rows: 40 });
+  const sailFacade = facade(12, { tint: '#ece8df', warm: 0.95, density: 0.3, cols: 20, rows: 40 });
   const sailMat = new THREE.MeshStandardMaterial({
-    map: sailFacade.map, emissiveMap: sailFacade.emissive, emissive: 0xffffff, emissiveIntensity: 0,
-    roughness: 0.85, metalness: 0, envMapIntensity: 0.25,
+    map: sailFacade.map, emissive: 0xdfe8ff, emissiveIntensity: 0, // floodlit evenly at night, like the real hotel
+    roughness: 0.75, metalness: 0, envMapIntensity: 0.35,
   });
-  glowMaterials.push(sailMat);
   const sail = new THREE.Mesh(sailGeo, sailMat);
-  sail.position.set(1750, 0, -4300); sail.rotation.y = -0.55;
+  sail.position.set(1100, 0, -3900); sail.rotation.y = -0.55; // in front of the skyline, in its own gap
   const island = new THREE.Mesh(new THREE.CylinderGeometry(70, 80, 4, 32), new THREE.MeshStandardMaterial({ color: 0xcfc2a2, roughness: 1 }));
-  island.position.set(1750, 0.5, -4300);
+  island.position.set(1100, 0.5, -3900);
   city.add(sail, island);
 
   // --- promenade lights along the beach (they reflect in the sea at night) ---
@@ -237,7 +236,8 @@ export function buildCity(scene) {
         sailMat.emissiveIntensity = glow * 1.6;
       } else {
         burjMat.emissive.set(0xffffff);
-        sailMat.emissive.set(0xffffff);
+        sailMat.emissive.set(0xdfe8ff);
+        sailMat.emissiveIntensity = glow * 0.2;
       }
     },
   };

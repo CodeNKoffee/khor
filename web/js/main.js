@@ -207,7 +207,7 @@ function summon(what) {
   if (what === 'whale-shark') life.summonShark(t);
   else if (what === 'falcon') life.falconAt = t;
   else if (what === 'flamingos') life.flamingoFlight(t);
-  else if (what === 'feed') fx.dropFood((Math.random() - 0.5) * 6, -16 - Math.random() * 6, t);
+  else if (what === 'feed') fx.dropFood((Math.random() - 0.5) * 5, -9 - Math.random() * 4, t);
   else if (what === 'fireworks') {
     const own = THEMES[state.themeId]?.colors;
     const colors = own && own.length ? own : THEMES.nye.colors;
@@ -227,15 +227,18 @@ window.desk = {
 
 // ---------- theme and sky ----------
 const params = new URLSearchParams(location.search);
+// Day and night follow this Mac's own clock: 8 pm here is 8 pm over the creek, wherever you are.
+// The sun and moon are then placed as they would be over Dubai at that local time.
 function now() {
   const d = new Date();
-  const tp = params.get('time'); // preview: ?time=21:30 (Dubai time)
+  const local = d.getTime() - d.getTimezoneOffset() * 60000; // this Mac's wall-clock time, as if it were UTC
+  const tp = params.get('time'); // preview: ?time=21:30
   if (tp) {
     const [h, m] = tp.split(':').map(Number);
-    const cur = (d.getUTCHours() * 60 + d.getUTCMinutes() + 240) % 1440;
-    return new Date(d.getTime() + ((h * 60 + (m || 0)) - cur) * 60000);
+    const day = Math.floor(local / 86400000) * 86400000;
+    return new Date(day + (h * 60 + (m || 0)) * 60000 - 4 * 3600000);
   }
-  return d;
+  return new Date(local - 4 * 3600000); // the moment when Dubai's clock shows the same time (UTC+4)
 }
 if (params.get('theme')) state.override = params.get('theme');
 
@@ -334,6 +337,7 @@ function updateSky() {
   u.sunColor.value.copy(sun.color);
   u.daylight.value = Math.max(env.day, 0.04);
   UW.uSun.value = Math.max(env.sunUp * (1 - fx.sand * 0.5), 0.14);
+  UW.uNight.value = env.night * 0.5;
   UW.uDeep.value.setRGB(0.03, 0.27, 0.3).multiplyScalar(0.35 + 0.65 * env.day);
 }
 
@@ -477,7 +481,7 @@ setTimeout(() => {
     handlers.click({ x: e.clientX / innerWidth, y: e.clientY / innerHeight });
     play('feed');
   });
-  const ids = ['auto', 'uae-national', 'nye', 'ramadan', 'eid-fitr', 'egypt-oct6', 'sham-elnessim', 'sandstorm'];
+  const ids = ['auto', 'uae-national', 'nye', 'ramadan', 'eid-fitr', 'eid-adha', 'flag-day', 'sandstorm'];
   let ti = 0, streak = 0;
   addEventListener('keydown', (e) => {
     if (document.body.classList.contains('info-open') || e.metaKey || e.ctrlKey || e.altKey) return;

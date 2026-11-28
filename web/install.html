@@ -13,44 +13,53 @@
 <body>
 <header class="bar">
   <a class="brand" href="./index.html">Khor <span lang="ar">خور</span></a>
-  <a class="back" href="./index.html">← Back to the water</a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="./install.html" aria-current="page">Install</a>
+    <a href="./privacy.html">Privacy</a>
+    <a href="./terms.html">Terms</a>
+    <a href="https://github.com/CodeNKoffee/khor">Source</a>
+  </nav>
 </header>
+
+<div class="page">
+<aside class="side">
+  <nav class="toc" aria-label="On this page">
+    <a href="#steps">Download and install</a>
+    <a href="#relaunch">Start it again</a>
+    <a href="#source">Build from source</a>
+    <a href="#hooks">Dev tools</a>
+    <a href="#privacy">What it reads</a>
+    <a href="#safety">Stay safe</a>
+    <a href="#uninstall">Uninstall</a>
+    <a href="#trust">Trust and compliance</a>
+  </nav>
+</aside>
 
 <main class="doc">
   <p class="eyebrow">Install guide</p>
   <h1>Install Khor on your Mac</h1>
   <p class="lede">Khor – Dubai Creek Live Wallpaper. Free, no account, about a minute. Download it, drag it into Applications, and approve it once.</p>
 
-  <nav class="toc" aria-label="On this page">
-    <a href="#before">Before you start</a>
-    <a href="#steps">Download and install</a>
-    <a href="#source">Build from source</a>
-    <a href="#hooks">Dev tools (optional)</a>
-    <a href="#privacy">What it reads</a>
-    <a href="#safety">Stay safe</a>
-    <a href="#uninstall">Uninstall</a>
-    <a href="#trust">Trust and compliance</a>
-  </nav>
-
-  <section id="before">
-    <h2>Before you start</h2>
-    <ul class="checks">
-      <li>A Mac with Apple silicon (M1 or later), on <b>macOS 14.4 or later</b>.</li>
-      <li>That's it. You don't need Terminal, git or a developer account.</li>
+  <div class="hero-card">
+    <a class="dl-button" href="https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip" rel="noopener">Download Khor for Mac</a>
+    <ul class="facts">
+      <li><b>Free</b><span>No account, no ads</span></li>
+      <li><b>Apple silicon</b><span>M1 or later</span></li>
+      <li><b>macOS 14.4+</b><span>Sonoma and newer</span></li>
+      <li><b>No Terminal</b><span>Just drag and open</span></li>
     </ul>
-  </section>
+  </div>
 
   <section id="steps">
     <h2>Download and install</h2>
     <ol class="steps">
       <li>
         <h3>Download Khor</h3>
-        <p>The official download comes from Khor's GitHub releases, built by GitHub from the public source code.</p>
-        <div class="dl"><a class="dl-button" href="https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip" rel="noopener">Download Khor.zip</a></div>
+        <p>Use the button above. The official download comes from Khor's GitHub releases, built by GitHub from the public source code.</p>
       </li>
       <li>
         <h3>Move it to Applications</h3>
-        <p>Open <b>Khor.zip</b> from your Downloads. Drag <b>Khor</b> into your <b>Applications</b> folder, then double-click it.</p>
+        <p>Open <b>Khor.zip</b> from your Downloads. Drag <b>Khor</b> into your <b>Applications</b> folder, then double-click it. Keeping it in Applications is what lets you find it again later in Launchpad and Spotlight.</p>
       </li>
       <li>
         <h3>Approve it once</h3>
@@ -58,13 +67,24 @@
       </li>
       <li>
         <h3>Say hello to the fish</h3>
-        <p>A fish icon appears in your menu bar, and Dubai appears behind your desktop icons. Move the cursor over the desktop, or click it to feed the fish.</p>
+        <p>A short welcome explains where things are. A fish icon appears in your menu bar, and Dubai appears behind your desktop icons. Move the cursor over the desktop, or click it to throw food to the fish.</p>
       </li>
       <li>
         <h3>Optional: music and login</h3>
         <p>Allow <b>System Audio Recording</b> when asked, so the fish dance to whatever your Mac plays. Khor measures loudness only, and records nothing. To start Khor with your Mac, choose <b>Open at login</b> from the fish menu.</p>
       </li>
     </ol>
+  </section>
+
+  <section id="relaunch">
+    <h2>Start it again after quitting</h2>
+    <p>Khor has no Dock icon or window: it lives in the menu bar. If you chose <b>Quit Khor</b>, open it again like any app:</p>
+    <ul class="ways">
+      <li><b>Launchpad</b><span>Find the Khor icon and click it.</span></li>
+      <li><b>Spotlight</b><span>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type Khor, press <kbd>Return</kbd>.</span></li>
+      <li><b>Finder</b><span>Open Applications and double-click Khor.</span></li>
+    </ul>
+    <p class="note">Choose <b>Open at login</b> in the fish menu so Khor starts with your Mac. Opening Khor while it's already running shows its menu.</p>
   </section>
 
   <section id="source">
@@ -74,7 +94,7 @@
       <div class="code"><pre>xcode-select --install</pre><button type="button" data-copy="xcode-select --install">Copy</button></div>
       <div class="code"><pre>git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install</pre><button type="button" data-copy="git clone https://github.com/CodeNKoffee/khor.git &amp;&amp; cd khor &amp;&amp; ./build.sh install">Copy</button></div>
     </div>
-    <p class="note">An app you build yourself isn't quarantined, so there's no "Open Anyway" step.</p>
+    <p class="note">This installs Khor into Applications. An app you build yourself isn't quarantined, so there's no "Open Anyway" step.</p>
   </section>
 
   <section id="hooks">
@@ -148,13 +168,23 @@
       <li><b>Open and checked.</b> The source is MIT-licensed. Every change runs automated checks before it can reach the protected main branch. Downloads are built by GitHub from that source, with a public build attestation.</li>
       <li><b>Report a problem privately</b> through <a href="https://github.com/CodeNKoffee/khor/security/advisories/new">GitHub security advisories</a>.</li>
     </ul>
-    <p class="note">This describes how the project is built. It isn't legal advice.</p>
+    <p class="note">Read the full <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Use</a>. This describes how the project is built. It isn't legal advice.</p>
   </section>
 
-  <footer class="foot">
-    <a href="./index.html">Back to the water</a> · <a href="https://github.com/CodeNKoffee/khor">Source</a> · <a href="https://github.com/CodeNKoffee/khor/wiki">Wiki</a> · <a href="https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md">Report a bug</a>
-  </footer>
 </main>
+</div>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="./index.html">Back to the water</a>
+    <a href="./privacy.html">Privacy</a>
+    <a href="./terms.html">Terms</a>
+    <a href="https://github.com/CodeNKoffee/khor/wiki">Wiki</a>
+    <a href="https://github.com/CodeNKoffee/khor">Source</a>
+    <a href="https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md">Report a bug</a>
+  </nav>
+  <p>Khor is an independent community project, not affiliated with any government entity.</p>
+</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <b id="toast-title">Copied to clipboard</b>

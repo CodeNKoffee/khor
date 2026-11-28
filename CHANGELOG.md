@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-11-29
+
+### Added
+- A real app icon, and a first-launch welcome that explains where Khor lives and offers to start it with your Mac. Opening Khor while it runs shows its menu.
+- Feeding you can see: food is thrown from the shore, arcs out, lands with a plop and sinks, and the fish race to it.
+- Privacy Policy and Terms of Use pages, in plain language, with reference to the UAE Personal Data Protection Law and cybercrime law.
+- UAE Flag Day and Arafat Day.
+- `scripts/make-icon.py` draws the icon (an original design).
+
+### Changed
+- Day and night follow your Mac's own clock, wherever you are.
+- Sea life stays visible after dark, lit softly by the moon and the promenade, so night-time summons and events can be seen.
+- A summoned whale shark and flamingo flock appear right away instead of entering from far off-screen.
+- Burj Al Arab stands in its own gap in front of the skyline, in a brighter finish, and is floodlit at night.
+- `./build.sh install` installs into `/Applications`, so Khor shows up in Launchpad and Spotlight.
+- The site's links are tidy equal-width tiles, and the install guide has a side menu, a download card and a "Start it again" section.
+
+### Removed
+- Egyptian holidays and Sham El-Nessim: Khor is about the UAE. Islamic days observed in both countries stay.
+
 ## [2.4.0] - 2026-11-28
 
 ### Added
@@ -83,7 +103,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/CodeNKoffee/khor/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/CodeNKoffee/khor/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/CodeNKoffee/khor/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/CodeNKoffee/khor/compare/v2.1.0...v2.2.0
