@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "curl -s -m 1 http://127.0.0.1:47823/event/done >/dev/null 2>&1 || true" } ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "command": "curl -s -m 1 http://127.0.0.1:47823/event/waiting >/dev/null 2>&1 || true" } ] }
+    ]
+  }
+}

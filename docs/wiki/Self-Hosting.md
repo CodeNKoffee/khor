@@ -1,28 +1,26 @@
 # Self Hosting
 
-## Build the Mac app
+## Build the app
 
-```sh
-xcode-select --install      # once
-./scripts/build-app.sh      # builds build/Khor.app and sets up ~/.khor
+```bash
+./build.sh           # build/Khor.app
+./build.sh install   # also copy to ~/Applications and launch
 ```
 
-Requires macOS 14 or later.
+The build compiles `mac/Sources/*.swift` with `swiftc`, copies `web/` into the app and signs it ad hoc.
 
-## Run the browser scene locally
+## Host the demo
 
-```sh
-python3 -m http.server -d web 8765
-```
+The `web` folder is a static site with no build step.
 
-Open `http://localhost:8765/?debug`.
+- **Vercel:** import the repo. [vercel.json](https://github.com/CodeNKoffee/khor/blob/main/vercel.json) serves `web/` with a strict content security policy.
+- **Anything else:** serve `web/` as static files.
+- **Locally:** `python3 -m http.server 8765 --directory web`
 
-## Deploy the demo to Vercel
+## Font
 
-1. Import the repository in Vercel. No environment variables are needed.
-2. `vercel.json` serves the `web` folder, with strict security headers.
-3. Add your domain and point a CNAME to `cname.vercel-dns.com`.
+The landing page uses [Dubai Font](https://www.dubaifont.com), which isn't included. To host it, put the files in `web/fonts/` as `Dubai-Light`, `Dubai-Regular`, `Dubai-Medium` and `Dubai-Bold` (`.woff2` or `.ttf`), if its licence allows that. Without them, it uses the system font.
 
-## Update
+## Publish this wiki
 
-Pull the latest code and run `./scripts/build-app.sh` again. Your `~/.khor` folder is kept.
+`scripts/publish-wiki.sh` copies `docs/wiki/` into the GitHub wiki.

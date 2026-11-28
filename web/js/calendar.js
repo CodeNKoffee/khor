@@ -1,159 +1,144 @@
-// Sun position, Hijri dates and special-day detection.
-// Everything is computed locally. Nothing is fetched from the network.
+// Real Dubai sun and moon, plus UAE, Egyptian and Islamic special days.
+// Sun maths follows the well-known SunCalc approach (Vladimir Agafonkin, BSD-2).
 
-const RAD = Math.PI / 180;
+const rad = Math.PI / 180;
+const dayMs = 86400000, J1970 = 2440588, J2000 = 2451545;
+const obliquity = rad * 23.4397;
 
-// Low-precision solar position (accurate to well under a degree, which is
-// plenty for lighting). Returns elevation and azimuth in degrees.
-// Azimuth is measured clockwise from north.
-export function solarPosition(date, lat, lon) {
-  const jd = date.getTime() / 86400000 + 2440587.5;
-  const n = jd - 2451545.0;
-  const L = mod(280.460 + 0.9856474 * n, 360);
-  const g = mod(357.528 + 0.9856003 * n, 360) * RAD;
-  const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD;
-  const eps = (23.439 - 0.0000004 * n) * RAD;
-  const ra = Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda));
-  const dec = Math.asin(Math.sin(eps) * Math.sin(lambda));
-  const gmstHours = mod(18.697374558 + 24.06570982441908 * n, 24);
-  const H = (gmstHours * 15 + lon) * RAD - ra;
-  const phi = lat * RAD;
-  const el = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H));
-  const az = Math.atan2(-Math.sin(H), Math.tan(dec) * Math.cos(phi) - Math.sin(phi) * Math.cos(H));
-  return { elevation: el / RAD, azimuth: mod(az / RAD, 360) };
+export const DUBAI = { lat: 25.2048, lon: 55.2708 };
+
+const toDays = (date) => date.valueOf() / dayMs - 0.5 + J1970 - J2000;
+const rightAscension = (l, b) => Math.atan2(Math.sin(l) * Math.cos(obliquity) - Math.tan(b) * Math.sin(obliquity), Math.cos(l));
+const declination = (l, b) => Math.asin(Math.sin(b) * Math.cos(obliquity) + Math.cos(b) * Math.sin(obliquity) * Math.sin(l));
+const siderealTime = (d, lw) => rad * (280.16 + 360.9856235 * d) - lw;
+
+function sunCoords(d) {
+  const M = rad * (357.5291 + 0.98560028 * d);
+  const C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+  const L = M + C + rad * 102.9372 + Math.PI;
+  return { dec: declination(L, 0), ra: rightAscension(L, 0) };
 }
 
-// Today's sunrise and sunset, found by scanning the day minute by minute.
-// The result is cached per calendar day.
-const sunCache = new Map();
-export function sunTimes(date, lat, lon) {
-  const key = `${date.toDateString()}|${lat}|${lon}`;
-  if (sunCache.has(key)) return sunCache.get(key);
-  const start = new Date(date); start.setHours(0, 0, 0, 0);
-  let sunrise = null, sunset = null;
-  let prev = solarPosition(start, lat, lon).elevation;
-  for (let m = 1; m <= 1440; m++) {
-    const t = new Date(start.getTime() + m * 60000);
-    const e = solarPosition(t, lat, lon).elevation;
-    if (prev < -0.833 && e >= -0.833 && !sunrise) sunrise = t;
-    if (prev >= -0.833 && e < -0.833 && !sunset) sunset = t;
-    prev = e;
-  }
-  const out = { sunrise, sunset };
-  sunCache.set(key, out);
+/** Sun altitude and azimuth in radians. Azimuth is measured from north, clockwise. */
+export function sunPosition(date, lat = DUBAI.lat, lon = DUBAI.lon) {
+  const lw = rad * -lon, phi = rad * lat, d = toDays(date);
+  const c = sunCoords(d);
+  const H = siderealTime(d, lw) - c.ra;
+  const altitude = Math.asin(Math.sin(phi) * Math.sin(c.dec) + Math.cos(phi) * Math.cos(c.dec) * Math.cos(H));
+  const azSouth = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(c.dec) * Math.cos(phi));
+  return { altitude, azimuth: azSouth + Math.PI };
+}
+
+// ---------- Dubai calendar parts ----------
+const gregFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Dubai', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23',
+});
+let hijriFmt = null;
+try {
+  hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+    timeZone: 'Asia/Dubai', year: 'numeric', month: 'numeric', day: 'numeric',
+  });
+} catch { hijriFmt = null; }
+
+function parts(fmt, date) {
+  const out = {};
+  for (const p of fmt.formatToParts(date)) if (p.type !== 'literal') out[p.type] = parseInt(p.value, 10);
   return out;
 }
 
-// Fraction of the lunar cycle (0 = new moon, 0.5 = full moon).
+export function dubaiDate(date) {
+  const p = parts(gregFmt, date);
+  return { y: p.year, m: p.month, d: p.day, h: p.hour };
+}
+
+export function hijriDate(date) {
+  if (!hijriFmt) return null;
+  const p = parts(hijriFmt, date);
+  return Number.isFinite(p.month) ? { y: p.year, m: p.month, d: p.day } : null;
+}
+
+/** Moon phase from the Hijri day: 0 = new, 0.5 = full. Good to about a day. */
 export function moonPhase(date) {
-  const synodic = 29.530588853;
-  const ref = Date.UTC(2000, 0, 6, 18, 14);
-  return mod((date.getTime() - ref) / 86400000, synodic) / synodic;
+  const h = hijriDate(date);
+  if (h) return ((h.d - 1 + 0.6) / 29.53) % 1;
+  const known = Date.UTC(2000, 0, 6, 18, 14);
+  return (((date - known) / dayMs) / 29.530588 % 1 + 1) % 1;
 }
 
-// Wall-clock parts in a given IANA time zone.
-export function zonedParts(date, timeZone) {
-  const f = new Intl.DateTimeFormat('en-GB', {
-    timeZone, year: 'numeric', month: 'numeric', day: 'numeric',
-    hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
-  });
-  const p = Object.fromEntries(f.formatToParts(date).map(x => [x.type, x.value]));
-  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour, min: +p.minute };
+/** Approximate moon position: it trails the sun by its phase angle (ignores its orbital tilt). */
+export function moonPosition(date) {
+  const phase = moonPhase(date);
+  const lagHours = phase * 24.84;
+  return { ...sunPosition(new Date(date.getTime() - lagHours * 3600000)), phase };
 }
 
-// Hijri (Umm al-Qura) date. Real dates can shift by a day after moon sighting.
-export function hijriParts(date, timeZone) {
-  for (const cal of ['islamic-umalqura', 'islamic']) {
-    try {
-      const f = new Intl.DateTimeFormat(`en-u-ca-${cal}`, {
-        timeZone, year: 'numeric', month: 'numeric', day: 'numeric',
-      });
-      const p = Object.fromEntries(f.formatToParts(date).map(x => [x.type, x.value]));
-      const y = parseInt(p.year, 10), m = parseInt(p.month, 10), d = parseInt(p.day, 10);
-      if (m >= 1 && m <= 12) return { y, m, d };
-    } catch (_) { /* try next calendar */ }
-  }
-  return null;
-}
-
-// Orthodox Easter (Meeus Julian algorithm, converted to Gregorian; valid 1900-2099).
 function orthodoxEaster(y) {
   const a = y % 4, b = y % 7, c = y % 19;
-  const d = (19 * c + 15) % 30;
-  const e = (2 * a + 4 * b - d + 34) % 7;
-  const month = Math.floor((d + e + 114) / 31);
-  const day = ((d + e + 114) % 31) + 1;
-  const dt = new Date(Date.UTC(y, month - 1, day));
-  dt.setUTCDate(dt.getUTCDate() + 13);
-  return dt;
+  const d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+  const date = new Date(Date.UTC(y, month - 1, day));
+  date.setUTCDate(date.getUTCDate() + 13); // Julian to Gregorian (1900-2099)
+  return { m: date.getUTCMonth() + 1, d: date.getUTCDate() };
 }
 
-const EGYPT_FIXED = {
-  '1-7': 'Coptic Christmas',
-  '1-25': '25 January Revolution & Police Day',
-  '4-25': 'Sinai Liberation Day',
-  '5-1': 'Labour Day',
-  '6-30': '30 June Revolution',
-  '7-23': '23 July Revolution Day',
-  '10-6': 'Armed Forces Day',
+const UAE = ['#00732F', '#FFFFFF', '#FF0000'];
+const EGYPT = ['#CE1126', '#FFFFFF', '#C09300'];
+const GOLD = ['#F5C542', '#FFB347', '#FFF1C1'];
+
+export const THEMES = {
+  none: { label: '', colors: [] },
+  'uae-national': { label: 'UAE National Day', colors: UAE, fireworks: true, burjShow: true },
+  commemoration: { label: 'Commemoration Day', colors: UAE, burjShow: true },
+  nye: { label: "New Year's Eve", colors: ['#FFD166', '#EF476F', '#06D6A0', '#4CC9F0', '#FFFFFF'], fireworks: true, burjShow: true, intense: true },
+  ramadan: { label: 'Ramadan Kareem', colors: GOLD, lanterns: true },
+  'eid-fitr': { label: 'Eid al-Fitr', colors: [...GOLD, '#2ECC71'], fireworks: true, lanterns: true, burjShow: true },
+  'eid-adha': { label: 'Eid al-Adha', colors: [...GOLD, '#2ECC71'], fireworks: true, lanterns: true, burjShow: true },
+  'hijri-new-year': { label: 'Islamic New Year', colors: GOLD, burjShow: true },
+  mawlid: { label: 'Mawlid al-Nabi', colors: ['#2ECC71', '#F5C542'], lanterns: true, burjShow: true },
+  'egypt-jan7': { label: 'Coptic Christmas', colors: EGYPT, burjShow: true },
+  'egypt-jan25': { label: 'January 25 Revolution Day', colors: EGYPT, burjShow: true },
+  'egypt-sinai': { label: 'Sinai Liberation Day', colors: EGYPT, burjShow: true },
+  'egypt-jun30': { label: 'June 30 Revolution', colors: EGYPT, burjShow: true },
+  'egypt-jul23': { label: 'July 23 Revolution Day', colors: EGYPT, fireworks: true, burjShow: true },
+  'egypt-oct6': { label: 'October 6 Armed Forces Day', colors: EGYPT, fireworks: true, burjShow: true },
+  'sham-elnessim': { label: 'Sham El-Nessim', colors: ['#7BD389', '#FFD166', '#F78FB3', '#8FD3FE'], burjShow: true },
 };
 
-function hash(n) {
-  let x = (n | 0) ^ 0x9e3779b9;
-  x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
-  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
-  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
-}
+const FIXED = {
+  '12-2': 'uae-national', '12-3': 'uae-national', '11-30': 'commemoration',
+  '1-7': 'egypt-jan7', '1-25': 'egypt-jan25', '4-25': 'egypt-sinai',
+  '6-30': 'egypt-jun30', '7-23': 'egypt-jul23', '10-6': 'egypt-oct6',
+};
 
-// Works out which special effects should be active right now.
-export function getEvents(date, cfg) {
-  const tz = cfg.timeZone;
-  const z = zonedParts(date, tz);
-  const h = hijriParts(date, tz);
-  const md = `${z.m}-${z.d}`;
-  const ev = { labels: [], flags: [] };
-
-  // UAE National Day (Eid Al Etihad): 2 December, celebrated 1-3 December.
-  if (z.m === 12 && z.d >= 1 && z.d <= 3) {
-    ev.natDay = true; ev.flags.push('uae'); ev.labels.push('UAE National Day');
-    if (z.h >= 20 && z.h < 23) ev.fireworks = 'uae';
-  }
-  // Commemoration Day (30 November): quiet flag lighting, no fireworks.
-  if (md === '11-30') { ev.flags.push('uae'); ev.labels.push('Commemoration Day'); }
-
-  // New Year: fireworks from 23:50 on 31 December to 00:20 on 1 January.
-  if ((z.m === 12 && z.d === 31 && (z.h * 60 + z.min) >= 23 * 60 + 50) ||
-      (z.m === 1 && z.d === 1 && (z.h * 60 + z.min) < 20)) {
-    ev.newYear = true; ev.fireworks = 'newyear'; ev.labels.push('New Year');
-  }
-
+/** The special day (if any) for a moment, judged on the Dubai calendar. */
+export function themeFor(date) {
+  const g = dubaiDate(date);
+  const h = hijriDate(date);
   if (h) {
-    if (h.m === 9) { ev.ramadan = true; ev.labels.push(`Ramadan ${h.d}`); }
-    if (h.m === 10 && h.d <= 3) { ev.eid = 'fitr'; ev.labels.push('Eid al-Fitr'); }
-    if (h.m === 12 && h.d === 9) { ev.labels.push('Day of Arafah'); }
-    if (h.m === 12 && h.d >= 10 && h.d <= 13) { ev.eid = 'adha'; ev.labels.push('Eid al-Adha'); }
-    if (h.m === 1 && h.d === 1) { ev.labels.push('Islamic New Year'); ev.flags.push('egypt'); }
-    if (h.m === 3 && h.d === 12) { ev.labels.push('Mawlid al-Nabi'); ev.flags.push('egypt'); }
-    if (ev.eid && z.h >= 20 && z.h < 23 && !ev.fireworks) ev.fireworks = 'eid';
+    if (h.m === 10 && h.d <= 3) return 'eid-fitr';
+    if (h.m === 12 && h.d >= 10 && h.d <= 13) return 'eid-adha';
   }
-
-  // Egypt fixed holidays, plus Sham el-Nessim (Monday after Orthodox Easter).
-  if (EGYPT_FIXED[md]) { ev.flags.push('egypt'); ev.labels.push(EGYPT_FIXED[md]); }
-  const east = orthodoxEaster(z.y);
-  const sham = new Date(east); sham.setUTCDate(sham.getUTCDate() + 1);
-  if (sham.getUTCMonth() + 1 === z.m && sham.getUTCDate() === z.d) {
-    ev.flags.push('egypt'); ev.labels.push('Sham el-Nessim'); ev.spring = true;
+  if ((g.m === 12 && g.d === 31 && g.h >= 17) || (g.m === 1 && g.d === 1 && g.h < 3)) return 'nye';
+  const fixed = FIXED[`${g.m}-${g.d}`];
+  if (fixed) return fixed;
+  const easter = orthodoxEaster(g.y);
+  const sham = new Date(Date.UTC(g.y, easter.m - 1, easter.d + 1));
+  if (g.m === sham.getUTCMonth() + 1 && g.d === sham.getUTCDate()) return 'sham-elnessim';
+  if (h) {
+    if (h.m === 9) return 'ramadan';
+    if (h.m === 1 && h.d === 1) return 'hijri-new-year';
+    if (h.m === 3 && h.d === 12) return 'mawlid';
   }
-
-  // Summer sandstorms: about one day in six, June to August, 11:00-18:00.
-  if (z.m >= 6 && z.m <= 8 && z.h >= 11 && z.h < 18) {
-    const doy = Math.floor((Date.UTC(z.y, z.m - 1, z.d) - Date.UTC(z.y, 0, 0)) / 86400000);
-    if (hash(z.y * 1000 + doy) < 1 / 6) { ev.sandstorm = true; ev.labels.push('Sandstorm'); }
-  }
-
-  ev.hijri = h;
-  ev.local = z;
-  return ev;
+  return 'none';
 }
 
-function mod(a, n) { return ((a % n) + n) % n; }
+/** Summer shamal: some hours in June-August get a dusty sandstorm. Deterministic per hour. */
+export function sandstormAmount(date) {
+  const g = dubaiDate(date);
+  if (g.m < 6 || g.m > 8) return 0;
+  let s = ((g.y * 400 + g.m * 32 + g.d) * 24 + g.h) >>> 0;
+  s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0;
+  s = Math.imul(s ^ (s >>> 13), 3266489909) >>> 0;
+  const r = ((s ^ (s >>> 16)) >>> 0) / 4294967296;
+  return r < 0.1 ? 0.55 + r * 4 : 0;
+}

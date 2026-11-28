@@ -1,36 +1,28 @@
 # Getting Started
 
-Khor is a menu-bar app. You build it once on your own Mac. It needs no Apple Developer account.
+## What you need
 
-## Install in five minutes
+- A Mac on macOS 14.4 or later (Apple silicon).
+- Xcode, or just the command line tools: `xcode-select --install`.
+- No paid Apple Developer account. The app is signed ad hoc, which is enough for your own Mac.
 
-1. Install the free command line tools: `xcode-select --install`
-2. Download or clone the repository, then run `./scripts/build-app.sh` in it.
-3. Move `build/Khor.app` to **Applications**.
-4. Open it the first time with right-click → **Open**. macOS asks because the app is signed on your Mac, not by Apple.
-5. The wallpaper appears behind your desktop icons, and a fish shows in the menu bar.
+## Install
 
-Then connect your dev tools with `./hooks/install-hooks.sh` (see [[Dev Hooks]]).
+```bash
+git clone https://github.com/CodeNKoffee/khor.git
+cd khor
+./build.sh install
+```
 
-## The menu
+This builds `Khor.app`, copies it to `~/Applications` and opens it. Look for the fish icon in the menu bar.
 
-| Item | What it does |
-|---|---|
-| **Mood** | Automatic follows the app in front. Pick one to lock it. |
-| **Feed the fish** | Drops food in the middle of the tank. |
-| **Summon** | Whale shark, Falcon, Flamingos or Fireworks, right now. |
-| **Test dev events** | Plays each hook event so you can hear your sounds. |
-| **Mute sounds** | Silences everything. The scene keeps moving. |
-| **Beat sync with music** | Lets the fountain listen to system audio in the music mood. |
-| **Pause wallpaper** | Freezes the scene and stops audio capture. |
-| **Open at login** | Starts Khor when you log in. |
-| **Open sounds folder** | Opens `~/.khor/sounds`. |
-| **Edit settings** | Opens `~/.khor/config.json`. |
-| **Reload wallpaper** | Rebuilds the wallpaper windows. |
+## First launch
 
-## Keep permissions after rebuilding
+- macOS asks for **System Audio Recording**. Allow it if you want the fish to dance to your music. Khor measures loudness only and records nothing.
+- Ad-hoc builds change signature on every rebuild, so macOS may ask again after you rebuild.
+- To start it with your Mac, choose **Open at login** in the menu.
 
-Each ad hoc build looks like a new app to macOS, so it asks for audio permission again.
-To avoid that, create a code-signing certificate named **Khor Local** in Keychain Access.
-Go to **Certificate Assistant → Create a Certificate**, and choose the type **Code Signing**.
-The build script finds it and uses it.
+## Check it's working
+
+Move the cursor over the bare desktop: ripples spread and the fish follow. Click the desktop to drop food.
+Menu → **Test events** → **Claude Code finished** should make a fish leap.

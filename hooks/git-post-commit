@@ -1,4 +1,0 @@
-#!/bin/sh
-# Khor: flamingos take off when you commit.
-"$HOME/.khor/bin/khor-event" git-commit &
-exit 0

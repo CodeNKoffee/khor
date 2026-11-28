@@ -1,21 +1,44 @@
 {
   "id": "/",
-  "name": "Khor · Dubai aquarium wallpaper",
+  "name": "Khor · Dubai live wallpaper",
   "short_name": "Khor",
-  "description": "A live Dubai creek and aquarium that reacts to your cursor, apps, music and dev tools.",
+  "description": "The Dubai skyline across clear Gulf water, with wildlife that reacts to your cursor, apps, music and dev tools.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
-  "background_color": "#141414",
-  "theme_color": "#141414",
-  "categories": ["entertainment", "developer", "personalization"],
+  "background_color": "#252b32",
+  "theme_color": "#252b32",
+  "categories": [
+    "entertainment",
+    "developer",
+    "personalization"
+  ],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "screenshots": [
-    { "src": "screenshot-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "The Dubai skyline above the aquarium on a November morning" }
+    {
+      "src": "screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Morning haze over the Dubai skyline, with hammour and a turtle in the shallows"
+    }
   ]
 }
