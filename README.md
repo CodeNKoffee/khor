@@ -28,6 +28,8 @@
   <br><sub>A hazy Dubai morning. The fish below are following the cursor.</sub>
 </p>
 
+<p align="center"><b>Khor (خور, “creek”) is a free, open-source live 3D wallpaper for Mac, made by <a href="https://hatemsoliman.dev">Hatem Soliman</a>.</b><br>The Dubai skyline stands across clear Gulf water behind your desktop icons, and the fish notice you.</p>
+
 ## The trailer
 
 <p align="center">

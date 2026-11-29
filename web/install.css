@@ -93,6 +93,13 @@ th { color: #fff; font-weight: 500; }
 .foot nav a { color: var(--mist); text-decoration: none; font-size: 14px; font-weight: 500; }
 .foot nav a:hover { color: var(--teal); }
 .foot p { margin: 0; }
+.foot p a { color: var(--mist); }
+.faq { display: grid; gap: 8px; margin-top: 14px; }
+.faq details { border: 1px solid var(--line); border-radius: 12px; background: rgba(27, 32, 38, 0.5); padding: 0 14px; }
+.faq summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: #fff; list-style-position: inside; }
+.faq summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.faq details[open] summary { color: var(--teal); }
+.faq details p { margin: 0 0 14px; color: var(--muted); }
 
 /* Privacy and terms pages */
 .legal h2 { font-size: 21px; }

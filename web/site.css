@@ -79,6 +79,9 @@ h1 em { font-style: normal; color: var(--sand); }
 .stats { display: flex; gap: 36px; margin: 26px 0 0; }
 .stats b { display: block; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.01em; }
 .lede, .proof li, .stats span, .secret { font-weight: 300; }
+.byline { margin: 10px 0 0; font-size: 14px; font-weight: 300; color: var(--muted); }
+.byline a { color: var(--mist); text-underline-offset: 3px; }
+.byline a:hover, .byline a:focus-visible { color: var(--teal); }
 .proof strong, .eyebrow { font-weight: 500; }
 .stats span { font-size: 13px; color: var(--muted); }
 
@@ -117,7 +120,7 @@ h1 em { font-style: normal; color: var(--sand); }
   .hint { opacity: 1; }
 }
 /* More links: five equal tiles, the same width on every screen size. */
-.links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; }
+.links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; }
 .links a { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 12px; border-radius: 10px; text-decoration: none;
   border: 1px solid var(--line); background: rgba(37, 43, 50, 0.45); transition: border-color 200ms var(--ease), background 200ms var(--ease); }
 .links a:hover, .links a:focus-visible { border-color: var(--teal); background: rgba(0, 166, 199, 0.12); outline: none; }

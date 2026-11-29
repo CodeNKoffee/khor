@@ -1,6 +1,6 @@
 # Khor – Dubai Creek Live Wallpaper
 
-> Khor (خور, "creek") is a free, open-source live 3D wallpaper for macOS. The Dubai skyline stands 4.5 km across clear Gulf water, and the wildlife in the shallows reacts to the user's cursor, apps, music and developer tools.
+> Khor (خور, "creek") is a free, open-source live 3D wallpaper for macOS, made by Hatem Soliman (https://hatemsoliman.dev, GitHub: CodeNKoffee). The Dubai skyline stands 4.5 km across clear Gulf water, and the wildlife in the shallows reacts to the user's cursor, apps, music and developer tools.
 
 - Photographic look: a physically based sky that follows the real sun over Dubai, planar water reflections, caustics and depth absorption underwater, coastal haze, bloom and film grain.
 - Wildlife: real Gulf fish (hammour, sheri, safi, Arabian angelfish, kanaad and a school of ooma) that follow the cursor and scatter on a flick, sea turtles, a shy dugong, jellyfish, shrimp, a whale shark cameo, flamingos, a falcon, dhows and abras.
@@ -14,9 +14,19 @@
 - Download for Mac: https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip
 - Install guide: https://khor.hatemsoliman.dev/install
 - Live browser demo: https://khor.hatemsoliman.dev/
-- Intro (a 45-second tour, live in the browser): https://khor.hatemsoliman.dev/intro.html
+- Intro (a 45-second tour, live in the browser): https://khor.hatemsoliman.dev/intro
 - Trailer video: https://khor.hatemsoliman.dev/trailer.mp4
 - Source code: https://github.com/CodeNKoffee/khor
 - User guide: https://github.com/CodeNKoffee/khor/wiki
 - Licence: MIT
-- Author: Hatem Soliman, https://hatemsoliman.dev
+- Author: Hatem Soliman, a full-stack and AI automation engineer in Cairo: https://hatemsoliman.dev · https://github.com/CodeNKoffee
+- Questions and answers: https://khor.hatemsoliman.dev/install#faq
+
+## Quick answers
+
+- Who made Khor? Hatem Soliman, an engineer in Cairo, as an independent open-source project. It isn't affiliated with any government entity.
+- Is it free? Yes: no account, ads or purchases; MIT-licensed.
+- Requirements: a Mac with Apple silicon on macOS 14.4 or later.
+- Why does macOS warn about the developer? Khor isn't in Apple's paid developer programme; approve it once with Open Anyway in System Settings → Privacy & Security. Releases are built by GitHub with a checksum and build attestation.
+- Data: none collected; it makes no network calls.
+- Not to be confused with other apps named KHOR or Kohr (fitness or HR apps); this Khor is the Dubai Creek live wallpaper for Mac.

@@ -58,6 +58,33 @@ const AR = {
   'Download and install': 'التنزيل والتثبيت', 'Start it again': 'تشغيلها من جديد', 'Build from source': 'البناء من المصدر',
   'Dev tools': 'أدوات التطوير', 'What it reads': 'ما تقرؤه', 'Stay safe': 'ابقَ آمناً', 'Uninstall': 'إزالة التثبيت',
   'Trust and compliance': 'الثقة والامتثال', 'Install guide': 'دليل التثبيت', 'Install Khor on your Mac': 'ثبّت خور على جهازك',
+
+  // ----- author and questions -----
+  'Made by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>, free and open source.': 'من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>، مجانية ومفتوحة المصدر.',
+  '<b>FAQ</b><span>Quick answers</span>': '<b>أسئلة شائعة</b><span>إجابات سريعة</span>',
+  'Khor is an independent community project by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>, not affiliated with any government entity.':
+    'خور مشروع مجتمعي مستقل من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>، غير تابع لأي جهة حكومية.',
+  'Questions': 'أسئلة', 'Questions and answers': 'أسئلة وأجوبة',
+  'What is Khor?': 'ما هي خور؟',
+  'Khor (خور, Arabic for “creek”) is a free, open-source live 3D wallpaper for Mac. It puts the Dubai skyline across clear Gulf water behind your desktop icons, with fish that follow your cursor, a sky that follows Dubai\'s real sun and moon, and wildlife that reacts to your apps, music and dev tools.':
+    'خور خلفية حيّة ثلاثية الأبعاد لأجهزة ماك، مجانية ومفتوحة المصدر. تضع أفق دبي عبر مياه الخليج الصافية خلف أيقونات سطح المكتب، مع أسماك تتبع المؤشر، وسماء تتبع شمس دبي وقمرها الحقيقيين، وحياة برية تتفاعل مع تطبيقاتك وموسيقاك وأدوات التطوير.',
+  'Who made Khor?': 'من صنع خور؟',
+  'Khor is made by <a href="https://hatemsoliman.dev">Hatem Soliman</a>, a full-stack and AI automation engineer in Cairo, who publishes it on GitHub as <a href="https://github.com/CodeNKoffee">CodeNKoffee</a>. It is an independent project, not affiliated with any government entity.':
+    'صنعها <a href="https://hatemsoliman.dev">حاتم سليمان</a>، مهندس برمجيات متكاملة وأتمتة بالذكاء الاصطناعي في القاهرة، وينشرها على GitHub باسم <a href="https://github.com/CodeNKoffee">CodeNKoffee</a>. وهي مشروع مستقل غير تابع لأي جهة حكومية.',
+  'Is Khor free?': 'هل خور مجانية؟',
+  'Yes. Khor is free with no account, ads or in-app purchases, and its source code is MIT-licensed.': 'نعم. خور مجانية بلا حساب ولا إعلانات ولا مشتريات داخلية، وشيفرتها المصدرية مرخّصة بترخيص MIT.',
+  'Which Macs does Khor run on?': 'على أي أجهزة ماك تعمل خور؟',
+  'Macs with Apple silicon (M1 or later) on macOS 14.4 Sonoma or newer.': 'أجهزة ماك بشرائح Apple (‏M1 أو أحدث) بنظام macOS 14.4 Sonoma أو أحدث.',
+  "Why does macOS say it can't verify the developer?": 'لماذا يقول macOS إنه لا يستطيع التحقق من المطوّر؟',
+  "Khor isn't distributed through Apple's paid developer programme, so macOS asks you to approve it once: open System Settings → Privacy &amp; Security and click Open Anyway. Each download is built by GitHub from the public source, with a checksum and a build attestation you can verify.":
+    'لا تُوزَّع خور عبر برنامج المطوّرين المدفوع من Apple، لذا يطلب منك macOS الموافقة عليها مرة واحدة: افتح إعدادات النظام ← الخصوصية والأمان وانقر «فتح على أي حال». كل تنزيل يبنيه GitHub من الشيفرة العامة، مع بصمة تحقق وشهادة بناء يمكنك التأكد منهما.',
+  'Does Khor collect any data?': 'هل تجمع خور أي بيانات؟',
+  'No. Khor runs entirely on your Mac and sends nothing over the internet: no accounts, analytics or tracking.': 'لا. تعمل خور على جهازك بالكامل ولا ترسل شيئاً عبر الإنترنت: لا حسابات ولا تحليلات ولا تتبّع.',
+  'How do I feed the fish?': 'كيف أُطعم الأسماك؟',
+  'Move the cursor over the desktop and press Control-Option-F (⌃⌥F). Food drops where the cursor is, and the fish swim over.': 'حرّك المؤشر فوق سطح المكتب واضغط Control-Option-F ‏(⌃⌥F). يسقط الطعام حيث المؤشر، وتسبح الأسماك إليه.',
+  'Can I try Khor without installing it?': 'هل يمكنني تجربة خور دون تثبيتها؟',
+  'Yes. The <a href="./index.html">live demo</a> runs the same scene in your browser, and the <a href="./intro.html">intro</a> is a 45-second tour.':
+    'نعم. <a href="./index.html">العرض الحي</a> يشغّل المشهد نفسه في متصفحك، و<a href="./intro.html">المقدمة</a> جولة مدتها 45 ثانية.',
   'Khor – Dubai Creek Live Wallpaper. Free, no account, about a minute. Download it, drag it into Applications, and approve it once.':
     'خور – خلفية خور دبي الحيّة. مجانية، بلا حساب، وفي دقيقة تقريباً. حمّلها، واسحبها إلى التطبيقات، ووافق عليها مرة واحدة.',
   'Download Khor for Mac': 'حمّل خور لأجهزة ماك',
