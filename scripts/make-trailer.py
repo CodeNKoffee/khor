@@ -47,10 +47,12 @@ def soundtrack(sounds, seconds, out):
 
 def ffmpeg():
     """An ffmpeg with libx264 if there is one (Homebrew's has it), else VideoToolbox, Apple's hardware encoder."""
-    for exe in dict.fromkeys(filter(None, [shutil.which('ffmpeg'), '/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg'])):
-        if os.path.exists(exe) and 'libx264' in subprocess.run([exe, '-hide_banner', '-encoders'], capture_output=True, text=True).stdout:
+    found = [e for e in dict.fromkeys(filter(None, [shutil.which('ffmpeg'), '/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg'])) if os.path.exists(e)]
+    for exe in found:
+        if 'libx264' in subprocess.run([exe, '-hide_banner', '-encoders'], capture_output=True, text=True).stdout:
             return exe, ['-c:v', 'libx264', '-preset', 'slow', '-crf', '28']
-    return shutil.which('ffmpeg'), ['-c:v', 'h264_videotoolbox', '-b:v', '3M']
+    if not found: sys.exit('ffmpeg is needed: brew install ffmpeg')
+    return found[0], ['-c:v', 'h264_videotoolbox', '-b:v', '3M']
 
 def finish(info):
     with open(os.path.join(FRAMES, 'info.json'), 'w') as f: json.dump(info, f)  # so --encode can retry

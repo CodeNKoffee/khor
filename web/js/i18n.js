@@ -187,8 +187,15 @@ function apply(next) {
   document.dispatchEvent(new CustomEvent('khor-lang', { detail: lang }));
 }
 
-function choose(next) {
+function remember(next) {
   try { localStorage.setItem('khor-lang', next); } catch { /* private mode */ }
+}
+
+function choose(next) {
+  remember(next);
+  // a ?lang= in the address would override the choice on reload, so drop it (keeping everything else)
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) { url.searchParams.delete('lang'); history.replaceState(history.state, '', url); }
   apply(next);
 }
 
@@ -205,4 +212,5 @@ sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (
 let saved = null;
 try { saved = localStorage.getItem('khor-lang'); } catch { /* private mode */ }
 const asked = new URLSearchParams(location.search).get('lang');
+if (asked === 'ar' || asked === 'en') remember(asked); // a language link carries over to the other pages
 apply(asked === 'ar' || asked === 'en' ? asked : saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));

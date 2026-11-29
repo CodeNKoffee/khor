@@ -71,7 +71,10 @@ export function startIntro(dd, trailer, record) {
     else if (native) native.postMessage({ type: 'sound', key });
     else sfx.play(key, 0.7);
   };
-  const fireworks = () => { handlers.summon({ what: 'fireworks' }); sound('fireworks'); };
+  // five bursts, timed on the intro's own clock (not wall-clock timers), so the frame-by-frame recording matches
+  const bursts = [];
+  const fireworks = () => { for (let i = 0; i < 5; i++) bursts.push(T + i * 0.35); sound('fireworks'); };
+  const UAE = ['#00732F', '#FFFFFF', '#FF0000'];
   const EVENTS = [
     [1.2, () => sound('done')],
     [12.2, () => { handlers.summon({ what: 'feed' }); sound('feed'); }],
@@ -98,6 +101,7 @@ export function startIntro(dd, trailer, record) {
     if (!hold) T += dt;
     state.clock = track(CLOCK, T)[0];
     while (next < EVENTS.length && T >= EVENTS[next][0]) EVENTS[next++][1]();
+    while (bursts.length && T >= bursts[0]) { bursts.shift(); fx.burst(UAE, true); }
     if (!trailer && !finished && T >= CARD) showCard();
     draw();
   };
