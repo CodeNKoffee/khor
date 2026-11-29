@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.7.0" src="https://img.shields.io/badge/version-2.7.0-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -29,6 +29,11 @@
 </p>
 
 ## The trailer
+
+<p align="center">
+  <a href="https://khor.hatemsoliman.dev/trailer.mp4"><img src="docs/readme/trailer-poster.jpg" width="820" alt="Khor trailer: dawn to night over the Gulf, with the fish, the flamingos, a whale shark and National Day fireworks. Click to play."></a>
+  <br><sub>▶ <a href="https://khor.hatemsoliman.dev/trailer.mp4">Watch the 45-second trailer</a> or <a href="https://khor.hatemsoliman.dev/intro.html">play it live in your browser</a>, rendered by the scene itself.</sub>
+</p>
 
 Khor (خور) means creek. Khor puts the Gulf behind your desktop icons: clear shallow water in front, and
 the Dubai skyline standing 4.5 km away across the bay, at real scale and softened by coastal haze.
@@ -116,7 +121,7 @@ You need a Mac with Apple silicon on macOS 14.4 or later. No Terminal, no git, n
 1. **[Download Khor.zip](https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip)** and open it from your Downloads.
 2. Drag **Khor** into **Applications**, then open it.
 3. **First time only:** macOS says it can't verify the developer, because Khor is free and isn't distributed through Apple's paid program. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. macOS may ask for your password or Touch ID to confirm.
-4. Look for **خور** (the Khor icon) **in your menu bar**. A short welcome shows where everything is.
+4. A short intro plays: a tour of the scene from dawn to night, ending on where everything is. **Skip intro** jumps straight to the end. After that, look for **خور** (the Khor icon) **in your menu bar**. Choose **Play intro** there to watch it again.
 
 **Quit it and want it back?** Khor has no Dock icon: open it from **Launchpad**, **Spotlight** (<kbd>⌘</kbd> <kbd>Space</kbd>, "Khor") or **Applications**, like any app. Choose **Open at login** in the Khor menu to start it with your Mac.
 
@@ -227,6 +232,7 @@ mac/Sources/             Swift menu-bar app
 web/
   index.html, site.css   landing page (scene plus the Esc info layer)
   install.html           step-by-step install guide
+  intro.html             the first-launch intro, and the trailer when recorded
   wallpaper.html         the scene the Mac app loads
   js/main.js             renderer, sky, light, moods, loop
   js/water.js            reflective sea
@@ -237,9 +243,12 @@ web/
   js/underwater.js       caustics and depth absorption
   js/post.js             bloom and the camera finish
   js/calendar.js         sun, moon and special days
+  js/intro.js            the intro's timeline: clock, camera, wildlife, titles, Skip
+  js/wordmark.js         the خور wordmark's strokes (generated)
   vendor/                Three.js r158 and the add-ons it needs (MIT)
 hooks/                   install-hooks.sh, uninstall.sh, the git post-commit hook, Claude Code hook settings
-scripts/                 khor-event and the wiki publisher
+scripts/                 khor-event, the wiki publisher, make-icon.py (icons, banners, wordmark),
+                         make-sounds.py (the sound set), make-trailer.py (records the trailer)
 .github/workflows/       ci.yml checks every pull request; release.yml builds the downloadable Khor.zip
 docs/wiki/               the user guide (published to the GitHub wiki)
 ```
@@ -253,4 +262,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Small, local and light on the machine i
 [MIT](LICENSE) © Hatem Soliman. Three.js and its add-ons are MIT (see `web/vendor/THREE-LICENSE`).
 The sky model is the Preetham sky from the three.js examples. The water's mirror technique is adapted from the three.js `Water` example.
 The sun position follows the SunCalc approach. Dubai Font is not included; get it from its official site.
+The خور wordmark and Khor's icons are original, drawn from geometric strokes by `scripts/make-icon.py` with no font,
+so no typeface licence applies. They are released under the same MIT licence as the code.
 Khor is an independent project. It isn't affiliated with or endorsed by the Government of Dubai or its tourism bodies, and it uses none of their logos or marks.

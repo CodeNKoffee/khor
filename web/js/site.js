@@ -1,4 +1,5 @@
 // Site layer: the live scene is the hero. Esc (or the hint) fades the water back and brings up the info page.
+import { t } from './i18n.js';
 window.DD_SITE = true; // tells the scene to hide its preview help (set here: the CSP forbids inline scripts)
 
 const $ = (id) => document.getElementById(id);
@@ -46,7 +47,7 @@ document.addEventListener('click', (e) => { if (!badgeWrap.contains(e.target)) s
 getOpen.addEventListener('click', () => setGet(true));
 $('get-close').addEventListener('click', () => setGet(false));
 get.addEventListener('click', (e) => { if (e.target === get) setGet(false); });
-download.addEventListener('click', () => showToast('Downloading Khor.zip', 'When it finishes, open it from Downloads and drag Khor into Applications.'));
+download.addEventListener('click', () => showToast(t('Downloading Khor.zip'), t('When it finishes, open it from Downloads and drag Khor into Applications.')));
 
 addEventListener('keydown', (e) => {
   if (e.key === 'Tab' && !get.hidden) { // keep focus inside the dialog

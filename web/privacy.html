@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./install.css">
 </head>
-<body>
+<body data-legal="privacy">
 <header class="bar">
   <a class="brand" href="./index.html">Khor <span lang="ar">خور</span></a>
   <nav class="bar-links" aria-label="Site">
@@ -19,6 +19,7 @@
     <a href="./terms.html">Terms</a>
     <a href="https://github.com/CodeNKoffee/khor">Source</a>
   </nav>
+  <span class="lang-slot" data-lang-slot></span>
 </header>
 
 <div class="page">
@@ -115,5 +116,6 @@
   </nav>
   <p>Khor is an independent community project, not affiliated with any government entity.</p>
 </footer>
+<script type="module" src="./js/i18n.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 - Photographic look: a physically based sky that follows the real sun over Dubai, planar water reflections, caustics and depth absorption underwater, coastal haze, bloom and film grain.
 - Wildlife: real Gulf fish (hammour, sheri, safi, Arabian angelfish, kanaad and a school of ooma) that follow the cursor and scatter on a flick, sea turtles, a shy dugong, jellyfish, shrimp, a whale shark cameo, flamingos, a falcon, dhows and abras.
-- Clicking the bare desktop drops food. Moods change with the app in front: calm for coding, busy for chat, quiet during calls, a fountain show when music plays.
+- Control-Option-F drops food at the cursor (desktop clicks can too, if you turn that on). Moods change with the app in front: calm for coding, busy for chat, quiet during calls, a fountain show when music plays.
 - Claude Code hooks: a victory moment when a task finishes, a nudge when it needs you, and an escalating error streak that ends in a sandstorm.
 - Real moon phases from the Hijri calendar; the UAE's national and Islamic special days; summer sandstorms.
 - Runs locally. No account, no analytics, no network calls. Built with Swift (AppKit, WebKit, Core Audio) and Three.js.
@@ -14,6 +14,8 @@
 - Download for Mac: https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip
 - Install guide: https://khor.hatemsoliman.dev/install
 - Live browser demo: https://khor.hatemsoliman.dev/
+- Intro (a 45-second tour, live in the browser): https://khor.hatemsoliman.dev/intro.html
+- Trailer video: https://khor.hatemsoliman.dev/trailer.mp4
 - Source code: https://github.com/CodeNKoffee/khor
 - User guide: https://github.com/CodeNKoffee/khor/wiki
 - Licence: MIT

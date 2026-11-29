@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-11-29
+
+### Added
+- A first-launch intro in place of the welcome alert: a 45-second tour of the live scene from dawn to night, with the fish, the flamingos, the falcon, a whale shark and National Day fireworks, ending on where Khor lives and an "Open at login" choice. **Skip intro** (or Esc) goes straight to the end, and **Play intro** in the menu plays it again. The same intro runs on the website at `/intro.html`.
+- A trailer, recorded frame by frame from the intro with the scene's own sounds (`web/trailer.mp4`, made by `scripts/make-trailer.py`).
+
+- The website in English and Arabic: a switcher at the top of every page turns the landing page and install guide fully Arabic, right to left. The privacy and terms pages get an Arabic summary, with the English text kept as the binding version. The choice is remembered, and `?lang=ar` links straight to Arabic.
+- The intro, the trailer and the welcome card are bilingual, with each title in English and Arabic.
+- Control-Option-F feeds the fish in the browser demo too, the same combination as the Mac app, so feeding never collides with ordinary keys.
+
+### Changed
+- The website favicon, touch icons and README banners use the خور wordmark instead of the old fish icon and font-drawn title. The wordmark's curves are drawn without the hairline seams they had before.
+
 ## [2.6.0] - 2026-11-29
 
 ### Added
@@ -115,7 +128,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/CodeNKoffee/khor/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/CodeNKoffee/khor/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/CodeNKoffee/khor/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/CodeNKoffee/khor/compare/v2.3.0...v2.4.0

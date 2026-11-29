@@ -11,6 +11,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://khor.hatemsoliman.dev/intro</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
     <loc>https://khor.hatemsoliman.dev/privacy</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
