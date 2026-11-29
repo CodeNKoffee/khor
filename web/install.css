@@ -94,6 +94,8 @@ th { color: #fff; font-weight: 500; }
 .foot nav a:hover { color: var(--teal); }
 .foot p { margin: 0; }
 .foot p a { color: var(--mist); }
+#laws { margin-top: 28px; scroll-margin-top: 80px; }
+.laws td:first-child { font-weight: 500; color: var(--mist); width: 42%; }
 .faq { display: grid; gap: 8px; margin-top: 14px; }
 .faq details { border: 1px solid var(--line); border-radius: 12px; background: rgba(27, 32, 38, 0.5); padding: 0 14px; }
 .faq summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: #fff; list-style-position: inside; }

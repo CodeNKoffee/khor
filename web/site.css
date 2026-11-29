@@ -41,7 +41,7 @@ kbd { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 
   border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--ink); }
 
 /* the small hint on the water */
-.hint { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
+.hint { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
   padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--muted); font-size: 13px; cursor: pointer;
   opacity: 0; animation: hint-in 1.2s 2.2s var(--ease) forwards, breathe 4s 3.4s ease-in-out infinite;
@@ -50,6 +50,16 @@ kbd { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 
 body.info-open .hint { opacity: 0 !important; pointer-events: none; animation: none; }
 @keyframes hint-in { to { opacity: 1; } }
 @keyframes breathe { 50% { opacity: 0.55; } }
+
+/* the always-there link bar along the bottom of the water */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 18px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); box-sizing: border-box; font-size: 12px; color: var(--muted);
+  background: linear-gradient(0deg, rgba(10, 16, 22, 0.55), rgba(10, 16, 22, 0)); opacity: 0; animation: hint-in 1.2s 2.6s var(--ease) forwards;
+  transition: opacity 500ms var(--ease); }
+.dock a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.dock a:hover, .dock a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; outline: none; }
+.dock-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+body.info-open .dock { opacity: 0 !important; pointer-events: none; animation: none; }
 
 /* the info layer: one screen, no scrolling */
 .info { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; box-sizing: border-box;
@@ -105,7 +115,9 @@ h1 em { font-style: normal; color: var(--sand); }
   .stats { gap: 20px; margin-top: 18px; }
   .lede { margin-top: 14px; }
   .secret { display: none; }
-  .hint { bottom: 18px; }
+  .hint { bottom: 96px; }
+  .dock { justify-content: center; text-align: center; }
+  .dock-links { justify-content: center; }
 }
 @media (max-height: 860px) and (min-width: 721px) {
   .proof li { padding: 10px 14px; }
@@ -116,8 +128,8 @@ h1 em { font-style: normal; color: var(--sand); }
 }
 @media (max-height: 700px) and (min-width: 721px) { .secret { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  canvas, .info, .info-inner > *, .hint { transition-duration: 1ms !important; animation: none !important; }
-  .hint { opacity: 1; }
+  canvas, .info, .info-inner > *, .hint, .dock { transition-duration: 1ms !important; animation: none !important; }
+  .hint, .dock { opacity: 1; }
 }
 /* More links: five equal tiles, the same width on every screen size. */
 .links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; }

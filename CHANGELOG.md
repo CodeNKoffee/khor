@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- Burj Khalifa light shows are now a gradient of the occasion's colours that rolls up the tower in soft waves, showing about two neighbouring colours at a time, instead of the whole tower flashing one colour after another. The Burj Al Arab's sail follows the same gradient.
+- More detail on the Burj Khalifa: setbacks that spiral round the three wings, bands at the service floors, stainless fins down each wing, lattice rings on the spire, a podium, and red aviation lights at night.
+
+### Added
+- The website names its author (Hatem Soliman) on every page and has a Questions and answers section, with structured data for search engines and AI answers.
+- A link bar along the bottom of the live demo (Install, FAQ, Privacy, Terms, UAE laws, Source, Visit Dubai), and a table of the UAE federal decree-laws Khor follows on the install page, in English and Arabic.
+
 ## [2.7.0] - 2026-11-29
 
 ### Added
