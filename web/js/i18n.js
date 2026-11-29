@@ -59,6 +59,21 @@ const AR = {
   'Dev tools': 'أدوات التطوير', 'What it reads': 'ما تقرؤه', 'Stay safe': 'ابقَ آمناً', 'Uninstall': 'إزالة التثبيت',
   'Trust and compliance': 'الثقة والامتثال', 'Install guide': 'دليل التثبيت', 'Install Khor on your Mac': 'ثبّت خور على جهازك',
 
+  // ----- link bar and UAE laws -----
+  'Khor <span lang="ar">خور</span> · by Hatem Soliman': 'خور · من صنع حاتم سليمان',
+  'FAQ': 'أسئلة شائعة', 'UAE laws': 'قوانين الإمارات',
+  'Visit Dubai ↗': 'زوروا دبي ↗',
+  'UAE laws Khor follows': 'قوانين الإمارات التي تلتزم بها خور',
+  'Law': 'القانون', 'What Khor does': 'ما تفعله خور',
+  'Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data': 'المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية',
+  'Khor collects no personal data and sends nothing over the internet. What it reads on your Mac stays on your Mac.': 'لا تجمع خور أي بيانات شخصية ولا ترسل شيئاً عبر الإنترنت. ما تقرؤه على جهازك يبقى على جهازك.',
+  'Federal Decree-Law No. 34 of 2021 on Combating Rumours and Cybercrimes': 'المرسوم بقانون اتحادي رقم 34 لسنة 2021 في شأن مكافحة الشائعات والجرائم الإلكترونية',
+  'No offensive content ships with Khor, and the Terms ask that any sound clips you add respect religions, the UAE, its symbols and other people.': 'لا تأتي خور بأي محتوى مسيء، وتطلب الشروط أن تحترم أي مقاطع صوتية تضيفها الأديان والإمارات ورموزها والآخرين.',
+  'Federal Decree-Law No. 38 of 2021 on Copyright and Neighbouring Rights': 'المرسوم بقانون اتحادي رقم 38 لسنة 2021 في شأن حقوق المؤلف والحقوق المجاورة',
+  'The scene, the خور wordmark and the icons are original work. Libraries are used under their licences (Three.js is MIT), and the built-in sounds are synthesised from scratch for Khor.': 'المشهد وشعار «خور» الكتابي والأيقونات أعمال أصلية. وتُستخدم المكتبات وفق تراخيصها (Three.js بترخيص MIT)، والأصوات المدمجة مركّبة من الصفر خصيصاً لخور.',
+  'Federal Decree-Law No. 36 of 2021 on Trademarks': 'المرسوم بقانون اتحادي رقم 36 لسنة 2021 في شأن العلامات التجارية',
+  'Khor uses no official logos, emblems or marks. Landmarks appear only as part of the skyline, and any official mark would appear only with written permission.': 'لا تستخدم خور أي شعارات أو رموز أو علامات رسمية. تظهر المعالم جزءاً من الأفق فقط، ولن يظهر أي شعار رسمي إلا بإذن كتابي.',
+  'Read the laws themselves on the official <a href="https://uaelegislation.gov.ae/" rel="noopener">UAE Legislation</a> portal.': 'اقرأ نصوص القوانين على البوابة الرسمية <a href="https://uaelegislation.gov.ae/" rel="noopener">للتشريعات الإماراتية</a>.',
   // ----- author and questions -----
   'Made by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>, free and open source.': 'من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>، مجانية ومفتوحة المصدر.',
   '<b>FAQ</b><span>Quick answers</span>': '<b>أسئلة شائعة</b><span>إجابات سريعة</span>',

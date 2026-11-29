@@ -9,6 +9,20 @@ function scaleUV(geo, su, sv) {
   return geo;
 }
 
+/** Joins simple geometries (position, normal, uv) into one, so many small parts cost a single draw call. */
+function mergeGeometries(list) {
+  const parts = list.map((g) => (g.index ? g.toNonIndexed() : g));
+  const out = new THREE.BufferGeometry();
+  for (const name of ['position', 'normal', 'uv']) {
+    const size = parts[0].attributes[name].itemSize;
+    const arr = new Float32Array(parts.reduce((n, g) => n + g.attributes[name].count * size, 0));
+    let o = 0;
+    for (const g of parts) { arr.set(g.attributes[name].array, o); o += g.attributes[name].array.length; }
+    out.setAttribute(name, new THREE.BufferAttribute(arr, size));
+  }
+  return out;
+}
+
 function twist(geo, turns) {
   const p = geo.attributes.position;
   geo.computeBoundingBox();
@@ -209,7 +223,7 @@ export function buildCity(scene) {
     tower(-2600 + r() * 1700, -3700 - r() * 1100, 26 + r() * 30, 22 + r() * 30, 40 + r() * 150, kinds[(r() * 3) | 0]);
   }
 
-  // --- Burj Khalifa: Y-shaped plan, spiralling setbacks, spire to 828 m ---
+  // --- Burj Khalifa: Y-shaped plan, setbacks that spiral round the three wings, spire to 828 m ---
   const burjMat = glass(9, '#8fa3ad', { metal: 0.75, rough: 0.12, density: 0.22, cols: 32, rows: 64 });
   const burj = new THREE.Group();
   burj.position.set(380, 0, -4600);
@@ -217,11 +231,15 @@ export function buildCity(scene) {
   const core = new THREE.Mesh(scaleUV(new THREE.CylinderGeometry(9, 15, 600, 6), 1.5, 3), burjMat);
   core.position.y = 300;
   burj.add(core);
+  const trim = []; // mechanical-floor bands and nose fins, merged into one mesh
+  const place = (geo, x, y, z, ry = 0) => trim.push(geo.rotateY(ry).translate(x, y, z));
+  const MECH = [42, 112, 178, 244, 306, 368, 424, 478, 528, 566]; // the darker service floors that ring the tower
   for (let w = 0; w < 3; w++) {
     const a = (w / 3) * Math.PI * 2;
     for (let k = 0; k < 9; k++) {
       const reach = 38 * (1 - k / 9.6);
-      const h = 585 * Math.pow((k + 1) / 9, 0.92) * (1 - w * 0.035);
+      // each wing steps back a third of a step after the one before, so the setbacks spiral upward
+      const h = 585 * Math.pow((k + 1 + (2 - w) / 3) / (9 + 2 / 3), 0.92);
       const wid = 17 * (1 - k * 0.045);
       const g = scaleUV(new THREE.BoxGeometry(reach, h, wid), reach / 38, h / 192);
       const m = new THREE.Mesh(g, burjMat);
@@ -231,6 +249,14 @@ export function buildCity(scene) {
       const cap = new THREE.Mesh(scaleUV(new THREE.CylinderGeometry(wid / 2, wid / 2, h, 16), 0.6, h / 192), burjMat);
       cap.position.set(Math.cos(a) * reach, h / 2, Math.sin(a) * reach);
       burj.add(cap);
+      for (const y of MECH) if (y < h - 4) { // a band round the wing's nose at each service floor
+        place(new THREE.CylinderGeometry(wid / 2 + 0.45, wid / 2 + 0.45, 2.6, 16, 1, true), Math.cos(a) * reach, y, Math.sin(a) * reach);
+      }
+      for (const side of [-1, 1]) { // vertical stainless fins down the nose, as on the real cladding
+        const fx = Math.cos(a) * reach + Math.cos(a + side * 1.1) * (wid / 2), fz = Math.sin(a) * reach + Math.sin(a + side * 1.1) * (wid / 2);
+        place(new THREE.BoxGeometry(0.7, h - 2, 1.4), fx, (h - 2) / 2, fz, -a);
+      }
+      if (k === 0) place(new THREE.BoxGeometry(reach * 2.1, 6, wid + 4), Math.cos(a) * reach / 2, 3, Math.sin(a) * reach / 2, -a); // podium plinth
     }
   }
   const spireSegs = [[585, 660, 7, 5], [660, 740, 5, 3], [740, 800, 3, 1.6], [800, 828, 1.6, 0.4]];
@@ -239,10 +265,53 @@ export function buildCity(scene) {
     s.position.y = (y0 + y1) / 2;
     burj.add(s);
   }
+  for (let y = 596; y < 790; y += 11) { // the spire's lattice rings, tighter as it narrows
+    const rr = y < 660 ? 7 - (y - 585) / 75 * 2 : y < 740 ? 5 - (y - 660) / 80 * 2 : 3 - (y - 740) / 60 * 1.4;
+    place(new THREE.TorusGeometry(rr + 0.5, 0.35, 4, 16).rotateX(Math.PI / 2), 0, y, 0);
+  }
+  place(new THREE.CylinderGeometry(9.5, 11, 8, 12), 0, 586, 0); // crown where the spire meets the tower
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0xaab4ba, metalness: 0.95, roughness: 0.3 });
+  burj.add(new THREE.Mesh(mergeGeometries(trim), trimMat));
   const beacon = new THREE.Mesh(new THREE.SphereGeometry(2.2, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(8, 0.2, 0.1) }));
   beacon.position.y = 829;
   burj.add(beacon);
+  const aviation = new THREE.Group(); // red obstruction lights at a few heights, blinking with the beacon
+  const redMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 0.15, 0.08) });
+  for (const [y, k] of [[244, 3], [424, 5], [585, 9]]) for (let w = 0; w < 3; w++) {
+    const a = (w / 3) * Math.PI * 2, reach = 38 * (1 - Math.min(8, k) / 9.6) + 8 * (1 - k * 0.045);
+    const l = new THREE.Mesh(new THREE.SphereGeometry(1.4, 6, 4), redMat);
+    l.position.set(Math.cos(a) * reach, y, Math.sin(a) * reach);
+    aviation.add(l);
+  }
+  burj.add(aviation);
   city.add(burj);
+
+  // The light show: a gradient of the occasion's colours that rolls up the tower in soft waves,
+  // like the real Burj's LED facade, instead of the whole tower flashing one colour after another.
+  const SHOW_MAX = 6;
+  const showU = {
+    uShow: { value: 0 }, uShowTime: { value: 0 }, uShowI: { value: 0 }, uShowN: { value: 2 },
+    uShowCols: { value: Array.from({ length: SHOW_MAX }, () => new THREE.Color()) },
+  };
+  burjMat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, showU);
+    shader.vertexShader = 'varying float vBurjH;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n  vBurjH = (modelMatrix * vec4(transformed, 1.0)).y;');
+    shader.fragmentShader = `varying float vBurjH;
+uniform float uShow, uShowTime, uShowI, uShowN;
+uniform vec3 uShowCols[${SHOW_MAX}];
+` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  if (uShow > 0.5) {
+    float h = clamp(vBurjH / 600.0, 0.0, 1.0);
+    // slide slowly along the palette, showing about two neighbouring colours at a time, never the whole rainbow
+    float x = abs(fract((h * 0.34 + uShowTime * 0.03) * 0.5) * 2.0 - 1.0) * (uShowN - 1.0);
+    int i = int(floor(x));
+    vec3 c = mix(uShowCols[i], uShowCols[min(i + 1, int(uShowN) - 1)], smoothstep(0.0, 1.0, fract(x)));
+    float wave = 0.5 + 0.5 * sin((h * 3.2 - uShowTime * 0.45) * 6.2831853);
+    totalEmissiveRadiance = c * uShowI * (0.35 + 0.65 * wave * wave);
+  }`);
+  };
+  burjMat.customProgramCacheKey = () => 'burj-led-show';
 
   // --- Emirates Towers: triangular pair ---
   const triMat = mats[3];
@@ -301,17 +370,25 @@ export function buildCity(scene) {
       for (const m of glowMaterials) m.emissiveIntensity = glow * 1.15;
       lightMat.opacity = glow;
       beacon.visible = night > 0.2 && (t % 1.6) < 0.25;
+      aviation.visible = night > 0.2 && ((t + 0.8) % 1.6) < 0.25;
       const showing = !!(show && show.length && night > 0.3);
       if (showing !== ledFacade) { // the whole facade lights up for a show, like the real Burj's LEDs
         ledFacade = showing;
         burjMat.emissiveMap = showing ? null : burjWindows;
         burjMat.needsUpdate = true;
       }
+      showU.uShow.value = showing ? 1 : 0;
       if (showing) {
-        const idx = Math.floor(t * 0.5) % show.length;
-        showColor.set(show[idx]).lerp(new THREE.Color(show[(idx + 1) % show.length]), (t * 0.5) % 1);
-        burjMat.emissive.copy(showColor);
-        burjMat.emissiveIntensity = glow * (0.55 + beat * 0.8);
+        const n = Math.min(SHOW_MAX, show.length);
+        for (let i = 0; i < n; i++) showU.uShowCols.value[i].set(show[i]);
+        if (n === 1) showU.uShowCols.value[1].set(show[0]);
+        showU.uShowN.value = Math.max(2, n);
+        showU.uShowTime.value = t;
+        showU.uShowI.value = glow * (1.1 + beat * 0.9);
+        // the Burj Al Arab's sail takes the colour at the middle of the gradient, so the two stay in step
+        const x = Math.abs((((0.17 + t * 0.03) * 0.5) % 1) * 2 - 1) * (Math.max(2, n) - 1);
+        const i = Math.floor(x), c = showU.uShowCols.value;
+        showColor.copy(c[i]).lerp(c[Math.min(i + 1, Math.max(2, n) - 1)], x - i);
         sailMat.emissive.copy(showColor);
         sailMat.emissiveIntensity = glow * 1.6;
       } else {
