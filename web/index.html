@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Hatem Soliman">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khor – Dubai Creek Live Wallpaper for Mac</title>
-<meta name="description" content="Khor – Dubai Creek Live Wallpaper: a free download that turns your Mac desktop into the Dubai skyline across the Gulf. Fish follow your cursor, the fountain dances to your music, and the sky follows Dubai's real sun.">
+<meta name="description" content="Khor – Dubai Creek Live Wallpaper, by Hatem Soliman: a free, open-source app that turns your Mac desktop into the Dubai skyline across the Gulf. Fish follow your cursor, the fountain dances to your music, and the sky follows Dubai's real sun.">
 <link rel="canonical" href="https://khor.hatemsoliman.dev/">
 <link rel="alternate" hreflang="en" href="https://khor.hatemsoliman.dev/">
 <link rel="alternate" hreflang="ar" href="https://khor.hatemsoliman.dev/?lang=ar">
@@ -30,19 +31,87 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Khor – Dubai Creek Live Wallpaper",
-  "alternateName": "خور",
-  "description": "A live 3D wallpaper for macOS: the Dubai skyline across clear Gulf water, with wildlife that reacts to your cursor, apps, music and dev tools.",
-  "applicationCategory": "DesktopEnhancementApplication",
-  "operatingSystem": "macOS 14.4 or later",
-  "url": "https://khor.hatemsoliman.dev/",
-  "image": "https://khor.hatemsoliman.dev/og.png",
-  "isAccessibleForFree": true,
-  "downloadUrl": "https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "Hatem Soliman", "url": "https://hatemsoliman.dev" }
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://khor.hatemsoliman.dev/#site",
+   "url": "https://khor.hatemsoliman.dev/",
+   "name": "Khor – Dubai Creek Live Wallpaper",
+   "alternateName": [
+    "Khor",
+    "خور"
+   ],
+   "inLanguage": [
+    "en",
+    "ar"
+   ],
+   "publisher": {
+    "@id": "https://hatemsoliman.dev/#hatem"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://khor.hatemsoliman.dev/#app",
+   "name": "Khor – Dubai Creek Live Wallpaper",
+   "alternateName": [
+    "Khor",
+    "خور",
+    "Khor for Mac"
+   ],
+   "description": "A free, open-source live 3D wallpaper for macOS by Hatem Soliman: the Dubai skyline across clear Gulf water, with fish and wildlife that react to your cursor, apps, music and dev tools.",
+   "applicationCategory": "DesktopEnhancementApplication",
+   "operatingSystem": "macOS 14.4 or later (Apple silicon)",
+   "softwareVersion": "2.7.0",
+   "url": "https://khor.hatemsoliman.dev/",
+   "image": "https://khor.hatemsoliman.dev/og.png",
+   "screenshot": "https://khor.hatemsoliman.dev/screenshot-wide.png",
+   "downloadUrl": "https://github.com/CodeNKoffee/khor/releases/latest/download/Khor.zip",
+   "installUrl": "https://khor.hatemsoliman.dev/install",
+   "codeRepository": "https://github.com/CodeNKoffee/khor",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "keywords": "Dubai live wallpaper, macOS live wallpaper, Dubai Creek, aquarium wallpaper, Three.js, menu bar app",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://hatemsoliman.dev/#hatem"
+   },
+   "creator": {
+    "@id": "https://hatemsoliman.dev/#hatem"
+   },
+   "sameAs": [
+    "https://github.com/CodeNKoffee/khor"
+   ],
+   "video": {
+    "@id": "https://khor.hatemsoliman.dev/#trailer"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://khor.hatemsoliman.dev/#trailer",
+   "name": "Khor – Dubai Creek Live Wallpaper trailer",
+   "description": "A 49-second tour of Khor, from dawn over Dubai to the skyline at night.",
+   "contentUrl": "https://khor.hatemsoliman.dev/trailer.mp4",
+   "thumbnailUrl": "https://khor.hatemsoliman.dev/og.png",
+   "uploadDate": "2026-11-29",
+   "duration": "PT49S"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://hatemsoliman.dev/#hatem",
+   "name": "Hatem Soliman",
+   "url": "https://hatemsoliman.dev/",
+   "jobTitle": "Full-stack and AI automation engineer",
+   "sameAs": [
+    "https://github.com/CodeNKoffee",
+    "https://www.linkedin.com/in/h4temsoliman"
+   ]
+  }
+ ]
 }
 </script>
 <link rel="stylesheet" href="./site.css">
@@ -70,6 +139,7 @@
     </div>
     <h1>Your desktop,<br><em>but it's Dubai.</em></h1>
     <p class="lede">The Gulf right under your icons, the skyline 4.5 km across the water, and fish that follow your cursor. It runs on your own Mac with no developer account and costs nothing.</p>
+    <p class="byline">Made by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>, free and open source.</p>
 
     <ul class="proof">
       <li><strong>Real sky.</strong> Day and night follow your Mac's clock, with the real moon phase.</li>
@@ -90,6 +160,7 @@
     <p class="secret">Try these on the water: <kbd>⌃</kbd><kbd>⌥</kbd><kbd>F</kbd> feed, <kbd>m</kbd> music, <kbd>1</kbd> done, <kbd>4</kbd> long error, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on/off, or just click.</p>
     <nav class="links" aria-label="More about Khor">
       <a href="./install.html"><b>Install guide</b><span>Step by step</span></a>
+      <a href="./install.html#faq"><b>FAQ</b><span>Quick answers</span></a>
       <a href="https://github.com/CodeNKoffee/khor/wiki"><b>Wiki</b><span>How it works</span></a>
       <a href="https://github.com/CodeNKoffee/khor"><b>Source code</b><span>Open, MIT</span></a>
       <a href="./privacy.html"><b>Privacy</b><span>Nothing collected</span></a>
