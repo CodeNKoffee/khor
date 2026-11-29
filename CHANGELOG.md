@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-11-30
+
 ### Changed
 - Burj Khalifa light shows are now a gradient of the occasion's colours that rolls up the tower in soft waves, showing about two neighbouring colours at a time, instead of the whole tower flashing one colour after another. The Burj Al Arab's sail follows the same gradient.
 - More detail on the Burj Khalifa: setbacks that spiral round the three wings, bands at the service floors, stainless fins down each wing, lattice rings on the spire, a podium, and red aviation lights at night.
@@ -136,7 +138,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/CodeNKoffee/khor/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/CodeNKoffee/khor/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/CodeNKoffee/khor/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/CodeNKoffee/khor/compare/v2.4.0...v2.5.0
