@@ -65,6 +65,14 @@ const AR = {
   'That was a taste.': 'هذه مجرد لمحة.',
   'The full tour, with the whole scene and its sound, plays the first time you open Khor on your Mac.': 'الجولة الكاملة، بمشهدها كله وأصواتها، تُعرض أول مرة تفتح فيها خور على جهاز ماك.',
   'Replay': 'إعادة',
+  // ----- desktop windows -----
+  'Privacy policy': 'سياسة الخصوصية', 'Terms of use': 'شروط الاستخدام',
+  'Source code': 'الشيفرة المصدرية', 'User guide': 'دليل المستخدم', 'Changelog': 'سجل التغييرات', 'Latest release': 'أحدث إصدار',
+  'Welcome to Khor': 'مرحباً بك في خور',
+  'Khor (<span lang="ar">خور</span>) is a free, open-source live wallpaper for Mac, made by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>.': 'خور (<span lang="ar">خور</span>) خلفية حيّة مجانية ومفتوحة المصدر لأجهزة ماك، من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>.',
+  'Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>F</kbd> to feed the fish.': 'اضغط <kbd>⌃</kbd><kbd>⌥</kbd><kbd>F</kbd> لإطعام الأسماك.',
+  '<kbd>m</kbd> music, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on or off.': '<kbd>m</kbd> موسيقى، <kbd>n</kbd> ليل، <kbd>t</kbd> المناسبات، <kbd>x</kbd> تشغيل الصوت أو إيقافه.',
+  "Nothing here is official: Khor isn't affiliated with any government entity.": 'لا شيء هنا رسمي: خور غير تابعة لأي جهة حكومية.',
   // ----- link bar and UAE laws -----
   'Khor <span lang="ar">خور</span> · by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>': 'خور · من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>',
   'FAQ': 'أسئلة شائعة', 'UAE laws': 'قوانين الإمارات',

@@ -8,6 +8,7 @@ const info = $('info'), hint = document.querySelector('.hint');
 const badgeWrap = document.querySelector('.badge-wrap'), badge = $('badge');
 const get = $('get'), getOpen = $('get-open'), download = $('download');
 const toast = $('toast');
+const win = $('win'), winTitle = $('win-title');
 const tv = $('tv'), tvVideo = $('tv-video'), tvEnd = $('tv-end'), tvOpen = $('tv-open');
 
 function setOpen(open) {
@@ -56,6 +57,23 @@ function setTv(open) {
     tvOpen.focus({ preventScroll: true });
   }
 }
+// Documents, Projects and Notes open a small window with real links and tips
+let winOpener = null;
+function setWin(open, icon) {
+  if (open === !win.hidden) return;
+  win.hidden = !open;
+  body.classList.toggle('tv-open', open || !tv.hidden);
+  if (open) {
+    winOpener = icon;
+    for (const pane of win.querySelectorAll('[data-pane]')) pane.hidden = pane.dataset.pane !== icon.dataset.win;
+    winTitle.textContent = icon.querySelector('span').textContent;
+    $('win-close').focus({ preventScroll: true });
+  } else winOpener?.focus({ preventScroll: true });
+}
+for (const icon of document.querySelectorAll('.ico[data-win]')) icon.addEventListener('click', () => setWin(true, icon));
+$('win-close').addEventListener('click', () => setWin(false));
+win.addEventListener('click', (e) => { if (e.target === win) setWin(false); });
+
 tvOpen.addEventListener('click', () => setTv(true));
 $('tv-close').addEventListener('click', () => setTv(false));
 tv.addEventListener('click', (e) => { if (e.target === tv) setTv(false); });
@@ -79,7 +97,7 @@ get.addEventListener('click', (e) => { if (e.target === get) setGet(false); });
 download.addEventListener('click', () => showToast(t('Downloading Khor.zip'), t('When it finishes, open it from Downloads and drag Khor into Applications.')));
 
 addEventListener('keydown', (e) => {
-  const dialog = !tv.hidden ? tv : !get.hidden ? get : null;
+  const dialog = !win.hidden ? win : !tv.hidden ? tv : !get.hidden ? get : null;
   if (e.key === 'Tab' && dialog) { // keep focus inside the open dialog
     const items = [...dialog.querySelectorAll('button, a, [tabindex="0"]')].filter((x) => x.offsetParent !== null);
     const first = items[0], last = items[items.length - 1];
@@ -90,6 +108,7 @@ addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   e.preventDefault();
   if (!toast.hidden) toast.hidden = true;
+  if (!win.hidden) { setWin(false); return; }
   if (!tv.hidden) { setTv(false); return; }
   if (!get.hidden) { setGet(false); return; }
   if (badgeWrap.classList.contains('open')) { setBadge(false); return; }
