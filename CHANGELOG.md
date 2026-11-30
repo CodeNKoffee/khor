@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- A line of browser-preview shortcuts ("Preview · click = food · 1 done · …") could appear along the bottom-left of the wallpaper, behind the Dock, when the cursor stayed still for the first second after launch. The app now tells the page it is running natively from the start, and the line is hidden the moment the app sends its first event.
+
 ### Added
 - The website's live demo now looks like a desktop: a column of icons (Documents, Projects, Notes) down the right side, and **Khor trailer.mp4**, which opens a Finder-style window playing a 16-second teaser of the intro (`web/trailer-preview.mp4`, about 1 MB, loaded only when clicked). It ends on a card pointing to the download, since the full intro, with the whole scene and its sound, plays the first time Khor opens on a Mac. In Arabic too.
 

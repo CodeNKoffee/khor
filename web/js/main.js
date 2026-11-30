@@ -227,7 +227,12 @@ function fireIftar(askForSound) {
 }
 
 window.desk = {
-  receive(type, data) { state.native = true; handlers[type]?.(data || {}); },
+  receive(type, data) {
+    state.native = true;
+    const hud = document.getElementById('hud'); // the browser preview's help line has no place in the app
+    if (hud) hud.style.display = 'none';
+    handlers[type]?.(data || {});
+  },
 };
 
 // ---------- theme and sky ----------
@@ -478,7 +483,7 @@ requestAnimationFrame(frame);
 
 // ---------- browser preview (no native app) ----------
 setTimeout(() => {
-  if (state.native || introMode) return;
+  if (state.native || window.DD_NATIVE || introMode) return;
   const hud = document.getElementById('hud') || document.createElement('div');
   if (!window.DD_SITE) hud.style.display = 'block';
   hud.innerHTML = 'Preview &middot; click = food &middot; 1 done &middot; 2 waiting &middot; 3 error &middot; 4 long error &middot; o success &middot; g commit &middot; i iftar cannon &middot; m music &middot; c call &middot; s sleep &middot; f Finder &middot; v code &middot; b chat &middot; k whale shark &middot; j falcon &middot; y flamingos &middot; w fireworks &middot; n night &middot; d day &middot; t special days &middot; x sound on/off';

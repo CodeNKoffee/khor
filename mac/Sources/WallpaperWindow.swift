@@ -45,6 +45,8 @@ final class WallpaperWindow: NSWindow, WKNavigationDelegate, WKScriptMessageHand
         cfg.setURLSchemeHandler(handler, forURLScheme: "desk")
         cfg.mediaTypesRequiringUserActionForPlayback = []
         let controller = WKUserContentController()
+        // tell the page it lives in the app from the first moment, so it never shows the browser preview's help line
+        controller.addUserScript(WKUserScript(source: "window.DD_NATIVE = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         cfg.userContentController = controller
         web = WKWebView(frame: NSRect(origin: .zero, size: screen.frame.size), configuration: cfg)
 
