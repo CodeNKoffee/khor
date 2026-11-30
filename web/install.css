@@ -97,11 +97,24 @@ th { color: #fff; font-weight: 500; }
 #laws { margin-top: 28px; scroll-margin-top: 80px; }
 .laws td:first-child { font-weight: 500; color: var(--mist); width: 42%; }
 .faq { display: grid; gap: 8px; margin-top: 14px; }
-.faq details { border: 1px solid var(--line); border-radius: 12px; background: rgba(27, 32, 38, 0.5); padding: 0 14px; }
-.faq summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: #fff; list-style-position: inside; }
+.faq details { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: rgba(27, 32, 38, 0.5); padding: 0 14px;
+  transition: border-color 250ms var(--ease), background-color 250ms var(--ease); }
+.faq details:hover { border-color: rgba(0, 166, 199, 0.45); }
+.faq details.expanded { border-color: rgba(0, 166, 199, 0.55); background: rgba(27, 32, 38, 0.8); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; padding: 12px 0; list-style: none;
+  font-weight: 500; color: #fff; transition: color 250ms var(--ease); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform 320ms var(--ease); }
+.faq details.expanded summary { color: var(--teal); }
+.faq details.expanded summary::after { transform: rotate(225deg); margin-top: 3px; }
 .faq summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
-.faq details[open] summary { color: var(--teal); }
 .faq details p { margin: 0 0 14px; color: var(--muted); }
+.faq.anim details p { opacity: 0; transform: translateY(-4px); transition: opacity 280ms var(--ease), transform 320ms var(--ease); }
+.faq.anim details.expanded p { opacity: 1; transform: none; transition-delay: 60ms; }
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after, .faq.anim details p { transition: none; }
+}
 
 /* Privacy and terms pages */
 .legal h2 { font-size: 21px; }

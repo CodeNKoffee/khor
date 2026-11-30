@@ -59,6 +59,12 @@ const AR = {
   'Dev tools': 'أدوات التطوير', 'What it reads': 'ما تقرؤه', 'Stay safe': 'ابقَ آمناً', 'Uninstall': 'إزالة التثبيت',
   'Trust and compliance': 'الثقة والامتثال', 'Install guide': 'دليل التثبيت', 'Install Khor on your Mac': 'ثبّت خور على جهازك',
 
+  // ----- desktop icons and the trailer window -----
+  'Documents': 'المستندات', 'Projects': 'المشاريع', 'Notes': 'ملاحظات',
+  'Khor trailer.mp4': 'عرض خور',
+  'That was a taste.': 'هذه مجرد لمحة.',
+  'The full tour, with the whole scene and its sound, plays the first time you open Khor on your Mac.': 'الجولة الكاملة، بمشهدها كله وأصواتها، تُعرض أول مرة تفتح فيها خور على جهاز ماك.',
+  'Replay': 'إعادة',
   // ----- link bar and UAE laws -----
   'Khor <span lang="ar">خور</span> · by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>': 'خور · من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>',
   'FAQ': 'أسئلة شائعة', 'UAE laws': 'قوانين الإمارات',
