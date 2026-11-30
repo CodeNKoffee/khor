@@ -169,6 +169,55 @@
   </div>
 </main>
 
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f5"/><stop offset="1" stop-color="#4f9fe0"/></linearGradient>
+  </defs>
+  <symbol id="i-folder" viewBox="0 0 64 52">
+    <path d="M4 8a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#3b86c7"/>
+    <rect x="4" y="16" width="56" height="32" rx="4" fill="url(#g-folder)"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 48 60">
+    <path d="M6 4a4 4 0 0 1 4-4h20l12 12v44a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#f2f4f6"/>
+    <path d="M30 0l12 12h-8a4 4 0 0 1-4-4z" fill="#c9d2d8"/>
+    <path d="M14 26h20M14 33h20M14 40h13" stroke="#9aa6af" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-video" viewBox="0 0 48 60">
+    <path d="M6 4a4 4 0 0 1 4-4h20l12 12v44a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#252b32"/>
+    <path d="M30 0l12 12h-8a4 4 0 0 1-4-4z" fill="#46515b"/>
+    <circle cx="24" cy="35" r="12" fill="#00a6c7"/>
+    <path d="M20.5 29.5v11l10-5.5z" fill="#fff"/>
+    <rect x="12" y="52" width="24" height="3" rx="1.5" fill="#d4147d"/>
+  </symbol>
+</svg>
+
+<div class="desk" data-no-food>
+  <div class="ico" aria-hidden="true"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Documents</span></div>
+  <div class="ico" aria-hidden="true"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Projects</span></div>
+  <button class="ico ico-play" id="tv-open" type="button" aria-haspopup="dialog" aria-controls="tv"><svg viewBox="0 0 48 60"><use href="#i-video"/></svg><span>Khor trailer.mp4</span></button>
+  <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Notes</span></div>
+</div>
+
+<div class="tv" id="tv" role="dialog" aria-modal="true" aria-label="Khor trailer" hidden data-no-food>
+  <div class="tv-win">
+    <div class="tv-bar">
+      <div class="tv-dots"><button type="button" id="tv-close" aria-label="Close"></button><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+      <span class="tv-title">Khor trailer.mp4</span>
+    </div>
+    <div class="tv-screen">
+      <video id="tv-video" playsinline preload="none" aria-label="A short preview of Khor"></video>
+      <div class="tv-end" id="tv-end" hidden>
+        <h2>That was a taste.</h2>
+        <p>The full tour, with the whole scene and its sound, plays the first time you open Khor on your Mac.</p>
+        <div class="cta-row">
+          <button class="cta" type="button" id="tv-get">Download for Mac</button>
+          <button class="ghost" type="button" id="tv-replay">Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <nav class="dock" aria-label="Site" data-no-food>
   <span class="dock-by">Khor <span lang="ar">خور</span> · by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a></span>
   <span class="dock-links">

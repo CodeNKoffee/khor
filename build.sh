@@ -18,7 +18,7 @@ swiftc -O -swift-version 5 -target arm64-apple-macos14.4 \
 cp mac/Info.plist "$APP/Contents/Info.plist"
 cp mac/AppIcon.icns mac/MenuIcon.png mac/MenuIcon@2x.png "$APP/Contents/Resources/"
 cp -R web "$APP/Contents/Resources/web"
-rm -f "$APP/Contents/Resources/web/trailer.mp4"   # the trailer is for the website, not the app
+rm -f "$APP/Contents/Resources/web/trailer.mp4" "$APP/Contents/Resources/web/trailer-preview.mp4"   # the trailer is for the website, not the app
 codesign --force --sign - "$APP"
 echo "Built $APP"
 

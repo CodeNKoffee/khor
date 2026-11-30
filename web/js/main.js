@@ -494,7 +494,7 @@ setTimeout(() => {
   const ids = ['auto', 'uae-national', 'nye', 'ramadan', 'eid-fitr', 'eid-adha', 'flag-day', 'sandstorm'];
   let ti = 0, streak = 0;
   addEventListener('keydown', (e) => {
-    if (document.body.classList.contains('info-open')) return;
+    if (document.body.classList.contains('info-open') || document.body.classList.contains('tv-open')) return;
     // feeding is a key combination, the same as the Mac app's, so it never collides with typing
     if (e.ctrlKey && e.altKey && !e.metaKey && e.code === 'KeyF') { e.preventDefault(); sfx.unlock(); handlers.click({ x: state.mouse.x, y: state.mouse.y }); play('feed'); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
