@@ -90,8 +90,8 @@ th { color: #fff; font-weight: 500; }
 .note { font-size: 14px; }
 .foot { width: min(1120px, 100%); margin: 40px auto 0; padding: 24px 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
-.foot nav a { color: var(--mist); text-decoration: none; font-size: 14px; font-weight: 500; }
-.foot nav a:hover { color: var(--teal); }
+.foot nav a { color: var(--mist); text-decoration: underline; text-decoration-color: rgba(201, 210, 216, 0.35); text-underline-offset: 4px; font-size: 14px; font-weight: 500; }
+.foot nav a:hover { color: var(--teal); text-decoration-color: currentColor; }
 .foot p { margin: 0; }
 .foot p a { color: var(--mist); }
 #laws { margin-top: 28px; scroll-margin-top: 80px; }
@@ -158,6 +158,8 @@ th { color: #fff; font-weight: 500; }
 .lang-switch button:focus-visible { outline: 2px solid #00a6c7; outline-offset: 2px; }
 [dir="rtl"] body { font-family: "Dubai", -apple-system, "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
 [dir="rtl"] kbd, [dir="rtl"] code, [dir="rtl"] pre { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .eyebrow, [dir="rtl"] h1, [dir="rtl"] h2 { letter-spacing: 0; text-transform: none; }
+.keys { display: inline-flex; gap: 3px; direction: ltr; unicode-bidi: isolate; vertical-align: baseline; }
 .lang-slot { margin-left: 14px; display: inline-flex; }
 [dir="rtl"] .lang-slot { margin-left: 0; margin-right: 14px; }
 .ar-notice { margin: 0 0 24px; padding: 14px 16px; border-radius: 12px; line-height: 1.8; background: rgba(0, 166, 199, 0.1);

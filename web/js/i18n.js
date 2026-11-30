@@ -60,7 +60,7 @@ const AR = {
   'Trust and compliance': 'الثقة والامتثال', 'Install guide': 'دليل التثبيت', 'Install Khor on your Mac': 'ثبّت خور على جهازك',
 
   // ----- link bar and UAE laws -----
-  'Khor <span lang="ar">خور</span> · by Hatem Soliman': 'خور · من صنع حاتم سليمان',
+  'Khor <span lang="ar">خور</span> · by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>': 'خور · من صنع <a href="https://hatemsoliman.dev" rel="author">حاتم سليمان</a>',
   'FAQ': 'أسئلة شائعة', 'UAE laws': 'قوانين الإمارات',
   'Visit Dubai ↗': 'زوروا دبي ↗',
   'UAE laws Khor follows': 'قوانين الإمارات التي تلتزم بها خور',
@@ -201,6 +201,28 @@ let lang = 'en';
 /** The Arabic for a string when the page is in Arabic, else the string itself. */
 export const t = (en) => (lang === 'ar' && AR[en]) || en;
 
+/** Wraps runs of adjacent <kbd> keys in one left-to-right group, so a combo reads ⌃ ⌥ F in Arabic too. */
+function groupKeys() {
+  const done = new Set();
+  for (const k of document.querySelectorAll('kbd')) {
+    if (done.has(k) || k.closest('.keys')) continue;
+    const run = [k], gaps = [];
+    let pending = [];
+    for (let n = k.nextSibling; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && !n.textContent.trim()) pending.push(n);
+      else if (n.nodeType === 1 && n.tagName === 'KBD') { run.push(n); gaps.push(...pending); pending = []; }
+      else break;
+    }
+    run.forEach((x) => done.add(x));
+    if (run.length < 2) continue;
+    const box = document.createElement('span');
+    box.className = 'keys';
+    k.before(box);
+    box.append(...run);
+    gaps.forEach((g) => g.remove());
+  }
+}
+
 function apply(next) {
   lang = next;
   const ar = lang === 'ar';
@@ -216,6 +238,7 @@ function apply(next) {
     const key = norm(el.innerHTML);
     if (AR[key]) { original.set(el, el.innerHTML); el.innerHTML = AR[key]; }
   }
+  if (ar) groupKeys();
   const page = document.body.dataset.legal;
   let notice = document.querySelector('.ar-notice');
   if (ar && page && LEGAL_NOTICE[page] && !notice) {
