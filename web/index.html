@@ -192,10 +192,10 @@
 </svg>
 
 <div class="desk" data-no-food>
-  <div class="ico" aria-hidden="true"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Documents</span></div>
-  <div class="ico" aria-hidden="true"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Projects</span></div>
+  <button class="ico" type="button" data-win="documents" aria-haspopup="dialog" aria-controls="win"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Documents</span></button>
+  <button class="ico" type="button" data-win="projects" aria-haspopup="dialog" aria-controls="win"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Projects</span></button>
   <button class="ico ico-play" id="tv-open" type="button" aria-haspopup="dialog" aria-controls="tv"><svg viewBox="0 0 48 60"><use href="#i-video"/></svg><span>Khor trailer.mp4</span></button>
-  <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Notes</span></div>
+  <button class="ico" type="button" data-win="notes" aria-haspopup="dialog" aria-controls="win"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Notes</span></button>
 </div>
 
 <div class="tv" id="tv" role="dialog" aria-modal="true" aria-label="Khor trailer" hidden data-no-food>
@@ -213,6 +213,38 @@
           <button class="cta" type="button" id="tv-get">Download for Mac</button>
           <button class="ghost" type="button" id="tv-replay">Replay</button>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="win tv" id="win" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden data-no-food>
+  <div class="tv-win">
+    <div class="tv-bar">
+      <div class="tv-dots"><button type="button" id="win-close" aria-label="Close"></button><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+      <span class="tv-title" id="win-title"></span>
+    </div>
+    <div class="win-body">
+      <div class="rows" data-pane="documents" hidden>
+        <a class="row" href="./install.html"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Install guide</span></a>
+        <a class="row" href="./install.html#faq"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Questions and answers</span></a>
+        <a class="row" href="./install.html#laws"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>UAE laws</span></a>
+        <a class="row" href="./privacy.html"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Privacy policy</span></a>
+        <a class="row" href="./terms.html"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Terms of use</span></a>
+      </div>
+      <div class="rows" data-pane="projects" hidden>
+        <a class="row" href="https://github.com/CodeNKoffee/khor" rel="noopener"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Source code</span></a>
+        <a class="row" href="https://github.com/CodeNKoffee/khor/wiki" rel="noopener"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>User guide</span></a>
+        <a class="row" href="https://github.com/CodeNKoffee/khor/blob/main/CHANGELOG.md" rel="noopener"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Changelog</span></a>
+        <a class="row" href="https://github.com/CodeNKoffee/khor/releases/latest" rel="noopener"><svg class="fold" viewBox="0 0 64 52"><use href="#i-folder"/></svg><span>Latest release</span></a>
+        <a class="row" href="https://github.com/CodeNKoffee/khor/issues/new?template=bug_report.md" rel="noopener"><svg viewBox="0 0 48 60"><use href="#i-doc"/></svg><span>Report a bug</span></a>
+      </div>
+      <div class="note" data-pane="notes" hidden>
+        <h2>Welcome to Khor</h2>
+        <p>Khor (<span lang="ar">خور</span>) is a free, open-source live wallpaper for Mac, made by <a href="https://hatemsoliman.dev" rel="author">Hatem Soliman</a>.</p>
+        <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>F</kbd> to feed the fish.</p>
+        <p><kbd>m</kbd> music, <kbd>n</kbd> night, <kbd>t</kbd> special days, <kbd>x</kbd> sound on or off.</p>
+        <p>Nothing here is official: Khor isn't affiliated with any government entity.</p>
       </div>
     </div>
   </div>

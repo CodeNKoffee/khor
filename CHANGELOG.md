@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - The website's live demo now looks like a desktop: a column of icons (Documents, Projects, Notes) down the right side, and **Khor trailer.mp4**, which opens a Finder-style window playing a 16-second teaser of the intro (`web/trailer-preview.mp4`, about 1 MB, loaded only when clicked). It ends on a card pointing to the download, since the full intro, with the whole scene and its sound, plays the first time Khor opens on a Mac. In Arabic too.
+- Documents, Projects and Notes on that desktop open their own small windows: the install guide, FAQ, UAE laws, privacy and terms; the source, wiki, changelog, latest release and bug reports; and a note with the feeding shortcut and the other keys.
 
 ### Changed
 - The install page's questions and answers open and close smoothly, with a turning chevron and the answer fading in (and plain `<details>` without JavaScript or with reduced motion).
