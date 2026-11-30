@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [2.8.1] - 2026-11-30
+## [2.8.1] - 2026-12-01
 
 ### Fixed
 - A line of browser-preview shortcuts ("Preview · click = food · 1 done · …") could appear along the bottom-left of the wallpaper, behind the Dock, when the cursor stayed still for the first second after launch. The app now tells the page it is running natively from the start, and the line is hidden the moment the app sends its first event.
