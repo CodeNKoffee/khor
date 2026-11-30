@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-11-30
+
 ### Fixed
 - A line of browser-preview shortcuts ("Preview · click = food · 1 done · …") could appear along the bottom-left of the wallpaper, behind the Dock, when the cursor stayed still for the first second after launch. The app now tells the page it is running natively from the start, and the line is hidden the moment the app sends its first event.
 
@@ -148,7 +150,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.8.0...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.8.1...HEAD
+[2.8.1]: https://github.com/CodeNKoffee/khor/compare/v2.8.0...v2.8.1
 [2.8.0]: https://github.com/CodeNKoffee/khor/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/CodeNKoffee/khor/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/CodeNKoffee/khor/compare/v2.5.0...v2.6.0
