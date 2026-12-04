@@ -12,7 +12,7 @@ The same steps, with copy buttons, are at [khor.hatemsoliman.dev/install](https:
 - **Two permission prompts at most:**
   - **System Audio Recording**, for beat sync. Turn it off with **Beat sync with music** in the menu.
   - **Open at login**, only if you ask for it.
-- **Nothing leaves your Mac.** No account, no analytics, no network calls. The only listener is `127.0.0.1:47823`, and it refuses requests from web pages.
+- **Your cursor, app and audio data never leave your Mac.** No account, no analytics. Its only network use is a weather check, at launch and every 20 minutes, that asks Open-Meteo for Dubai's weather using Dubai's coordinates (Open-Meteo can see your IP address); switch it off with **Live Dubai weather** in the menu. The only listener is `127.0.0.1:47823`, and it refuses requests from web pages.
 
 ## What the hook installer changes
 

@@ -29,7 +29,7 @@ It uses long-standing public APIs: a desktop-level window, WebKit and a Core Aud
 
 Open it like any app: **Launchpad**, **Spotlight** (⌘ Space, type "Khor") or the **Applications** folder. It has no Dock icon because it lives in the menu bar. Choose **Open at login** in the Khor menu to start it with your Mac.
 
-## Why does Khor follow my Mac's clock and not Dubai's?
+## Does Khor use Dubai time or my Mac's time?
 
-So the scene matches your day: evening on your Mac is evening over the creek. The sun and moon are placed as they would be over Dubai at that time.
+Dubai time. Khor places the sun and moon as they really are over Dubai right now, so if it's night in Dubai it's night on your desktop, wherever you are. The weather is Dubai's too (clouds, rain, fog, dust), fetched from Open-Meteo. Turn that off with **Live Dubai weather** in the menu and you get a clear sky.
 

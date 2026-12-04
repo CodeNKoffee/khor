@@ -2,13 +2,14 @@
 
 ## Sky
 
-- Day and night follow your Mac's own clock: 8 pm on your Mac is 8 pm over the creek, wherever you are. The sun is then placed as it would be over Dubai at that time, with the camera looking south-east across the Gulf.
+- Day and night follow real Dubai time (UTC+4), regardless of your Mac's time zone. The sun and moon are placed as they really are over Dubai, with the camera looking south-east across the Gulf.
+- Dubai's weather is live: cloud cover, rain, fog and real dust storms (from Open-Meteo, switch off with **Live Dubai weather** in the menu).
 - Twilight brings an amber-to-violet afterglow and the city lights come on window by window.
 - The moon's phase follows the Hijri (Umm al-Qura) calendar, so Ramadan starts with a thin crescent.
 
 ## Special days
 
-Khor is about the UAE, so these are the UAE's national days and the Islamic days it observes. Dates follow your Mac's calendar.
+Khor is about the UAE, so these are the UAE's national days and the Islamic days it observes. Dates follow the Dubai calendar.
 
 | Day | Effect |
 |---|---|

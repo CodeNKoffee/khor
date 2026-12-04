@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-04
+
+### Changed
+- **Dubai time, not your Mac's.** Day, night, the sun, the moon, special days and Ramadan now follow real Dubai time (UTC+4), regardless of your Mac's time zone.
+- **Live Dubai weather.** Clouds dim the sun, rain falls, fog thickens the air and real dust storms blow in, from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). The requests carry only Dubai's fixed coordinates, never yours, though Open-Meteo can see your IP address. It is Khor's only network traffic (forecast and air quality, at launch and every 20 minutes) and can be switched off with **Live Dubai weather** in the menu. The old made-up summer sandstorms are gone: dust now comes from real air-quality readings.
+- Privacy page, FAQ, README and wiki updated to say so, in English and Arabic.
+
+### Fixed
+- The website on phones is lighter: no bloom, 1x pixels, half the frame rate (a quarter while the story page is open), paused when the tab is hidden.
+- Touch screens no longer see keyboard hints (Esc, ⌃⌥F and the key list): they get plain icons instead.
+
 ## [2.8.1] - 2026-12-01
 
 ### Fixed

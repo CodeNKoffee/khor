@@ -79,6 +79,8 @@ export class Effects {
     this.fountainLevel = 0;
     this.sand = 0;
     this.sandTarget = 0;
+    this.rain = 0; this.rainTarget = 0;
+    this.drops = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), s: 0.7 + Math.random() * 0.6 }));
     this.sandBurstUntil = -1;
     this.dust = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), s: 0.4 + Math.random(), l: 20 + Math.random() * 90 }));
     this.overlayClear = true;
@@ -227,17 +229,32 @@ export class Effects {
     // sandstorm: haze plus streaks of blown dust drawn over the image
     const target = Math.max(this.sandTarget, t < this.sandBurstUntil ? 1 : 0);
     this.sand += (target - this.sand) * Math.min(1, dt * 0.6);
+    this.rain += (this.rainTarget - this.rain) * Math.min(1, dt * 0.5);
     this.drawDust(dt);
   }
 
   drawDust(dt) {
     const g = this.octx, W = this.overlay.width, H = this.overlay.height;
-    if (this.sand < 0.01) {
+    if (this.sand < 0.01 && this.rain < 0.02) {
       if (!this.overlayClear) { g.clearRect(0, 0, W, H); this.overlayClear = true; }
       return;
     }
     this.overlayClear = false;
     g.clearRect(0, 0, W, H);
+    if (this.rain >= 0.02) {
+      g.strokeStyle = `rgba(200,215,225,${0.35 * this.rain})`;
+      g.lineWidth = 1;
+      g.beginPath();
+      const n = Math.ceil(this.drops.length * this.rain);
+      for (let i = 0; i < n; i++) {
+        const d = this.drops[i];
+        d.y += dt * 1.6 * d.s; d.x -= dt * 0.18 * d.s;
+        if (d.y > 1.05) { d.y = -0.05; d.x = Math.random() * 1.1; }
+        g.moveTo(d.x * W, d.y * H); g.lineTo(d.x * W + 5, d.y * H - 16 * d.s);
+      }
+      g.stroke();
+    }
+    if (this.sand < 0.01) return;
     g.fillStyle = `rgba(196,150,96,${0.22 * this.sand})`;
     g.fillRect(0, 0, W, H);
     g.lineCap = 'round';

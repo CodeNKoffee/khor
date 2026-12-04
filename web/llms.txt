@@ -7,7 +7,7 @@
 - Control-Option-F drops food at the cursor (desktop clicks can too, if you turn that on). Moods change with the app in front: calm for coding, busy for chat, quiet during calls, a fountain show when music plays.
 - Claude Code hooks: a victory moment when a task finishes, a nudge when it needs you, and an escalating error streak that ends in a sandstorm.
 - Real moon phases from the Hijri calendar; the UAE's national and Islamic special days; summer sandstorms.
-- Runs locally. No account, no analytics, no network calls. Built with Swift (AppKit, WebKit, Core Audio) and Three.js.
+- Runs locally. No account, no analytics. Its only network use is a weather check, at launch and every 20 minutes, that fetches Dubai's current weather (Open-Meteo) by Dubai's coordinates and can be switched off. Built with Swift (AppKit, WebKit, Core Audio) and Three.js.
 
 ## Links
 
@@ -28,5 +28,5 @@
 - Is it free? Yes: no account, ads or purchases; MIT-licensed.
 - Requirements: a Mac with Apple silicon on macOS 14.4 or later.
 - Why does macOS warn about the developer? Khor isn't in Apple's paid developer programme; approve it once with Open Anyway in System Settings → Privacy & Security. Releases are built by GitHub with a checksum and build attestation.
-- Data: none collected; it makes no network calls.
+- Data: none collected. Its only network use is a weather check (forecast and air quality, at launch and every 20 minutes) for Dubai's weather from Open-Meteo, using Dubai's fixed coordinates, and it can be switched off in the menu.
 - Not to be confused with other apps named KHOR or Kohr (fitness or HR apps); this Khor is the Dubai Creek live wallpaper for Mac.
