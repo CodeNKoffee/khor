@@ -46,7 +46,7 @@ const TITLES = [
   [6.2, 10.4, 'Dubai Creek, live on your desktop', 'خور دبي، مباشرةً على سطح مكتبك', 'The Gulf behind your icons, the skyline across the water'],
   [11.4, 17.6, 'Fish that come when you feed them', 'أسماك تأتي حين تُطعمها', 'Press ⌃⌥F wherever your cursor is'],
   [18.8, 27.6, 'Flamingos, falcons and the odd whale shark', 'فلامنغو وصقور، وقرش حوت بين حين وآخر', 'Gulf species, all of them, at their real sizes'],
-  [28.8, 32.8, 'The real sun and moon over Dubai', 'شمس دبي وقمرها كما هما', 'Day and night follow your Mac’s clock'],
+  [28.8, 32.8, 'The real sun and moon over Dubai', 'شمس دبي وقمرها كما هما', 'Real Dubai time and today’s Dubai weather'],
   [33.8, 40, 'Lit up for the UAE’s own days', 'تتلألأ في مناسبات الإمارات', 'National Day, Ramadan, the two Eids and more'],
 ];
 

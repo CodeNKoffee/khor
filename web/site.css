@@ -40,6 +40,15 @@ h1 em { text-shadow: 0 0 40px rgba(0, 166, 199, 0.25); }
 kbd { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 4px 7px; border-radius: 6px;
   border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--ink); }
 
+/* touch screens have no keyboard: swap key caps for plain glyphs and hide keyboard-only tips */
+@media (hover: none), (pointer: coarse) {
+  .kbd-only { display: none; }
+  .hint kbd, #back kbd { font-size: 0; padding: 0; border: 0; background: none; }
+  .hint kbd::before { content: "ⓘ"; font-size: 15px; }
+  #back kbd::before { content: "←"; font-size: 15px; }
+  #back kbd { margin-inline-end: 6px; }
+}
+
 /* the small hint on the water */
 .hint { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
   padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass);

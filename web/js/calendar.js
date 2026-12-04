@@ -112,14 +112,3 @@ export function themeFor(date) {
   }
   return 'none';
 }
-
-/** Summer shamal: some hours in June-August get a dusty sandstorm. Deterministic per hour. */
-export function sandstormAmount(date) {
-  const g = dubaiDate(date);
-  if (g.m < 6 || g.m > 8) return 0;
-  let s = ((g.y * 400 + g.m * 32 + g.d) * 24 + g.h) >>> 0;
-  s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0;
-  s = Math.imul(s ^ (s >>> 13), 3266489909) >>> 0;
-  const r = ((s ^ (s >>> 16)) >>> 0) / 4294967296;
-  return r < 0.1 ? 0.55 + r * 4 : 0;
-}

@@ -7,7 +7,8 @@ import { Effects } from './fx.js';
 import { createPost } from './post.js';
 import { UW, underwater } from './underwater.js';
 import { waterNormals, sand, moonTexture, drawMoon } from './textures.js';
-import { sunPosition, moonPosition, themeFor, THEMES, sandstormAmount } from './calendar.js';
+import { sunPosition, moonPosition, themeFor, THEMES } from './calendar.js';
+import { weather, startWeather, stopWeather } from './weather.js';
 import { sfx } from './sound.js';
 
 // ---------- renderer ----------
@@ -17,6 +18,8 @@ const overlay = document.createElement('canvas');
 overlay.id = 'dust';
 document.body.appendChild(overlay);
 
+// Phones and tablets on the website get a lighter scene: no bloom, 1x pixels, half the frame rate.
+const lite = !!window.DD_SITE && matchMedia('(max-width: 720px), (pointer: coarse)').matches;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.5;
@@ -178,6 +181,7 @@ const handlers = {
   audio(d) { const a = state.audio; a.bass = d.bass; a.level = d.level; a.at = t; if (d.level > 0.002) a.realAt = t; },
   moodOverride(d) { state.moodOverride = d.mood && d.mood !== 'auto' ? d.mood : null; },
   summon(d) { summon(d.what); },
+  weather(d) { if (d.on) startWeather(); else { stopWeather(); refreshTheme(); } },
   dev(d) {
     if (d.kind === 'done') { setDev('done', 7); life.celebrate(t); }
     else if (d.kind === 'waiting') setDev('waiting', 9);
@@ -237,25 +241,24 @@ window.desk = {
 
 // ---------- theme and sky ----------
 const params = new URLSearchParams(location.search);
-// Day and night follow this Mac's own clock: 8 pm here is 8 pm over the creek, wherever you are.
-// The sun and moon are then placed as they would be over Dubai at that local time.
+// Everything follows real Dubai: the sun, moon, special days and prayer-month calendar are computed for
+// Dubai at the real moment, whatever this Mac's clock or time zone says. Weather comes from Open-Meteo.
+const DUBAI_MS = 4 * 3600000; // UTC+4, no daylight saving
 function now() {
-  const d = new Date();
-  const local = d.getTime() - d.getTimezoneOffset() * 60000; // this Mac's wall-clock time, as if it were UTC
-  const tp = params.get('time'); // preview: ?time=21:30
+  const tp = params.get('time'); // preview: ?time=21:30 is 9:30 pm in Dubai
   if (tp || state.clock !== null) {
     const [h, m] = tp ? tp.split(':').map(Number) : [0, state.clock];
-    const day = Math.floor(local / 86400000) * 86400000;
-    return new Date(day + (h * 60 + (m || 0)) * 60000 - 4 * 3600000);
+    const day = Math.floor((Date.now() + DUBAI_MS) / 86400000) * 86400000;
+    return new Date(day + (h * 60 + (m || 0)) * 60000 - DUBAI_MS);
   }
-  return new Date(local - 4 * 3600000); // the moment when Dubai's clock shows the same time (UTC+4)
+  return new Date();
 }
 if (params.get('theme')) state.override = params.get('theme');
 
 function refreshTheme() {
   state.themeId = state.override || themeFor(now());
   boats.setLanterns(!!THEMES[state.themeId]?.lanterns);
-  fx.sandTarget = Math.max(fx.sandTarget === 1 ? 1 : 0, sandstormAmount(now()));
+  fx.sandTarget = Math.max(fx.sandTarget === 1 ? 1 : 0, weather.dust);
 }
 refreshTheme();
 setInterval(refreshTheme, 30000);
@@ -266,9 +269,11 @@ const toDir = (alt, az, out) => {
   const rel = az - VIEW_AZ;
   return out.set(Math.sin(rel) * Math.cos(alt), Math.sin(alt), -Math.cos(rel) * Math.cos(alt));
 };
-const hazeDay = new THREE.Color(0xc3ccce), hazeGold = new THREE.Color(0xdcae86), hazeNight = new THREE.Color(0x1d2330), hazeSand = new THREE.Color(0xb98d5c);
+const hazeDay = new THREE.Color(0xc3ccce), hazeGold = new THREE.Color(0xdcae86), hazeNight = new THREE.Color(0x1d2330), hazeSand = new THREE.Color(0xb98d5c), hazeCloud = new THREE.Color(0x9aa3a8);
 const tmpC = new THREE.Color();
 
+// weather eased towards the live reading so a new forecast never pops
+const wx = { cloud: 0, fog: 0, rain: 0 };
 let prevSunDeg = null;
 function updateSky() {
   const date = now();
@@ -297,7 +302,11 @@ function updateSky() {
   nightDome.material.uniforms.sunDir.value.copy(sunDir);
 
   skyU.sunPosition.value.copy(sunDir);
-  skyU.turbidity.value = 7.5 + fx.sand * 10;
+  const ease = 0.02;
+  wx.cloud += (weather.cloud - wx.cloud) * ease; wx.fog += (weather.fog - wx.fog) * ease; wx.rain += (weather.rain - wx.rain) * ease;
+  fx.rainTarget = wx.rain;
+  const grey = Math.max(wx.cloud * 0.55, wx.rain * 0.8, wx.fog);
+  skyU.turbidity.value = 7.5 + fx.sand * 10 + wx.cloud * 6 + wx.fog * 8;
   envSky.material.uniforms.sunPosition.value.copy(sunDir);
   envSky.material.uniforms.turbidity.value = skyU.turbidity.value;
   nightDome.material.uniforms.night.value = env.night;
@@ -306,7 +315,7 @@ function updateSky() {
   sun.position.copy(sunDir).multiplyScalar(1000);
   const warm = THREE.MathUtils.clamp(1 - deg / 25, 0, 1);
   sun.color.setRGB(1, 0.96 - warm * 0.3, 0.9 - warm * 0.55);
-  sun.intensity = 3.2 * env.sunUp * (1 - fx.sand * 0.6);
+  sun.intensity = 3.2 * env.sunUp * (1 - fx.sand * 0.6) * (1 - grey * 0.65);
   hemi.intensity = 0.06 + 0.5 * env.day;
   hemi.color.setRGB(0.72, 0.82, 0.92).lerp(new THREE.Color(0.2, 0.25, 0.4), env.night);
 
@@ -328,8 +337,9 @@ function updateSky() {
 
   // coastal haze colour follows the light
   tmpC.copy(hazeDay).lerp(hazeGold, env.golden * 0.8).lerp(hazeNight, env.night).lerp(hazeSand, fx.sand);
+  tmpC.lerp(hazeCloud.clone().multiplyScalar(0.35 + 0.65 * env.day), grey * 0.7);
   scene.fog.color.copy(tmpC);
-  scene.fog.density = 0.00016 + fx.sand * 0.0011;
+  scene.fog.density = 0.00016 + fx.sand * 0.0011 + wx.fog * 0.0012 + wx.rain * 0.00025;
   renderer.toneMappingExposure = THREE.MathUtils.lerp(1.1, 0.34, env.day) * (1 - fx.sand * 0.15);
 
   // refresh the reflection environment when the light has meaningfully changed
@@ -418,7 +428,8 @@ let waitingBubbles = 0;
 function frame(ms) {
   requestAnimationFrame(frame);
   if (state.paused || !state.visible || state.manual) { last = ms; return; }
-  const minDt = 1000 / (state.battery ? 30 : 60);
+  const behindText = document.body.classList.contains('info-open'); // the story page covers the water: ease off
+  const minDt = 1000 / (lite ? (behindText ? 15 : 30) : state.battery ? 30 : 60);
   if (ms - last < minDt - 2) return;
   const dt = Math.min((ms - last) / 1000, 0.1);
   last = ms;
@@ -468,16 +479,18 @@ function step(dt) {
 const fixedSize = (params.get('size') || '').match(/^(\d+)x(\d+)$/); // the trailer renders at an exact size
 function resize() {
   const w = fixedSize ? +fixedSize[1] : innerWidth, h = fixedSize ? +fixedSize[2] : innerHeight;
-  const pr = fixedSize ? 1 : Math.min(devicePixelRatio, state.battery ? 1 : 1.5);
+  const pr = fixedSize || lite ? 1 : Math.min(devicePixelRatio, state.battery ? 1 : 1.5);
   renderer.setPixelRatio(pr);
   renderer.setSize(w, h, false);
   post.setSize(w, h, pr);
-  sea.setSize(w * pr * 0.5, h * pr * 0.5);
+  sea.setSize(w * pr * (lite ? 0.35 : 0.5), h * pr * (lite ? 0.35 : 0.5));
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   overlay.width = w; overlay.height = h;
 }
 addEventListener('resize', resize);
+if (lite) post.bloom.enabled = false;
+addEventListener('visibilitychange', () => { if (window.DD_SITE) state.visible = !document.hidden; });
 resize();
 requestAnimationFrame(frame);
 

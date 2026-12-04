@@ -28,6 +28,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         set { UserDefaults.standard.set(newValue, forKey: "feedOnClick") }
     }
     private var hotKey: EventHotKeyRef?
+    /// Real Dubai weather from Open-Meteo. The only network request Khor makes; it can be switched off.
+    private var liveWeather: Bool {
+        get { UserDefaults.standard.object(forKey: "liveWeather") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "liveWeather") }
+    }
+
     private var beatSync: Bool {
         get { UserDefaults.standard.object(forKey: "beatSync") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "beatSync") }
@@ -125,6 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             self?.watch.resendAll()
             if let mood = self?.moodOverride { self?.broadcast("moodOverride", ["mood": mood]) }
+            if let on = self?.liveWeather { self?.broadcast("weather", ["on": on]) }
         }
     }
 
@@ -337,6 +344,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let beat = item("Beat sync with music", #selector(toggleBeat))
         beat.state = beatSync ? .on : .off
         menu.addItem(beat)
+        let wx = item("Live Dubai weather", #selector(toggleWeather))
+        wx.state = liveWeather ? .on : .off
+        menu.addItem(wx)
 
         let longMenu = NSMenu()
         for n in 2...6 {
@@ -405,6 +415,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         updateTap()
     }
     @objc private func toggleMute() { sounds.muted.toggle() }
+    @objc private func toggleWeather() {
+        liveWeather.toggle()
+        broadcast("weather", ["on": liveWeather])
+    }
     @objc private func toggleBeat() {
         beatSync.toggle()
         updateTap()
@@ -425,6 +439,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
     @objc private func openSounds() { NSWorkspace.shared.open(SoundBoard.folder) }
-    @objc private func reloadScene() { windows.forEach { $0.reload() } }
+    @objc private func reloadScene() {
+        windows.forEach { $0.reload() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            if let on = self?.liveWeather { self?.broadcast("weather", ["on": on]) }
+        }
+    }
     @objc private func quit() { NSApp.terminate(nil) }
 }

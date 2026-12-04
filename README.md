@@ -107,7 +107,7 @@ When the desktop is fully covered, or you pause it from the menu, rendering stop
 
 ## Your privacy
 
-- No account, no analytics, no network calls.
+- No account, no analytics. One network request: Dubai's real weather from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), sent with Dubai's coordinates, never yours. Switch it off with **Live Dubai weather** in the menu.
 - It never reads keystrokes. It reads the cursor position, the bundle ID and name of the app in front, whether the microphone is in use, and how long since your last input.
 - **System audio:** after you allow System Audio Recording, Khor measures loudness and bass about 30 times a second while it runs. Nothing is recorded or stored. Pausing the scene stops the audio tap.
 - **zsh hook:** it sends only `error` or `success`, never the command you ran.
@@ -151,7 +151,7 @@ On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new s
 ## Install safely and uninstall
 
 - **Official downloads only:** get Khor from the site or this repository's Releases, and verify it with the attestation if you like. Never run a `Khor.app` someone sends you by message or email.
-- **No special access:** Khor never asks for your password and makes no network calls. macOS may ask for your password once, when you click Open Anyway. After that, Khor asks at most for System Audio Recording, and for Open at login if you choose it.
+- **No special access:** Khor never asks for your password and makes one network request, for Dubai's weather, which you can switch off. macOS may ask for your password once, when you click Open Anyway. After that, Khor asks at most for System Audio Recording, and for Open at login if you choose it.
 - **Clean removal:** `./hooks/uninstall.sh` takes everything out, including the hooks, and backs up each file it edits first.
 
 The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).

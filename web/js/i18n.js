@@ -29,7 +29,7 @@ const AR = {
   "Your desktop,<br><em>but it's Dubai.</em>": 'سطح مكتبك،<br><em>لكنه دبي.</em>',
   'The Gulf right under your icons, the skyline 4.5 km across the water, and fish that follow your cursor. It runs on your own Mac with no developer account and costs nothing.':
     'الخليج تحت أيقوناتك مباشرةً، والأفق على بُعد 4.5 كم عبر الماء، وأسماك تتبع المؤشر. تعمل على جهازك دون حساب مطوّر، ومجاناً تماماً.',
-  "<strong>Real sky.</strong> Day and night follow your Mac's clock, with the real moon phase.": '<strong>سماء حقيقية.</strong> الليل والنهار يتبعان ساعة جهازك، مع طور القمر الحقيقي.',
+  "<strong>Real sky.</strong> Day and night follow real Dubai time, with the real moon phase and the day\'s weather.": '<strong>سماء حقيقية.</strong> الليل والنهار يتبعان توقيت دبي الحقيقي، مع طور القمر الحقيقي وطقس اليوم.',
   '<strong>It notices you.</strong> Cursor, clicks, apps, music, calls: the scene reacts to each.': '<strong>تلاحظك.</strong> المؤشر والنقرات والتطبيقات والموسيقى والمكالمات: يتفاعل المشهد مع كلٍّ منها.',
   '<strong>It celebrates.</strong> National Day, Flag Day, Ramadan, both Eids and New Year light it up.': '<strong>تحتفل.</strong> اليوم الوطني ويوم العلم ورمضان والعيدان ورأس السنة تضيئها.',
   '828 m': '828 م', 'Burj, true scale': 'برج خليفة بمقياسه الحقيقي', 'accounts or fees': 'حسابات أو رسوم', 'UAE occasions': 'مناسبات إماراتية',
@@ -80,7 +80,7 @@ const AR = {
   'UAE laws Khor follows': 'قوانين الإمارات التي تلتزم بها خور',
   'Law': 'القانون', 'What Khor does': 'ما تفعله خور',
   'Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data': 'المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية',
-  'Khor collects no personal data and sends nothing over the internet. What it reads on your Mac stays on your Mac.': 'لا تجمع خور أي بيانات شخصية ولا ترسل شيئاً عبر الإنترنت. ما تقرؤه على جهازك يبقى على جهازك.',
+  'Khor collects no personal data. Its one network request fetches Dubai\'s weather by Dubai\'s coordinates, and can be switched off. What it reads on your Mac stays on your Mac.': 'لا تجمع خور أي بيانات شخصية. طلبها الوحيد عبر الشبكة يجلب طقس دبي بإحداثيات دبي ويمكن إيقافه. ما تقرؤه على جهازك يبقى على جهازك.',
   'Federal Decree-Law No. 34 of 2021 on Combating Rumours and Cybercrimes': 'المرسوم بقانون اتحادي رقم 34 لسنة 2021 في شأن مكافحة الشائعات والجرائم الإلكترونية',
   'No offensive content ships with Khor, and the Terms ask that any sound clips you add respect religions, the UAE, its symbols and other people.': 'لا تأتي خور بأي محتوى مسيء، وتطلب الشروط أن تحترم أي مقاطع صوتية تضيفها الأديان والإمارات ورموزها والآخرين.',
   'Federal Decree-Law No. 38 of 2021 on Copyright and Neighbouring Rights': 'المرسوم بقانون اتحادي رقم 38 لسنة 2021 في شأن حقوق المؤلف والحقوق المجاورة',
@@ -108,7 +108,7 @@ const AR = {
   "Khor isn't distributed through Apple's paid developer programme, so macOS asks you to approve it once: open System Settings → Privacy &amp; Security and click Open Anyway. Each download is built by GitHub from the public source, with a checksum and a build attestation you can verify.":
     'لا تُوزَّع خور عبر برنامج المطوّرين المدفوع من Apple، لذا يطلب منك macOS الموافقة عليها مرة واحدة: افتح إعدادات النظام ← الخصوصية والأمان وانقر «فتح على أي حال». كل تنزيل يبنيه GitHub من الشيفرة العامة، مع بصمة تحقق وشهادة بناء يمكنك التأكد منهما.',
   'Does Khor collect any data?': 'هل تجمع خور أي بيانات؟',
-  'No. Khor runs entirely on your Mac and sends nothing over the internet: no accounts, analytics or tracking.': 'لا. تعمل خور على جهازك بالكامل ولا ترسل شيئاً عبر الإنترنت: لا حسابات ولا تحليلات ولا تتبّع.',
+  'No. Khor has no accounts, analytics or tracking. Its one network request asks Open-Meteo for Dubai\'s weather using Dubai\'s coordinates, never yours, and you can switch it off in the menu.': 'لا. ليس في خور حسابات ولا تحليلات ولا تتبّع. طلبها الوحيد عبر الشبكة يسأل Open-Meteo عن طقس دبي بإحداثيات دبي لا بإحداثياتك، ويمكنك إيقافه من القائمة.',
   'How do I feed the fish?': 'كيف أُطعم الأسماك؟',
   'Move the cursor over the desktop and press Control-Option-F (⌃⌥F). Food drops where the cursor is, and the fish swim over.': 'حرّك المؤشر فوق سطح المكتب واضغط Control-Option-F ‏(⌃⌥F). يسقط الطعام حيث المؤشر، وتسبح الأسماك إليه.',
   'Can I try Khor without installing it?': 'هل يمكنني تجربة خور دون تثبيتها؟',
@@ -166,7 +166,7 @@ const AR = {
   'Keystrokes, window contents or titles': 'ضغطات المفاتيح، أو محتوى النوافذ وعناوينها',
   'The room through your microphone': 'ما يدور في الغرفة عبر الميكروفون',
   'Accounts, analytics or tracking': 'حسابات أو تحليلات أو تتبّع',
-  'Anything sent over the internet': 'أي شيء يُرسَل عبر الإنترنت',
+  'Anything about you sent over the internet': 'أي شيء عنك يُرسَل عبر الإنترنت',
   'Recordings of any kind': 'تسجيلات من أي نوع',
   '<b>Download only from the official places:</b> this site, or the Releases page of <code>github.com/CodeNKoffee/khor</code>. Never run a <code>Khor.app</code> someone sends you by message or email.':
     '<b>نزّل من المصادر الرسمية فقط:</b> هذا الموقع، أو صفحة الإصدارات في <code>github.com/CodeNKoffee/khor</code>. لا تشغّل أبداً <code>Khor.app</code> يرسله إليك أحد عبر رسالة أو بريد.',
@@ -182,8 +182,8 @@ const AR = {
     'إن بنيتها من المصدر أو ربطت أدوات التطوير، فهذا يزيل كل شيء بما فيه الخطّافات، ويحفظ نسخة احتياطية من كل ملف يعدّله. شغّله من مجلد <code>khor</code>:',
   "<b>Independent.</b> Khor is a community project. It isn't affiliated with or endorsed by the Government of Dubai, its tourism bodies or any government entity, and it uses none of their logos or marks.":
     '<b>مستقلة.</b> خور مشروع مجتمعي، غير تابع لحكومة دبي أو جهاتها السياحية أو أي جهة حكومية ولا معتمد منها، ولا يستخدم أياً من شعاراتها أو علاماتها.',
-  '<b>Privacy by design.</b> It collects no personal data and sends nothing over the internet, in line with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021).':
-    '<b>الخصوصية في التصميم.</b> لا تجمع أي بيانات شخصية ولا ترسل شيئاً عبر الإنترنت، بما يتوافق مع قانون حماية البيانات الشخصية في الإمارات (المرسوم بقانون اتحادي رقم 45 لسنة 2021).',
+  '<b>Privacy by design.</b> It collects no personal data. Its one network request fetches Dubai\'s weather by Dubai\'s coordinates and can be switched off, in line with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021).':
+    '<b>الخصوصية في التصميم.</b> لا تجمع أي بيانات شخصية. طلبها الوحيد عبر الشبكة يجلب طقس دبي بإحداثيات دبي ويمكن إيقافه، بما يتوافق مع قانون حماية البيانات الشخصية في الإمارات (المرسوم بقانون اتحادي رقم 45 لسنة 2021).',
   '<b>Respectful.</b> National and religious days are celebrated with care. The UAE flag colours appear only on national days, and Commemoration Day is quiet.':
     '<b>محترمة.</b> نحتفي بالمناسبات الوطنية والدينية بعناية. ألوان علم الإمارات تظهر في المناسبات الوطنية فقط، ويوم الشهيد هادئ.',
   '<b>Open and checked.</b> The source is MIT-licensed. Every change runs automated checks before it can reach the protected main branch. Downloads are built by GitHub from that source, with a public build attestation.':
