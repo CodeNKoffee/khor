@@ -1,5 +1,5 @@
 // Real Dubai weather from Open-Meteo (https://open-meteo.com, CC BY 4.0).
-// The request carries only Dubai's fixed coordinates: nothing about you or your Mac leaves the device.
+// Requests carry only Dubai's fixed coordinates: no cursor, app or audio data leaves the device. Like any web request, they expose your IP address to Open-Meteo.
 import { DUBAI } from './calendar.js';
 
 const q = `latitude=${DUBAI.lat}&longitude=${DUBAI.lon}&timezone=Asia%2FDubai`;
@@ -29,32 +29,33 @@ export function interpret(now, air) {
   };
 }
 
-let timer = 0, running = false;
+let timer = 0, running = false, gen = 0; // gen changes with every start/stop so a late reply from an old session is dropped
 async function pull() {
+  const mine = gen;
   try {
     const [a, b] = await Promise.all([
       fetch(NOW_URL, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
       fetch(AIR_URL, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
-    if (running) Object.assign(weather, interpret(a.current, b?.current));
+    if (running && mine === gen) { Object.assign(weather, interpret(a.current, b?.current)); last = Date.now(); }
   } catch {
     // offline or blocked: keep the last reading for up to 3 hours, then fall back to a clear sky
-    if (running && weather.live && Date.now() - last > 3 * 3600000) Object.assign(weather, { live: false, cloud: 0, fog: 0, rain: 0, dust: 0, temp: null, code: null });
-    return;
+    if (running && mine === gen && weather.live && Date.now() - last > 3 * 3600000) Object.assign(weather, { live: false, cloud: 0, fog: 0, rain: 0, dust: 0, temp: null, code: null });
   }
-  last = Date.now();
 }
 let last = 0;
 
 export function startWeather() {
   if (running) return;
   running = true;
+  gen++;
   pull();
   timer = setInterval(pull, 20 * 60000);
 }
 
 export function stopWeather() {
   running = false;
+  gen++;
   clearInterval(timer);
   Object.assign(weather, { live: false, cloud: 0, fog: 0, rain: 0, dust: 0, temp: null, code: null });
 }

@@ -28,7 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         set { UserDefaults.standard.set(newValue, forKey: "feedOnClick") }
     }
     private var hotKey: EventHotKeyRef?
-    /// Real Dubai weather from Open-Meteo. The only network request Khor makes; it can be switched off.
+    /// Real Dubai weather from Open-Meteo. Khor's only network traffic, repeated every 20 minutes; it can be switched off.
     private var liveWeather: Bool {
         get { UserDefaults.standard.object(forKey: "liveWeather") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "liveWeather") }

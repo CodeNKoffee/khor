@@ -1,6 +1,6 @@
 # Your Data and Privacy
 
-Khor runs on your Mac. No account, no analytics. Its one network request fetches Dubai's real weather from Open-Meteo using Dubai's fixed coordinates (never yours); switch it off with **Live Dubai weather** in the menu. Like any web service, Open-Meteo can see your IP address.
+Khor runs on your Mac. No account, no analytics. Its only network use is a weather check, at launch and every 20 minutes, that fetches Dubai's real weather from Open-Meteo using Dubai's fixed coordinates (never yours); switch it off with **Live Dubai weather** in the menu. Like any web service, Open-Meteo can see your IP address.
 
 | It reads | Why |
 |---|---|

@@ -2,7 +2,7 @@
 
 ## Sky
 
-- Day and night follow real Dubai time (UTC+4), whatever your Mac's clock or time zone says. The sun and moon are placed as they really are over Dubai, with the camera looking south-east across the Gulf.
+- Day and night follow real Dubai time (UTC+4), regardless of your Mac's time zone. The sun and moon are placed as they really are over Dubai, with the camera looking south-east across the Gulf.
 - Dubai's weather is live: cloud cover, rain, fog and real dust storms (from Open-Meteo, switch off with **Live Dubai weather** in the menu).
 - Twilight brings an amber-to-violet afterglow and the city lights come on window by window.
 - The moon's phase follows the Hijri (Umm al-Qura) calendar, so Ramadan starts with a thin crescent.
