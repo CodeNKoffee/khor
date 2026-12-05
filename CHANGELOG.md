@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-05
+
+### Changed
+- **A much better whale shark.** New body with a broad flat head, terminal mouth, five gill slits on each side, three back ridges, the real pale stripes and spots, small eyes at the corners of the head, two dorsal fins, long swept pectorals and a tall asymmetric tail.
+- **Fish actually eat now.** Each fish (the sardine school aside) opens its mouth, lunges, and draws the pellet in before it disappears, with a small shake of the body and a puff of bubbles. The whale shark drifts over to nearby food and swallows it with a wide, slow gulp.
+
 ## [2.9.0] - 2026-12-04
 
 ### Changed
@@ -161,7 +167,9 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.8.1...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.9.1...HEAD
+[2.9.1]: https://github.com/CodeNKoffee/khor/compare/v2.9.0...v2.9.1
+[2.9.0]: https://github.com/CodeNKoffee/khor/compare/v2.8.1...v2.9.0
 [2.8.1]: https://github.com/CodeNKoffee/khor/compare/v2.8.0...v2.8.1
 [2.8.0]: https://github.com/CodeNKoffee/khor/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/CodeNKoffee/khor/compare/v2.6.0...v2.7.0

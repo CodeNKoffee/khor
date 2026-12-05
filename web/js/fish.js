@@ -51,10 +51,10 @@ function curve(points) {
 /** A fish body one unit long: height and width outlines are given separately, so a deep, flat angelfish
  *  and a round, torpedo-shaped kingfish each get their real silhouette. The back is a little fuller than the belly. */
 function outline(spec) {
-  return { hh: curve(spec.height), ww: curve(spec.height.map(([u, v]) => [u, v * spec.width])), belly: spec.belly ?? 0.9, rise: curve(spec.rise ?? [[0, 0], [1, 0]]) };
+  return { hh: curve(spec.height), ww: curve(spec.wide ?? spec.height.map(([u, v]) => [u, v * spec.width])), belly: spec.belly ?? 0.9, rise: curve(spec.rise ?? [[0, 0], [1, 0]]) };
 }
 
-function bodyGeometry(spec, rings = 40, segs = 32) {
+export function bodyGeometry(spec, rings = 40, segs = 32) {
   const { hh, ww, belly, rise } = outline(spec);
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= rings; i++) {
@@ -70,6 +70,15 @@ function bodyGeometry(spec, rings = 40, segs = 32) {
   for (let i = 0; i < rings; i++) for (let j = 0; j < segs; j++) {
     const a0 = i * (segs + 1) + j, a1 = a0 + segs + 1;
     idx.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1);
+  }
+  // close both ends with a fan, so a broad snout (the whale shark's) is not an open hole
+  for (const i of [0, rings]) {
+    const c = pos.length / 3, u = i / rings;
+    pos.push(0, rise(u), u - 0.5); uv.push(0.5, u);
+    for (let j = 0; j < segs; j++) {
+      const a = i * (segs + 1) + j;
+      if (i === 0) idx.push(c, a + 1, a); else idx.push(c, a, a + 1);
+    }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -248,6 +257,32 @@ const PAINT = {
   },
 };
 
+PAINT.whaleshark = (g, r) => {
+  baseGradient(g, ['#27404f', '#496679', '#e8ecec']);
+  g.lineCap = 'round';
+  // pale stripes across the head and front of the back, like the real checkerboard
+  g.strokeStyle = 'rgba(226,233,230,0.55)'; g.lineWidth = 2.4;
+  for (let y = H * 0.1; y < H * 0.52; y += 9) {
+    for (let x = 0; x < W; x += 2) {
+      if (back(x) < 0.3 || r() < 0.06) continue;
+      g.beginPath(); g.moveTo(x, y + Math.sin(x * 0.08) * 1.5); g.lineTo(x + 2, y + Math.sin((x + 2) * 0.08) * 1.5); g.stroke();
+    }
+  }
+  // pale spots over the back and flanks, each ringed a little darker
+  dots(g, r, 2400, { color: 'rgb(240,242,234)', size: [1.1, 3.4], where: (x, y) => back(x) > 0.2 && y > H * 0.14, alpha: [0.75, 0.97] });
+  dots(g, r, 600, { color: 'rgb(15,30,40)', size: [2.4, 4.6], where: (x, y) => back(x) > 0.3 && y > H * 0.14, alpha: [0.05, 0.12] });
+  // three low ridges running down the back
+  g.strokeStyle = 'rgba(14,26,34,0.45)'; g.lineWidth = 3;
+  for (const dx of [-0.075, 0, 0.075]) { g.beginPath(); g.moveTo(W * (0.25 + dx), H * 0.1); g.lineTo(W * (0.25 + dx), H); g.stroke(); }
+  // five gill slits on each flank, just behind the head
+  g.strokeStyle = 'rgba(8,16,22,0.85)'; g.lineWidth = 3;
+  for (const cx of [0, W * 0.5, W]) for (let k = 0; k < 5; k++) {
+    const y = H * (0.15 + k * 0.021);
+    g.beginPath(); g.moveTo(cx - W * 0.045, y + 1); g.quadraticCurveTo(cx, y - 3, cx + W * 0.045, y + 1); g.stroke();
+  }
+  g.fillStyle = 'rgba(8,16,22,0.5)'; g.fillRect(0, 0, W, H * 0.012); // dark rim along the lip
+};
+
 const skinCache = new Map();
 function skin(kind, seed) {
   const key = kind + seed;
@@ -392,5 +427,65 @@ export function buildFish(kind, group, swim, seed) {
     pupil.position.set(s * (ex + er * 0.12), ey, ez); pupil.scale.x = 0.3;
     group.add(iris, pupil);
   });
+  const mu = 0.985;
+  const mr = Math.max(o.ww(mu) * 0.9, 0.009);
+  addMouth(group, [0, o.rise(mu) - o.hh(mu) * 0.1, 0.5 - mr * 0.5], [mr, Math.max(o.hh(mu) * 1.2, 0.014), mr * 0.9]);
   return sp;
+}
+
+
+// ---------- mouths and the shark ----------
+const mouthGeo = new THREE.SphereGeometry(1, 14, 10);
+const mouthMat = underwater(new THREE.MeshStandardMaterial({ color: 0x2a0d12, roughness: 0.9, side: THREE.DoubleSide }));
+
+/** A dark gape at the snout that stays hidden until the fish bites. `size` is [half-width, full height, depth]. */
+function addMouth(group, [x, y, z], size) {
+  const mesh = new THREE.Mesh(mouthGeo, mouthMat);
+  mesh.position.set(x, y, z);
+  mesh.visible = false;
+  mesh.renderOrder = 1;
+  group.add(mesh);
+  group.userData.mouth = { mesh, size };
+}
+
+/** Opens the mouth: 0 closed, 1 wide open. Does nothing for a creature without one. */
+export function setMouth(group, open) {
+  const m = group.userData.mouth;
+  if (!m) return;
+  m.mesh.visible = open > 0.03;
+  m.mesh.scale.set(m.size[0], m.size[1] * open, m.size[2]);
+}
+
+/** The whale shark: broad flat head, terminal mouth, five gill slits, three back ridges, pale spots and a
+ *  tall asymmetric tail. One unit long like the other fish; the scene scales it to 11 m. */
+export function buildWhaleShark(group, swim) {
+  const spec = {
+    height: [[0, 0.014], [0.1, 0.032], [0.3, 0.078], [0.5, 0.1], [0.7, 0.105], [0.86, 0.085], [0.96, 0.05], [1, 0.03]],
+    wide: [[0, 0.012], [0.1, 0.026], [0.3, 0.07], [0.5, 0.1], [0.7, 0.112], [0.85, 0.13], [0.95, 0.14], [1, 0.12]],
+    belly: 0.78,
+  };
+  const o = outline(spec);
+  const body = swimMaterial({ map: skin('whaleshark', 3), roughness: 0.62 }, swim);
+  const finMat = (opacity = 1) => swimMaterial({ map: finTexture('#38526a', '#dfe6e4'), roughness: 0.7, side: THREE.DoubleSide, transparent: opacity < 1, opacity }, swim);
+  const fin = finMat();
+  group.add(new THREE.Mesh(bodyGeometry(spec, 64, 40), body));
+  // dorsal fins and a small anal fin grow from the body outline
+  group.add(new THREE.Mesh(bodyFin(spec, { u: [0.46, 0.6], h: [[0, 0.004], [0.2, 0.075], [0.55, 0.115], [1, 0.01]], sweep: 0.95 }, 1), fin));
+  group.add(new THREE.Mesh(bodyFin(spec, { u: [0.2, 0.25], h: [[0, 0.004], [0.5, 0.04], [1, 0.004]], sweep: 0.7 }, 1), fin));
+  group.add(new THREE.Mesh(bodyFin(spec, { u: [0.15, 0.19], h: [[0, 0.004], [0.5, 0.035], [1, 0.004]], sweep: 0.7 }, -1), fin));
+  // tail: a tall upper lobe, a shorter lower one
+  group.add(new THREE.Mesh(finGeometry([[-0.49, 0.02], [-0.58, 0.1], [-0.76, 0.3], [-0.66, 0.12], [-0.61, 0.02], [-0.64, -0.06], [-0.69, -0.15], [-0.57, -0.07], [-0.49, -0.02]]), fin));
+  // pectorals: long swept-back wings, drooping a little
+  const pect = finGeometry([[0.0, 0.0], [-0.03, 0.06], [-0.1, 0.17], [-0.17, 0.22], [-0.14, 0.1], [-0.09, 0.03], [-0.05, 0.0]], true);
+  const pu = 0.76;
+  [-1, 1].forEach((k) => {
+    const p = new THREE.Mesh(pect, fin);
+    p.position.set(k * o.ww(pu) * 0.9, o.rise(pu) - o.hh(pu) * 0.5, pu - 0.5);
+    p.scale.x = k; p.rotation.z = k * -0.28;
+    group.add(p);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 10, 8), eyeMats.pupil); // small eyes at the corners of the head
+    eye.position.set(k * o.ww(0.965) * 0.97, o.hh(0.965) * 0.15, 0.465);
+    group.add(eye);
+  });
+  addMouth(group, [0, -o.hh(1) * 0.15, 0.497], [0.105, 0.04, 0.03]);
 }
