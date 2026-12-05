@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.9.2] - 2026-12-06
+
+### Added
+- **Check for updates…** in the menu. Click it and Khor asks GitHub for the newest release number, then tells you whether yours is current. It never checks by itself, and it never downloads or installs anything: if a newer version exists it opens the release page and you replace the app yourself. Privacy page, README, wiki and FAQ updated to say so, in English and Arabic.
+
 ## [2.9.1] - 2026-12-05
 
 ### Changed
@@ -167,7 +172,8 @@ A rebuild with a photographic look and a new landing page. The old 1.0 code stay
 - Browser demo with SEO tags, a strict content security policy and no trackers.
 - User guide in the GitHub wiki, sourced from `docs/wiki/`.
 
-[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.9.1...HEAD
+[Unreleased]: https://github.com/CodeNKoffee/khor/compare/v2.9.2...HEAD
+[2.9.2]: https://github.com/CodeNKoffee/khor/compare/v2.9.1...v2.9.2
 [2.9.1]: https://github.com/CodeNKoffee/khor/compare/v2.9.0...v2.9.1
 [2.9.0]: https://github.com/CodeNKoffee/khor/compare/v2.8.1...v2.9.0
 [2.8.1]: https://github.com/CodeNKoffee/khor/compare/v2.8.0...v2.8.1

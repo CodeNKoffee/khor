@@ -33,3 +33,5 @@ Open it like any app: **Launchpad**, **Spotlight** (⌘ Space, type "Khor") or t
 
 Dubai time. Khor places the sun and moon as they really are over Dubai right now, so if it's night in Dubai it's night on your desktop, wherever you are. The weather is Dubai's too (clouds, rain, fog, dust), fetched from Open-Meteo. Turn that off with **Live Dubai weather** in the menu and you get a clear sky.
 
+**How do I update Khor?**
+Choose **Check for updates…** in the menu. Khor asks GitHub for the newest release and says whether you have it. If there's a newer one, it opens the release page: download `Khor.zip`, replace the app, and open it. Khor never checks on its own and never installs anything itself.

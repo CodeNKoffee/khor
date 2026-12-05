@@ -28,7 +28,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         set { UserDefaults.standard.set(newValue, forKey: "feedOnClick") }
     }
     private var hotKey: EventHotKeyRef?
-    /// Real Dubai weather from Open-Meteo. Khor's only network traffic, repeated every 20 minutes; it can be switched off.
+    /// Real Dubai weather from Open-Meteo. Khor's only automatic network traffic, repeated every 20 minutes; it can be switched off.
+    /// The one other request is the version check, sent only when the user clicks "Check for updates…" (UpdateCheck.swift).
     private var liveWeather: Bool {
         get { UserDefaults.standard.object(forKey: "liveWeather") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "liveWeather") }
@@ -382,6 +383,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item("Play intro", #selector(playIntro as () -> Void)))
         menu.addItem(item("Open sounds folder", #selector(openSounds)))
         menu.addItem(item("Reload scene", #selector(reloadScene)))
+        menu.addItem(item("Check for updates…", #selector(checkForUpdates)))
         menu.addItem(.separator())
         let quit = item("Quit Khor", #selector(quit))
         quit.keyEquivalent = "q"
@@ -445,5 +447,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if let on = self?.liveWeather { self?.broadcast("weather", ["on": on]) }
         }
     }
+    @objc private func checkForUpdates() { UpdateCheck.run() }
     @objc private func quit() { NSApp.terminate(nil) }
 }
