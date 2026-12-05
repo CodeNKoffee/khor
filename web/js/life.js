@@ -3,7 +3,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { underwater } from './underwater.js';
 import { fishSkin, turtleShell, seeded } from './textures.js';
-import { buildFish, SPECIES, swimMaterial, finGeometry } from './fish.js';
+import { buildFish, buildWhaleShark, setMouth, SPECIES, swimMaterial, finGeometry } from './fish.js';
 
 const V3 = THREE.Vector3;
 const _a = new V3(), _b = new V3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
@@ -71,7 +71,20 @@ class Swimmer {
     this.wagRate = wag;
     this.swim = { phase: { value: 0 }, amp: { value: 0.06 }, k: { value: 7 } };
     this.target = new V3();
+    this.gulp = -9;                       // when the last bite began
+    this.biteTime = 0.24;                 // seconds a swallowed pellet takes to reach the mouth
+    this.mouthLocal = new V3(0, 0, 0.5);  // the snout, in the body's own space
   }
+
+  /** Opens and closes the mouth around a bite, and shakes the body a little as it swallows. */
+  chew(t) {
+    const a = t - this.gulp, rise = this.biteTime * 0.33, fall = this.biteTime * 0.9 + 0.2;
+    const open = a < 0 || a > rise + fall ? 0 : a < rise ? a / rise : 1 - (a - rise) / fall;
+    setMouth(this.obj, open);
+    this.swim.amp.value += open * 0.05;
+  }
+
+  mouthWorld(out) { this.obj.updateWorldMatrix(true, false); return this.obj.localToWorld(out.copy(this.mouthLocal)); }
 
   steer(target, speed, dt, accel = 1.6, extra = null) {
     _a.subVectors(target, this.pos);
@@ -113,13 +126,9 @@ function makeWhaleShark() {
   const g = new THREE.Group();
   const s = new Swimmer(g, { speed: 1.6, turn: 0.6, length: 11, wag: 2 });
   s.swim.k.value = 5;
-  const body = swimMaterial({ map: fishSkin('whaleshark', 3), roughness: 0.6 }, s.swim);
-  const fin = swimMaterial({ color: 0x34495a, roughness: 0.7, side: THREE.DoubleSide }, s.swim);
-  g.add(new THREE.Mesh(bodyGeometry({ height: 0.16, width: 0.17, a: 0.62, b: 0.5, headWide: 0.6 }), body));
-  g.add(new THREE.Mesh(finGeometry([[-0.44, 0.01], [-0.62, 0.24], [-0.58, 0.02], [-0.57, -0.12], [-0.45, -0.01]]), fin));
-  g.add(new THREE.Mesh(finGeometry([[0.02, 0.06], [-0.1, 0.19], [-0.15, 0.06]]), fin));
-  const pect = finGeometry([[0.14, 0], [0.0, 0.2], [0.07, 0]], true);
-  [-1, 1].forEach((k) => { const p = new THREE.Mesh(pect, fin); p.position.set(k * 0.06, -0.04, 0); p.scale.x = k; p.rotation.z = k * -0.3; g.add(p); });
+  s.biteTime = 0.8; // a slow, wide filter-feeding gulp
+  s.mouthLocal.set(0, -0.005, 0.5);
+  buildWhaleShark(g, s.swim);
   g.scale.setScalar(11);
   return s;
 }
@@ -415,10 +424,29 @@ export class Life {
     }
   }
 
+  /** A creature lunges at a pellet: its mouth opens and the pellet is drawn in before it disappears. */
+  startBite(f, pellet, t) {
+    f.gulp = t;
+    pellet.eating = { by: f, t0: t, dur: f.biteTime, from: pellet.pos.clone() };
+    f.vel.multiplyScalar(0.55);
+  }
+
   update(ctx) {
     const { t, dt, mood, cursor, audio, dev, night } = ctx;
     const r = this.r;
     const food = this.fx.food;
+
+    // pellets being swallowed are pulled to the mouth and shrink as they go
+    for (let i = food.length - 1; i >= 0; i--) {
+      const p = food[i], e = p.eating;
+      if (!e) continue;
+      const k = (t - e.t0) / e.dur;
+      e.by.mouthWorld(_a);
+      if (k >= 1) { this.fx.eat(p); this.fx.bubbleFrom(_a, 3); continue; }
+      const s = k * k * (3 - 2 * k);
+      p.pos.lerpVectors(e.from, _a, s);
+      p.mesh.scale.setScalar(1 - 0.65 * s);
+    }
 
     // mood speed
     const moodSpeed = { calm: 0.6, busy: 1.7, quiet: 0.45, sleep: 0.25, hi: 1.1 }[mood] ?? 1;
@@ -439,7 +467,7 @@ export class Life {
       let speed = f.speed * moodSpeed, accel = 1.4;
       const tgt = _b;
       let pellet = null, best = 1e9;
-      for (const p of food) { const d = p.pos.distanceToSquared(f.pos); if (d < best && d < 400) { best = d; pellet = p; } }
+      for (const p of food) { if (p.eating) continue; const d = p.pos.distanceToSquared(f.pos); if (d < best && d < 400) { best = d; pellet = p; } }
 
       if (t < f.scaredUntil) {
         tgt.copy(f.pos).addScaledVector(f.flee, 8); speed = 7; accel = 4;
@@ -449,7 +477,7 @@ export class Life {
         tgt.set(f.target.x, -seabedDepth(f.target.x, f.target.z) + 0.45, f.target.z); speed = 0.25;
       } else if (pellet) {
         tgt.copy(pellet.pos); speed = 4.2; accel = 3;
-        if (Math.sqrt(best) < 0.35 * f.length) this.fx.eat(pellet);
+        if (Math.sqrt(best) < 0.7 * f.length && t - f.gulp > 0.6) this.startBite(f, pellet, t);
       } else if (dev === 'waiting') {
         tgt.set((i - (n - 1) / 2) * 1.5, -0.7, -12); speed = 3;
       } else if (dev === 'done') {
@@ -486,6 +514,7 @@ export class Life {
       f.steer(tgt, speed, dt, accel, sep);
       clampToSea(f.pos);
       f.face(dt);
+      f.chew(t);
       if (audio.active) f.obj.position.y += Math.sin(t * 9 + i) * audio.bass * 0.004;
     });
 
@@ -538,8 +567,21 @@ export class Life {
     }
     if (sh.active) {
       _b.set(sh.pos.x + sh.dir * 10, sh.depth + Math.sin(t * 0.2) * 0.4, sh.lane + Math.sin(t * 0.07) * 4);
-      sh.steer(_b, sh.speed, dt, 0.5);
+      let speed = sh.speed;
+      // a hungry shark drifts over to any food nearby and swallows it with its mouth wide open
+      let meal = null, mealD = 18;
+      for (const p of food) { if (p.eating) continue; const d = p.pos.distanceTo(sh.pos); if (d < mealD) { mealD = d; meal = p; } }
+      if (meal) {
+        // aim so that the mouth, not the middle of the body, arrives at the food (the snout is half a body ahead)
+        _a.subVectors(meal.pos, sh.pos).setY(0).normalize();
+        _b.set(meal.pos.x - _a.x * 5.2, Math.max(meal.pos.y - 0.4, -3.4), meal.pos.z - _a.z * 5.2);
+        speed = 2.2;
+        sh.mouthWorld(_a);
+        if (_a.distanceTo(meal.pos) < 2.2 && t - sh.gulp > 1.2) this.startBite(sh, meal, t);
+      }
+      sh.steer(_b, speed, dt, 0.5);
       sh.face(dt);
+      sh.chew(t);
       if (Math.abs(sh.pos.x) > 46) { sh.active = false; sh.obj.visible = false; sh.nextAt = t + 240 + Math.random() * 300; }
     }
 
