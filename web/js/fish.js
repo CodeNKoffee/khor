@@ -71,6 +71,15 @@ export function bodyGeometry(spec, rings = 40, segs = 32) {
     const a0 = i * (segs + 1) + j, a1 = a0 + segs + 1;
     idx.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1);
   }
+  // close both ends with a fan, so a broad snout (the whale shark's) is not an open hole
+  for (const i of [0, rings]) {
+    const c = pos.length / 3, u = i / rings;
+    pos.push(0, rise(u), u - 0.5); uv.push(0.5, u);
+    for (let j = 0; j < segs; j++) {
+      const a = i * (segs + 1) + j;
+      if (i === 0) idx.push(c, a + 1, a); else idx.push(c, a, a + 1);
+    }
+  }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));

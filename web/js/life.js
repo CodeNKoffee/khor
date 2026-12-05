@@ -81,7 +81,9 @@ class Swimmer {
     const a = t - this.gulp, rise = this.biteTime * 0.33, fall = this.biteTime * 0.9 + 0.2;
     const open = a < 0 || a > rise + fall ? 0 : a < rise ? a / rise : 1 - (a - rise) / fall;
     setMouth(this.obj, open);
-    this.swim.amp.value += open * 0.05;
+    // the shake rides on top of the swim amplitude: take last frame's (decayed) share off before adding this frame's
+    this.swim.amp.value += open * 0.05 - (this.shake ?? 0) * 0.9;
+    this.shake = open * 0.05;
   }
 
   mouthWorld(out) { this.obj.updateWorldMatrix(true, false); return this.obj.localToWorld(out.copy(this.mouthLocal)); }
@@ -526,6 +528,7 @@ export class Life {
       f.pos.addScaledVector(f.vel.setY(0).normalize(), dt * 2.5);
       f.obj.rotation.x = -Math.atan2(L.vy - 9.8 * tau, 2.5);
       f.swim.phase.value += dt * 18;
+      f.chew(t);
       if (!L.splashed && y > 0) { L.splashed = true; this.fx.splash(f.pos.x, f.pos.z, 1); }
       if (L.splashed && y < -0.3) { this.fx.splash(f.pos.x, f.pos.z, 1.3); this.leaper = null; f.vel.set(0, -1, -1); }
     }
@@ -638,7 +641,7 @@ export class Life {
         if (dx * dx + dz * dz < 6) { s.vel.set(dx, 2.2, dz).normalize().multiplyScalar(2.4); s.vel.y = 1.6; s.hopUntil = t + 1.2; }
       }
       let pel = null;
-      for (const f of food) if (f.pos.y < -2.2 && f.pos.distanceToSquared(p) < 9) { pel = f; break; }
+      for (const f of food) if (!f.eating && f.pos.y < -2.2 && f.pos.distanceToSquared(p) < 9) { pel = f; break; }
       if (pel) { _a.subVectors(pel.pos, p).setY(0); if (_a.length() < 0.15) this.fx.eat(pel); else s.vel.addScaledVector(_a.normalize(), dt * 3); }
       s.vel.y -= 3 * dt;
       s.vel.multiplyScalar(1 - dt * 2.2);
