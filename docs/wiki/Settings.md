@@ -18,5 +18,6 @@ Everything lives in the Khor menu: **خور** in the menu bar.
 | Play intro | Plays the first-launch tour again |
 | Open sounds folder | Where your clips go |
 | Reload scene | Reloads the scene on every screen |
+| Check for updates… | Asks GitHub for the newest release when you click it, and tells you if yours is older. It never downloads or installs anything: it opens the release page and you replace the app yourself |
 
 It works on every screen. On battery it renders at 30 fps and a lower resolution. When the desktop is fully covered, it stops rendering.

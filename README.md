@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 2.9.1" src="https://img.shields.io/badge/version-2.9.1-252b32"></a>
+  <a href="CHANGELOG.md"><img alt="Version 2.9.2" src="https://img.shields.io/badge/version-2.9.2-252b32"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-252b32"></a>
   <img alt="macOS 14.4 or later" src="https://img.shields.io/badge/macOS-14.4%2B-252b32">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-none-d4147d">
@@ -107,7 +107,7 @@ When the desktop is fully covered, or you pause it from the menu, rendering stop
 
 ## Your privacy
 
-- No account, no analytics. One recurring network check (at launch and every 20 minutes): Dubai's real weather from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), sent with Dubai's coordinates, never yours. Switch it off with **Live Dubai weather** in the menu.
+- No account, no analytics. One recurring network check (at launch and every 20 minutes): Dubai's real weather from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), sent with Dubai's coordinates, never yours. Switch it off with **Live Dubai weather** in the menu. The only other request is a version check to GitHub, sent only when you click **Check for updates…**: it never downloads or installs anything.
 - It never reads keystrokes. It reads the cursor position, the bundle ID and name of the app in front, whether the microphone is in use, and how long since your last input.
 - **System audio:** after you allow System Audio Recording, Khor measures loudness and bass about 30 times a second while it runs. Nothing is recorded or stored. Pausing the scene stops the audio tap.
 - **zsh hook:** it sends only `error` or `success`, never the command you ran.
@@ -151,7 +151,7 @@ On first launch macOS asks for System Audio Recording. Ad-hoc builds get a new s
 ## Install safely and uninstall
 
 - **Official downloads only:** get Khor from the site or this repository's Releases, and verify it with the attestation if you like. Never run a `Khor.app` someone sends you by message or email.
-- **No special access:** Khor never asks for your password and checks Dubai's weather online at launch and every 20 minutes, which you can switch off. macOS may ask for your password once, when you click Open Anyway. After that, Khor asks at most for System Audio Recording, and for Open at login if you choose it.
+- **No special access:** Khor never asks for your password and checks Dubai's weather online at launch and every 20 minutes, which you can switch off, and looks for a newer release only when you click **Check for updates…**. macOS may ask for your password once, when you click Open Anyway. After that, Khor asks at most for System Audio Recording, and for Open at login if you choose it.
 - **Clean removal:** `./hooks/uninstall.sh` takes everything out, including the hooks, and backs up each file it edits first.
 
 The full guide, including how it's built with UAE law in mind, is in the wiki: [Safety and Installation](https://github.com/CodeNKoffee/khor/wiki/Safety-and-Installation).
